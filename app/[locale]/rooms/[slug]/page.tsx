@@ -1,0 +1,109 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { RoomGallery } from '@/components/rooms/RoomGallery';
+import { RoomOverview } from '@/components/rooms/RoomOverview';
+import { SimilarRooms } from '@/components/rooms/SimilarRooms';
+import { CtaSection } from '@/components/sections/CtaSection';
+import { PageHeader } from '@/components/sections/PageHeader';
+import { JsonLd } from '@/components/shared/JsonLd';
+import { Container } from '@/components/ui/Container';
+import { sections } from '@/data/content';
+import { getRoom, rooms } from '@/data/rooms';
+import { initPage } from '@/lib/i18n';
+import { lightboxLabels, roomCardLabels } from '@/lib/labels';
+import { routes } from '@/lib/routes';
+import { breadcrumbJsonLd, buildMetadata, hotelRoomJsonLd } from '@/lib/seo';
+import { isLocale, resolve } from '@/lib/utils';
+
+interface RoomPageProps {
+  params: Promise<{ locale: string; slug: string }>;
+}
+
+export function generateStaticParams() {
+  return rooms.map((room) => ({ slug: room.slug }));
+}
+
+export async function generateMetadata({ params }: RoomPageProps): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const data = getRoom(slug);
+  if (!data || !isLocale(locale)) return {};
+  const room = resolve(data, locale);
+  return buildMetadata({
+    locale,
+    path: `${routes.rooms}/${room.slug}`,
+    title: room.name,
+    description: `${room.tagline}. ${room.description}`,
+    image: room.images[0],
+  });
+}
+
+export default async function RoomPage({ params }: RoomPageProps) {
+  const { slug } = await params;
+  const { locale, ui } = await initPage(params);
+  const data = getRoom(slug);
+  if (!data) notFound();
+
+  const room = resolve(data, locale);
+  const copy = resolve(sections, locale);
+  const similar = resolve(
+    rooms.filter((r) => r.slug !== slug).sort((a, b) => Math.abs(a.price - data.price) - Math.abs(b.price - data.price)).slice(0, 3),
+    locale,
+  );
+
+  return (
+    <>
+      <PageHeader
+        eyebrow={ui.rooms.views[room.view]}
+        title={room.name}
+        intro={room.tagline}
+        breadcrumbs={[
+          { label: ui.nav.home, href: routes.home },
+          { label: ui.nav.rooms, href: routes.rooms },
+          { label: room.name },
+        ]}
+      />
+
+      <section className="plaster pt-16 md:pt-24">
+        <Container>
+          <RoomGallery images={room.images} labels={{ ...lightboxLabels(ui), openPhoto: ui.rooms.openPhoto }} />
+        </Container>
+      </section>
+
+      <RoomOverview
+        className="plaster py-20 md:py-28"
+        room={room}
+        locale={locale}
+        labels={{ rooms: ui.rooms, booking: ui.booking, amenities: ui.amenities }}
+        perks={copy.bookDirect.perks.map((p) => p.title)}
+      />
+
+      <SimilarRooms
+        className="plaster plaster-alt py-20 md:py-28"
+        rooms={similar}
+        title={ui.rooms.similarTitle}
+        locale={locale}
+        labels={roomCardLabels(ui)}
+      />
+
+      <CtaSection
+        eyebrow={copy.cta.eyebrow}
+        title={copy.cta.title}
+        text={copy.cta.text}
+        image={room.images[1] ?? copy.cta.image}
+        ctaLabel={ui.rooms.bookRoom}
+        secondary={{ label: ui.rooms.allRooms, href: routes.rooms }}
+      />
+
+      <JsonLd
+        data={[
+          ...hotelRoomJsonLd(room, locale),
+          breadcrumbJsonLd(locale, [
+            { name: ui.nav.home, path: routes.home },
+            { name: ui.nav.rooms, path: routes.rooms },
+            { name: room.name, path: `${routes.rooms}/${room.slug}` },
+          ]),
+        ]}
+      />
+    </>
+  );
+}

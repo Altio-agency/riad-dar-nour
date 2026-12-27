@@ -1,0 +1,29 @@
+# Dependencies and build output
+node_modules
+.next
+out
+dist
+coverage
+*.tsbuildinfo
+next-env.d.ts
+test-results
+playwright-report
+
+# Secrets (keep only the example file)
+.env
+.env.*
+!.env.example
+
+# Databases, uploads, backups, first-login file
+*.db
+*.db-journal
+*.sqlite
+uploads
+backups
+first-login.txt
+
+# Original photos are kept privately, never shipped
+assets-src
+
+.DS_Store
+.vercel

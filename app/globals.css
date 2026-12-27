@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    --font-heading: var(--font-heading-face);
+    --font-body: var(--font-body-face);
+    --font-arabic: var(--font-arabic-face);
+    --header-h: 5rem;
+    --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html[lang='ar'] {
+    --font-heading: var(--font-arabic-face);
+    --font-body: var(--font-arabic-face);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--header-h);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-canvas font-body text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-medium;
+    text-wrap: balance;
+  }
+
+  /* Arabic script needs more vertical room and no negative tracking. */
+  html[lang='ar'] h1,
+  html[lang='ar'] h2,
+  html[lang='ar'] h3,
+  html[lang='ar'] h4 {
+    letter-spacing: 0;
+    line-height: 1.35;
+    font-weight: 500;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--color-accent) / 0.25);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-accent));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Courtyard textures                                                  */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* Lime-plaster: warm wash plus fine grain, instead of flat white. */
+  .plaster {
+    position: relative;
+    isolation: isolate;
+    background-color: rgb(var(--color-canvas));
+    background-image:
+      radial-gradient(120% 80% at 10% 0%, rgb(var(--color-glow) / 0.1), transparent 60%),
+      radial-gradient(90% 70% at 100% 100%, rgb(var(--color-terracotta) / 0.06), transparent 65%);
+  }
+
+  .plaster-alt {
+    background-color: rgb(var(--color-surface-alt));
+  }
+
+  .plaster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.18 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .dark .plaster::before {
+    mix-blend-mode: screen;
+    opacity: calc(var(--grain-opacity) * 0.6);
+  }
+
+  /*
+   * Light through a mashrabiya: a warm glow masked by an eight-point star
+   * lattice, drifting very slowly across the section.
+   */
+  .mashrabiya-light {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .mashrabiya-light::after {
+    content: '';
+    position: absolute;
+    inset: -10% -10% auto auto;
+    width: min(70vw, 52rem);
+    height: min(70vw, 52rem);
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgb(var(--color-glow) / 0.5), rgb(var(--color-glow) / 0) 75%);
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'><g fill='black'><rect x='21' y='21' width='30' height='30'/><rect x='21' y='21' width='30' height='30' transform='rotate(45 36 36)'/></g></svg>");
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'><g fill='black'><rect x='21' y='21' width='30' height='30'/><rect x='21' y='21' width='30' height='30' transform='rotate(45 36 36)'/></g></svg>");
+    -webkit-mask-size: 72px 72px;
+    mask-size: 72px 72px;
+    transform: skewY(-8deg);
+    opacity: 0.55;
+    animation: drift 30s ease-in-out infinite;
+  }
+
+  [dir='rtl'] .mashrabiya-light::after {
+    inset: -10% auto auto -10%;
+    transform: skewY(8deg);
+  }
+
+  .dark .mashrabiya-light::after {
+    opacity: 0.35;
+  }
+
+  /* Small label above headings. Arabic gets no caps or tracking. */
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.28em] text-accent-text;
+  }
+
+  html[lang='ar'] .eyebrow {
+    @apply text-sm normal-case tracking-normal;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-line bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-soft/70 transition-colors duration-200 hover:border-ink/40 focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-accent;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 400ms var(--ease-calm);
+  }
+
+  [dir='rtl'] .link-underline {
+    background-position: 100% 100%;
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Tints of the current text colour (Tailwind 3 cannot add opacity to currentColor). */
+@layer utilities {
+  .bg-tint {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .border-tint {
+    border-color: color-mix(in srgb, currentColor 25%, transparent);
+  }
+}
