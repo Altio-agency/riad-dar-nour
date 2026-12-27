@@ -17,7 +17,7 @@ export const themeConfig = {
       sand: '#F4EDE3',
       terracotta: '#B5562F',
       indigo: '#1F2A44',
-      olive: '#6B7350',
+      olive: '#5E6646',
       brass: '#B8925A',
       // Semantic tokens
       canvas: '#F4EDE3', // page background (lime plaster)
@@ -26,6 +26,7 @@ export const themeConfig = {
       ink: '#1F2A44', // primary text
       'ink-soft': '#4E556B', // secondary text (AA on canvas)
       line: '#D8CAB5', // hairlines and borders
+      'field-line': '#8A7C64', // form field borders (3:1 on surface and canvas)
       accent: '#B5562F', // primary action fill
       'accent-text': '#9A4425', // accent used as text (AA on canvas)
       'on-accent': '#FFFFFF', // text on accent fill
@@ -44,6 +45,7 @@ export const themeConfig = {
       ink: '#F4EDE3',
       'ink-soft': '#C8C0B2',
       line: '#36425F',
+      'field-line': '#8590AB',
       accent: '#B8925A',
       'accent-text': '#D9B783',
       'on-accent': '#141B2E',

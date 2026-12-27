@@ -4,9 +4,7 @@ import { themeConfig } from './config/theme.config';
 const colorTokens = Object.keys(themeConfig.colors.light);
 
 /** Each colour reads an RGB-triplet CSS variable so opacity modifiers work (e.g. bg-ink/10). */
-const colors = Object.fromEntries(
-  colorTokens.map((name) => [name, `rgb(var(--color-${name}) / <alpha-value>)`]),
-);
+const colors = Object.fromEntries(colorTokens.map((name) => [name, `rgb(var(--color-${name}) / <alpha-value>)`]));
 
 const config: Config = {
   darkMode: 'class',

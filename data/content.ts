@@ -16,7 +16,12 @@ export interface PageCopy {
 
 export const pages = {
   home: {
-    metaTitle: t('Boutique riad in the Marrakech medina', 'Riad de charme dans la médina de Marrakech', 'Riad boutique en la medina de Marrakech', 'رياض فاخر في مدينة مراكش العتيقة'),
+    metaTitle: t(
+      'Boutique riad in the Marrakech medina',
+      'Riad de charme dans la médina de Marrakech',
+      'Riad boutique en la medina de Marrakech',
+      'رياض فاخر في مدينة مراكش العتيقة',
+    ),
     metaDescription: t(
       'Six rooms around a courtyard of orange trees, a rooftop plunge pool and a kitchen run by Fatima. Book direct for our best rate and breakfast included.',
       'Six chambres autour d’un patio d’orangers, un bassin sur le toit et la cuisine de Fatima. Réservez en direct : meilleur tarif et petit-déjeuner inclus.',
@@ -37,7 +42,12 @@ export const pages = {
       'ست غرف وأجنحة لكل منها لونها وحكايتها، من جناح يطل على الأطلس إلى جناح عائلي حول صالون أزرق.',
     ),
     eyebrow: t('Rooms & suites', 'Chambres & suites', 'Habitaciones y suites', 'الغرف والأجنحة'),
-    title: t('Six rooms, six colours of the medina', 'Six chambres, six couleurs de la médina', 'Seis habitaciones, seis colores de la medina', 'ست غرف، ستة ألوان من المدينة'),
+    title: t(
+      'Six rooms, six colours of the medina',
+      'Six chambres, six couleurs de la médina',
+      'Seis habitaciones, seis colores de la medina',
+      'ست غرف، ستة ألوان من المدينة',
+    ),
     intro: t(
       'Each room is named for a colour of Morocco and dressed by hand — tadelakt walls, cedar doors, linen woven in the Atlas.',
       'Chaque chambre porte le nom d’une couleur du Maroc et a été habillée à la main : tadelakt, portes en cèdre, lin tissé dans l’Atlas.',
@@ -55,7 +65,12 @@ export const pages = {
       'طقوس الحمام، الطبخ مع فاطمة، جولات في المدينة الخفية، ورحلات إلى الأطلس والصحراء ينظمها فريقنا.',
     ),
     eyebrow: t('Experiences', 'Expériences', 'Experiencias', 'التجارب'),
-    title: t('Marrakech, the way we know it', 'Marrakech, telle que nous la connaissons', 'Marrakech, tal como la conocemos', 'مراكش كما نعرفها'),
+    title: t(
+      'Marrakech, the way we know it',
+      'Marrakech, telle que nous la connaissons',
+      'Marrakech, tal como la conocemos',
+      'مراكش كما نعرفها',
+    ),
     intro: t(
       'Small moments and long journeys, arranged by people who were born here.',
       'Petits moments et grands voyages, imaginés par ceux qui sont nés ici.',
@@ -91,7 +106,12 @@ export const pages = {
       'بيت عائلي من عشرينيات القرن الماضي في حي المواسين، رممه حرفيون مغاربة على مدى ثلاث سنوات.',
     ),
     eyebrow: t('Our story', 'Notre histoire', 'Nuestra historia', 'حكايتنا'),
-    title: t('A house that waited for the light', 'Une maison qui attendait la lumière', 'Una casa que esperaba la luz', 'بيت كان ينتظر النور'),
+    title: t(
+      'A house that waited for the light',
+      'Une maison qui attendait la lumière',
+      'Una casa que esperaba la luz',
+      'بيت كان ينتظر النور',
+    ),
     intro: t(
       'Dar Nour means “house of light”. It took three years, forty craftsmen and a great deal of mint tea to earn the name.',
       'Dar Nour signifie « maison de lumière ». Il a fallu trois ans, quarante artisans et beaucoup de thé à la menthe pour mériter ce nom.',
@@ -145,7 +165,12 @@ export const pages = {
       'احجز مباشرة بخصم 10٪ مع الإفطار، أو أربع ليالٍ بسعر ثلاث، أو باقة شهر العسل.',
     ),
     eyebrow: t('Offers', 'Offres', 'Ofertas', 'العروض'),
-    title: t('Reasons to stay a little longer', 'De bonnes raisons de rester', 'Razones para quedarse un poco más', 'أسباب للبقاء أطول قليلاً'),
+    title: t(
+      'Reasons to stay a little longer',
+      'De bonnes raisons de rester',
+      'Razones para quedarse un poco más',
+      'أسباب للبقاء أطول قليلاً',
+    ),
     intro: t(
       'Our offers are only available here, never on booking platforms.',
       'Nos offres sont disponibles uniquement ici, jamais sur les plateformes.',
@@ -163,7 +188,12 @@ export const pages = {
       'تحقق من التوفر أو اطرح سؤالاً. نرد شخصياً خلال ساعات.',
     ),
     eyebrow: t('Contact', 'Contact', 'Contacto', 'اتصل بنا'),
-    title: t('The door is always open', 'La porte est toujours ouverte', 'La puerta siempre está abierta', 'الباب مفتوح دائماً'),
+    title: t(
+      'The door is always open',
+      'La porte est toujours ouverte',
+      'La puerta siempre está abierta',
+      'الباب مفتوح دائماً',
+    ),
     intro: t(
       'Write, call or send a voice note — whatever feels easiest. A real person will answer.',
       'Écrivez, appelez ou envoyez un message vocal — comme vous préférez. Une vraie personne vous répondra.',
@@ -195,8 +225,18 @@ export const pages = {
 export type PageKey = keyof typeof pages;
 
 export const hero = {
-  eyebrow: t('A riad in the Marrakech medina', 'Un riad dans la médina de Marrakech', 'Un riad en la medina de Marrakech', 'رياض في مدينة مراكش العتيقة'),
-  title: t('From the noise of the souk, into light', 'Du tumulte du souk, vers la lumière', 'Del bullicio del zoco, hacia la luz', 'من صخب السوق… إلى النور'),
+  eyebrow: t(
+    'A riad in the Marrakech medina',
+    'Un riad dans la médina de Marrakech',
+    'Un riad en la medina de Marrakech',
+    'رياض في مدينة مراكش العتيقة',
+  ),
+  title: t(
+    'From the noise of the souk, into light',
+    'Du tumulte du souk, vers la lumière',
+    'Del bullicio del zoco, hacia la luz',
+    'من صخب السوق… إلى النور',
+  ),
   subtitle: t(
     'Six rooms around a courtyard of orange trees, a fountain that never stops singing and a rooftop that belongs to the sky.',
     'Six chambres autour d’un patio d’orangers, une fontaine qui ne cesse de chanter et une terrasse qui appartient au ciel.',
@@ -211,7 +251,12 @@ export const hero = {
 
 export const story = {
   eyebrow: t('Welcome to Dar Nour', 'Bienvenue à Dar Nour', 'Bienvenidos a Dar Nour', 'مرحباً بكم في دار نور'),
-  title: t('A house built around its light', 'Une maison construite autour de sa lumière', 'Una casa construida en torno a su luz', 'بيت شُيّد حول نوره'),
+  title: t(
+    'A house built around its light',
+    'Une maison construite autour de sa lumière',
+    'Una casa construida en torno a su luz',
+    'بيت شُيّد حول نوره',
+  ),
   paragraphs: [
     t(
       'Behind an unmarked cedar door in the Mouassine quarter, the alley falls away. What remains is a courtyard of orange trees, the trickle of a zellige fountain and light that moves across the plaster walls like a slow clock.',
@@ -226,11 +271,22 @@ export const story = {
       'نحن بيت عائلي أولاً ورياض ثانياً: ست غرف، وفريق من أحد عشر شخصاً، ومطبخ تفوح منه رائحة الكمون وزهر البرتقال منذ السابعة صباحاً.',
     ),
   ],
-  signature: t('— Leïla & Karim, your hosts', '— Leïla & Karim, vos hôtes', '— Leïla y Karim, vuestros anfitriones', '— ليلى وكريم، مضيفاكم'),
+  signature: t(
+    '— Leïla & Karim, your hosts',
+    '— Leïla & Karim, vos hôtes',
+    '— Leïla y Karim, vuestros anfitriones',
+    '— ليلى وكريم، مضيفاكم',
+  ),
   stats: [
     { value: '6', label: t('rooms & suites', 'chambres & suites', 'habitaciones y suites', 'غرف وأجنحة') },
-    { value: '1924', label: t('year the house was built', 'année de construction', 'año de construcción', 'سنة بناء البيت') },
-    { value: '8′', label: t('walk to Jemaa el-Fna', 'à pied de Jemaa el-Fna', 'a pie de Jemaa el-Fna', 'سيراً إلى جامع الفنا') },
+    {
+      value: '1924',
+      label: t('year the house was built', 'année de construction', 'año de construcción', 'سنة بناء البيت'),
+    },
+    {
+      value: '8′',
+      label: t('walk to Jemaa el-Fna', 'à pied de Jemaa el-Fna', 'a pie de Jemaa el-Fna', 'سيراً إلى جامع الفنا'),
+    },
   ],
   images: [photos.arches, photos.blueCourtyard] as ImageAsset[],
   cta: t('Read our story', 'Lire notre histoire', 'Leer nuestra historia', 'اقرأ حكايتنا'),
@@ -238,7 +294,12 @@ export const story = {
 
 export const restoration = {
   eyebrow: t('The restoration', 'La restauration', 'La restauración', 'الترميم'),
-  title: t('Forty craftsmen, three years, one courtyard', 'Quarante artisans, trois ans, un patio', 'Cuarenta artesanos, tres años, un patio', 'أربعون حرفياً، ثلاث سنوات، فناء واحد'),
+  title: t(
+    'Forty craftsmen, three years, one courtyard',
+    'Quarante artisans, trois ans, un patio',
+    'Cuarenta artesanos, tres años, un patio',
+    'أربعون حرفياً، ثلاث سنوات، فناء واحد',
+  ),
   paragraphs: [
     t(
       'When Karim’s grandmother left the house in 1987, the courtyard was given to the pigeons. We found it again in 2019: roof fallen, fountain dry, the painted ceilings hidden under five layers of whitewash.',
@@ -257,7 +318,10 @@ export const restoration = {
   stats: [
     { value: '40', label: t('craftsmen', 'artisans', 'artesanos', 'حرفياً') },
     { value: '3', label: t('years of restoration', 'ans de restauration', 'años de restauración', 'سنوات من الترميم') },
-    { value: '11', label: t('people on our team', 'personnes dans l’équipe', 'personas en el equipo', 'فرداً في فريقنا') },
+    {
+      value: '11',
+      label: t('people on our team', 'personnes dans l’équipe', 'personas en el equipo', 'فرداً في فريقنا'),
+    },
   ],
   images: [photos.fountain, photos.salon] as ImageAsset[],
   cta: t('Meet the rooms', 'Découvrir les chambres', 'Conocer las habitaciones', 'تعرّف على الغرف'),
@@ -266,7 +330,12 @@ export const restoration = {
 export const sections = {
   rooms: {
     eyebrow: t('Stay', 'Séjourner', 'Alojarse', 'الإقامة'),
-    title: t('Rooms that hold the quiet', 'Des chambres qui gardent le silence', 'Habitaciones que guardan el silencio', 'غرف تحفظ السكينة'),
+    title: t(
+      'Rooms that hold the quiet',
+      'Des chambres qui gardent le silence',
+      'Habitaciones que guardan el silencio',
+      'غرف تحفظ السكينة',
+    ),
     intro: t(
       'Cedar, tadelakt and linen; no two alike, all of them made for long afternoons.',
       'Cèdre, tadelakt et lin ; aucune ne se ressemble, toutes faites pour les longs après-midi.',
@@ -276,7 +345,12 @@ export const sections = {
   },
   experiences: {
     eyebrow: t('Experiences', 'Expériences', 'Experiencias', 'التجارب'),
-    title: t('Beyond the courtyard walls', 'Au-delà des murs du patio', 'Más allá de los muros del patio', 'ما وراء جدران الفناء'),
+    title: t(
+      'Beyond the courtyard walls',
+      'Au-delà des murs du patio',
+      'Más allá de los muros del patio',
+      'ما وراء جدران الفناء',
+    ),
     intro: t(
       'From a steam-filled hammam to a night in the dunes, we arrange it all ourselves.',
       'Du hammam embué à une nuit dans les dunes, nous organisons tout nous-mêmes.',
@@ -286,7 +360,12 @@ export const sections = {
   },
   dining: {
     eyebrow: t('Dining', 'La table', 'Gastronomía', 'المائدة'),
-    title: t('Breakfast on the roof, dinner by lantern light', 'Petit-déjeuner sur le toit, dîner aux lanternes', 'Desayuno en la azotea, cena a la luz de los faroles', 'إفطار على السطح وعشاء على ضوء الفوانيس'),
+    title: t(
+      'Breakfast on the roof, dinner by lantern light',
+      'Petit-déjeuner sur le toit, dîner aux lanternes',
+      'Desayuno en la azotea, cena a la luz de los faroles',
+      'إفطار على السطح وعشاء على ضوء الفوانيس',
+    ),
     text: t(
       'Fatima has cooked in this house for twenty-two years. Mornings bring msemen, amlou and Atlas honey; evenings, slow tagines and couscous served in the courtyard as the lanterns are lit.',
       'Fatima cuisine dans cette maison depuis vingt-deux ans. Le matin : msemen, amlou et miel de l’Atlas ; le soir, tajines mijotés et couscous servis dans le patio à l’heure où l’on allume les lanternes.',
@@ -296,25 +375,78 @@ export const sections = {
     images: [photos.tagine, photos.mezze, photos.plates] as ImageAsset[],
     menuTitle: t('Tonight’s menu', 'Le menu du soir', 'El menú de esta noche', 'قائمة الليلة'),
     menu: [
-      { course: t('To begin', 'Pour commencer', 'Para empezar', 'للبداية'), dish: t('Seven Moroccan salads, warm khobz', 'Sept salades marocaines, khobz chaud', 'Siete ensaladas marroquíes, khobz caliente', 'سبع سلطات مغربية وخبز ساخن') },
-      { course: t('Soup', 'Soupe', 'Sopa', 'الحساء'), dish: t('Harira with dates and chebakia', 'Harira, dattes et chebakia', 'Harira con dátiles y chebakia', 'حريرة بالتمر والشباكية') },
-      { course: t('Main', 'Plat', 'Principal', 'الطبق الرئيسي'), dish: t('Lamb tagine with prunes and toasted almonds', 'Tajine d’agneau aux pruneaux et amandes grillées', 'Tajín de cordero con ciruelas y almendras', 'طاجين لحم بالبرقوق واللوز المحمص') },
-      { course: t('Sweet', 'Dessert', 'Postre', 'الحلو'), dish: t('Orange blossom pastilla, mint tea', 'Pastilla à la fleur d’oranger, thé à la menthe', 'Pastela de azahar, té a la menta', 'بسطيلة بماء الزهر وشاي بالنعناع') },
+      {
+        course: t('To begin', 'Pour commencer', 'Para empezar', 'للبداية'),
+        dish: t(
+          'Seven Moroccan salads, warm khobz',
+          'Sept salades marocaines, khobz chaud',
+          'Siete ensaladas marroquíes, khobz caliente',
+          'سبع سلطات مغربية وخبز ساخن',
+        ),
+      },
+      {
+        course: t('Soup', 'Soupe', 'Sopa', 'الحساء'),
+        dish: t(
+          'Harira with dates and chebakia',
+          'Harira, dattes et chebakia',
+          'Harira con dátiles y chebakia',
+          'حريرة بالتمر والشباكية',
+        ),
+      },
+      {
+        course: t('Main', 'Plat', 'Principal', 'الطبق الرئيسي'),
+        dish: t(
+          'Lamb tagine with prunes and toasted almonds',
+          'Tajine d’agneau aux pruneaux et amandes grillées',
+          'Tajín de cordero con ciruelas y almendras',
+          'طاجين لحم بالبرقوق واللوز المحمص',
+        ),
+      },
+      {
+        course: t('Sweet', 'Dessert', 'Postre', 'الحلو'),
+        dish: t(
+          'Orange blossom pastilla, mint tea',
+          'Pastilla à la fleur d’oranger, thé à la menthe',
+          'Pastela de azahar, té a la menta',
+          'بسطيلة بماء الزهر وشاي بالنعناع',
+        ),
+      },
     ],
     hours: [
-      { label: t('Breakfast', 'Petit-déjeuner', 'Desayuno', 'الإفطار'), value: t('7:30 – 11:00 · rooftop', '7 h 30 – 11 h · terrasse', '7:30 – 11:00 · azotea', '7:30 – 11:00 · السطح') },
-      { label: t('Dinner', 'Dîner', 'Cena', 'العشاء'), value: t('19:30 – 22:00 · courtyard', '19 h 30 – 22 h · patio', '19:30 – 22:00 · patio', '19:30 – 22:00 · الفناء') },
+      {
+        label: t('Breakfast', 'Petit-déjeuner', 'Desayuno', 'الإفطار'),
+        value: t('7:30 – 11:00 · rooftop', '7 h 30 – 11 h · terrasse', '7:30 – 11:00 · azotea', '7:30 – 11:00 · السطح'),
+      },
+      {
+        label: t('Dinner', 'Dîner', 'Cena', 'العشاء'),
+        value: t(
+          '19:30 – 22:00 · courtyard',
+          '19 h 30 – 22 h · patio',
+          '19:30 – 22:00 · patio',
+          '19:30 – 22:00 · الفناء',
+        ),
+      },
     ],
     price: 38,
     cta: t('Reserve a table', 'Réserver une table', 'Reservar mesa', 'احجز طاولة'),
   },
   reviews: {
     eyebrow: t('Kind words', 'Mots doux', 'Palabras amables', 'كلمات طيبة'),
-    title: t('What our guests carry home', 'Ce que nos hôtes emportent', 'Lo que nuestros huéspedes se llevan', 'ما يحمله ضيوفنا معهم'),
+    title: t(
+      'What our guests carry home',
+      'Ce que nos hôtes emportent',
+      'Lo que nuestros huéspedes se llevan',
+      'ما يحمله ضيوفنا معهم',
+    ),
   },
   location: {
     eyebrow: t('Location', 'Accès', 'Ubicación', 'الموقع'),
-    title: t('In the heart of the old city', 'Au cœur de la vieille ville', 'En el corazón de la ciudad vieja', 'في قلب المدينة القديمة'),
+    title: t(
+      'In the heart of the old city',
+      'Au cœur de la vieille ville',
+      'En el corazón de la ciudad vieja',
+      'في قلب المدينة القديمة',
+    ),
     text: t(
       'Mouassine is the medina’s quiet, artistic quarter: fountains, galleries and the city’s finest craftsmen. Everything worth seeing is a short walk away.',
       'Mouassine est le quartier calme et artistique de la médina : fontaines, galeries et les meilleurs artisans. Tout ce qui compte est à quelques pas.',
@@ -322,11 +454,31 @@ export const sections = {
       'المواسين هو الحي الهادئ والفني في المدينة العتيقة: نوافير ومعارض وأمهر الحرفيين. وكل ما يستحق الزيارة على بعد خطوات.',
     ),
     distances: [
-      { place: t('Le Jardin Secret', 'Le Jardin Secret', 'Le Jardin Secret', 'الحديقة السرية'), time: t('3 min walk', '3 min à pied', '3 min a pie', '3 دقائق سيراً') },
-      { place: t('Jemaa el-Fna', 'Jemaa el-Fna', 'Jemaa el-Fna', 'جامع الفنا'), time: t('8 min walk', '8 min à pied', '8 min a pie', '8 دقائق سيراً') },
-      { place: t('Ben Youssef Madrasa', 'Médersa Ben Youssef', 'Madrasa Ben Youssef', 'مدرسة ابن يوسف'), time: t('10 min walk', '10 min à pied', '10 min a pie', '10 دقائق سيراً') },
-      { place: t('Majorelle Garden', 'Jardin Majorelle', 'Jardín Majorelle', 'حديقة ماجوريل'), time: t('12 min by taxi', '12 min en taxi', '12 min en taxi', '12 دقيقة بسيارة الأجرة') },
-      { place: t('Marrakech Menara Airport', 'Aéroport de Marrakech-Ménara', 'Aeropuerto de Marrakech-Menara', 'مطار مراكش المنارة'), time: t('20 min by car', '20 min en voiture', '20 min en coche', '20 دقيقة بالسيارة') },
+      {
+        place: t('Le Jardin Secret', 'Le Jardin Secret', 'Le Jardin Secret', 'الحديقة السرية'),
+        time: t('3 min walk', '3 min à pied', '3 min a pie', '3 دقائق سيراً'),
+      },
+      {
+        place: t('Jemaa el-Fna', 'Jemaa el-Fna', 'Jemaa el-Fna', 'جامع الفنا'),
+        time: t('8 min walk', '8 min à pied', '8 min a pie', '8 دقائق سيراً'),
+      },
+      {
+        place: t('Ben Youssef Madrasa', 'Médersa Ben Youssef', 'Madrasa Ben Youssef', 'مدرسة ابن يوسف'),
+        time: t('10 min walk', '10 min à pied', '10 min a pie', '10 دقائق سيراً'),
+      },
+      {
+        place: t('Majorelle Garden', 'Jardin Majorelle', 'Jardín Majorelle', 'حديقة ماجوريل'),
+        time: t('12 min by taxi', '12 min en taxi', '12 min en taxi', '12 دقيقة بسيارة الأجرة'),
+      },
+      {
+        place: t(
+          'Marrakech Menara Airport',
+          'Aéroport de Marrakech-Ménara',
+          'Aeropuerto de Marrakech-Menara',
+          'مطار مراكش المنارة',
+        ),
+        time: t('20 min by car', '20 min en voiture', '20 min en coche', '20 دقيقة بالسيارة'),
+      },
     ],
     image: photos.jemaa,
     cta: t('How to find us', 'Comment nous trouver', 'Cómo encontrarnos', 'كيف تجدنا'),
@@ -337,7 +489,12 @@ export const sections = {
   },
   offers: {
     eyebrow: t('Offers', 'Offres', 'Ofertas', 'العروض'),
-    title: t('Only when you book with us', 'Uniquement en direct', 'Solo reservando con nosotros', 'حصرياً عند الحجز معنا'),
+    title: t(
+      'Only when you book with us',
+      'Uniquement en direct',
+      'Solo reservando con nosotros',
+      'حصرياً عند الحجز معنا',
+    ),
     intro: t(
       'Seasonal invitations, never found on booking platforms.',
       'Des invitations de saison, introuvables sur les plateformes.',
@@ -347,7 +504,12 @@ export const sections = {
   },
   bookDirect: {
     eyebrow: t('Book direct', 'Réservez en direct', 'Reserva directo', 'احجز مباشرة'),
-    title: t('Book with us, not with a platform', 'Réservez chez nous, pas sur une plateforme', 'Reserva con nosotros, no con una plataforma', 'احجز معنا لا مع منصة'),
+    title: t(
+      'Book with us, not with a platform',
+      'Réservez chez nous, pas sur une plateforme',
+      'Reserva con nosotros, no con una plataforma',
+      'احجز معنا لا مع منصة',
+    ),
     text: t(
       'Booking platforms take up to 18% of every stay. When you book directly, we give that back to you — as a better price and a few things we love to share.',
       'Les plateformes prélèvent jusqu’à 18 % de chaque séjour. En réservant en direct, nous vous le rendons : un meilleur prix et quelques attentions que nous aimons partager.',
@@ -358,22 +520,42 @@ export const sections = {
       {
         icon: 'tea',
         title: t('Welcome mint tea', 'Thé de bienvenue', 'Té de bienvenida', 'شاي الترحيب'),
-        text: t('Poured from a height, with almond briouats, the moment you arrive.', 'Servi de haut, avec des briouates aux amandes, dès votre arrivée.', 'Servido desde lo alto, con briouats de almendra, nada más llegar.', 'يُسكب من علٍ مع بريوات اللوز لحظة وصولك.'),
+        text: t(
+          'Poured from a height, with almond briouats, the moment you arrive.',
+          'Servi de haut, avec des briouates aux amandes, dès votre arrivée.',
+          'Servido desde lo alto, con briouats de almendra, nada más llegar.',
+          'يُسكب من علٍ مع بريوات اللوز لحظة وصولك.',
+        ),
       },
       {
         icon: 'sun',
         title: t('Breakfast included', 'Petit-déjeuner inclus', 'Desayuno incluido', 'الإفطار مشمول'),
-        text: t('Fatima’s rooftop breakfast every morning, on us.', 'Le petit-déjeuner de Fatima sur la terrasse, offert chaque matin.', 'El desayuno de Fatima en la azotea, invitamos nosotros.', 'إفطار فاطمة على السطح كل صباح، على حسابنا.'),
+        text: t(
+          'Fatima’s rooftop breakfast every morning, on us.',
+          'Le petit-déjeuner de Fatima sur la terrasse, offert chaque matin.',
+          'El desayuno de Fatima en la azotea, invitamos nosotros.',
+          'إفطار فاطمة على السطح كل صباح، على حسابنا.',
+        ),
       },
       {
         icon: 'clock',
         title: t('Late check-out', 'Départ tardif', 'Salida tardía', 'مغادرة متأخرة'),
-        text: t('Keep your room until 3 pm whenever we can.', 'Gardez votre chambre jusqu’à 15 h dès que possible.', 'Quédate en tu habitación hasta las 15:00 siempre que podamos.', 'احتفظ بغرفتك حتى الثالثة عصراً كلما أمكن.'),
+        text: t(
+          'Keep your room until 3 pm whenever we can.',
+          'Gardez votre chambre jusqu’à 15 h dès que possible.',
+          'Quédate en tu habitación hasta las 15:00 siempre que podamos.',
+          'احتفظ بغرفتك حتى الثالثة عصراً كلما أمكن.',
+        ),
       },
       {
         icon: 'gift',
         title: t('Best price, guaranteed', 'Meilleur prix garanti', 'Mejor precio garantizado', 'أفضل سعر مضمون'),
-        text: t('Find it cheaper elsewhere and we will match it — and add a hammam.', 'Moins cher ailleurs ? Nous alignons le prix et offrons un hammam.', '¿Más barato en otro sitio? Igualamos el precio y añadimos un hammam.', 'وجدت سعراً أقل؟ نطابقه ونهديك جلسة حمام.'),
+        text: t(
+          'Find it cheaper elsewhere and we will match it — and add a hammam.',
+          'Moins cher ailleurs ? Nous alignons le prix et offrons un hammam.',
+          '¿Más barato en otro sitio? Igualamos el precio y añadimos un hammam.',
+          'وجدت سعراً أقل؟ نطابقه ونهديك جلسة حمام.',
+        ),
       },
     ] satisfies Perk[],
   },
@@ -404,7 +586,12 @@ export const sections = {
   },
   directions: {
     eyebrow: t('Finding us', 'Nous trouver', 'Cómo encontrarnos', 'كيف تجدنا'),
-    title: t('Five turns from the car park to our door', 'Cinq virages du parking à notre porte', 'Cinco giros del aparcamiento a nuestra puerta', 'خمسة منعطفات من الموقف إلى بابنا'),
+    title: t(
+      'Five turns from the car park to our door',
+      'Cinq virages du parking à notre porte',
+      'Cinco giros del aparcamiento a nuestra puerta',
+      'خمسة منعطفات من الموقف إلى بابنا',
+    ),
     intro: t(
       'Every medina riad is a small adventure to find. Follow these photos — or let us meet you at the car park.',
       'Chaque riad de la médina est une petite aventure à trouver. Suivez ces photos, ou laissez-nous vous attendre au parking.',
@@ -413,7 +600,12 @@ export const sections = {
     ),
     steps: [
       {
-        title: t('Arrive at the Mouassine car park', 'Arrivez au parking de Mouassine', 'Llega al aparcamiento de Mouassine', 'الوصول إلى موقف المواسين'),
+        title: t(
+          'Arrive at the Mouassine car park',
+          'Arrivez au parking de Mouassine',
+          'Llega al aparcamiento de Mouassine',
+          'الوصول إلى موقف المواسين',
+        ),
         text: t(
           'Ask your driver for “Parking Mouassine, Rue Fatima Zohra”. Our porter waits here with a cart when you send us your arrival time.',
           'Demandez au chauffeur « Parking Mouassine, rue Fatima Zohra ». Notre porteur vous y attend avec un chariot si vous nous indiquez votre heure d’arrivée.',
@@ -433,7 +625,12 @@ export const sections = {
         image: photos.arches,
       },
       {
-        title: t('Turn left at the spice stall', 'À gauche au marchand d’épices', 'A la izquierda en el puesto de especias', 'انعطف يساراً عند بائع التوابل'),
+        title: t(
+          'Turn left at the spice stall',
+          'À gauche au marchand d’épices',
+          'A la izquierda en el puesto de especias',
+          'انعطف يساراً عند بائع التوابل',
+        ),
         text: t(
           'When you reach the stall piled with cumin and paprika, turn left into Derb el Ma. The alley narrows — you are on the right track.',
           'Au marchand d’épices aux pyramides de cumin et de paprika, tournez à gauche dans le Derb el Ma. La ruelle se resserre : vous êtes sur la bonne voie.',
@@ -453,7 +650,12 @@ export const sections = {
         image: photos.blueCourtyard,
       },
       {
-        title: t('Knock on the cedar door', 'Frappez à la porte de cèdre', 'Llama a la puerta de cedro', 'اطرق باب الأرز'),
+        title: t(
+          'Knock on the cedar door',
+          'Frappez à la porte de cèdre',
+          'Llama a la puerta de cedro',
+          'اطرق باب الأرز',
+        ),
         text: t(
           'Look for the brass hand-of-Fatima knocker and the small plaque “Dar Nour — 12”. Knock twice. Mint tea is already brewing.',
           'Cherchez le heurtoir en laiton en forme de main de Fatma et la petite plaque « Dar Nour — 12 ». Frappez deux fois. Le thé infuse déjà.',

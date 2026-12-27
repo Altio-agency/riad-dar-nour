@@ -8,7 +8,7 @@ export interface LogoProps {
   /** Optional image logo; replaces the drawn mark and wordmark. */
   src?: string;
   href?: string;
-  /** Accessible name for the home link. */
+  /** Extra text for screen readers, such as "Back to the home page". */
   label?: string;
   size?: 'sm' | 'md' | 'lg';
   className?: string;
@@ -32,7 +32,7 @@ export function Logo({
 }: LogoProps) {
   const s = sizes[size];
   return (
-    <Link href={href} aria-label={label ?? wordmark} className={cn('group inline-flex items-center gap-3', className)}>
+    <Link href={href} className={cn('group inline-flex items-center gap-3', className)}>
       {src ? (
         <Image src={src} alt={wordmark} width={s.mark * 4} height={s.mark} className="h-auto w-auto" priority />
       ) : (
@@ -57,6 +57,7 @@ export function Logo({
           </span>
         </>
       )}
+      {label ? <span className="sr-only">, {label}</span> : null}
     </Link>
   );
 }

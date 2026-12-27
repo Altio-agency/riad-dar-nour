@@ -31,7 +31,13 @@ export function SimilarRooms({
         <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {rooms.map((room, i) => (
             <Reveal key={room.slug} as="li" delay={i * 0.1}>
-              <RoomCard room={room} locale={locale} labels={labels} variant="compact" arch={i === 1 ? 'pointed' : 'round'} />
+              <RoomCard
+                room={room}
+                locale={locale}
+                labels={labels}
+                variant="compact"
+                arch={i === 1 ? 'pointed' : 'round'}
+              />
             </Reveal>
           ))}
         </ul>

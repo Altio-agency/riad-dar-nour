@@ -30,12 +30,22 @@ const claimRequest = (offer: OfferData) => ({
   offer: { title: offer.title, code: offer.code, minNights: offer.minNights },
 });
 
-function OfferMeta({ offer, locale, labels }: { offer: OfferData; locale: Locale; labels: OfferLabels & { from: string } }) {
+function OfferMeta({
+  offer,
+  locale,
+  labels,
+}: {
+  offer: OfferData;
+  locale: Locale;
+  labels: OfferLabels & { from: string };
+}) {
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
       <li className="flex items-center gap-1.5">
         <Icon name="calendar" size={16} />
-        {format(labels.validUntil, { date: formatDate(offer.validTo, locale, { day: 'numeric', month: 'long', year: 'numeric' }) })}
+        {format(labels.validUntil, {
+          date: formatDate(offer.validTo, locale, { day: 'numeric', month: 'long', year: 'numeric' }),
+        })}
       </li>
       {offer.minNights ? (
         <li className="flex items-center gap-1.5">
@@ -80,7 +90,10 @@ export function OffersSection({
           <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {offers.map((offer, i) => (
               <Reveal key={offer.slug} as="li" delay={i * 0.1}>
-                <article id={offer.slug} className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface">
+                <article
+                  id={offer.slug}
+                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface"
+                >
                   <div className="relative aspect-[16/11] overflow-hidden">
                     <Image
                       src={offer.image.src}
@@ -100,7 +113,8 @@ export function OffersSection({
                     <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{offer.description}</p>
                     {offer.price ? (
                       <p className="mt-4 text-sm text-ink-soft">
-                        {labels.from} <Price amount={offer.price} locale={locale} className="font-heading text-2xl text-ink" />
+                        {labels.from}{' '}
+                        <Price amount={offer.price} locale={locale} className="font-heading text-2xl text-ink" />
                       </p>
                     ) : null}
                     <BookButton request={claimRequest(offer)} variant="link" icon="arrow" className="mt-5 self-start">
@@ -118,7 +132,13 @@ export function OffersSection({
                 <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
                   <Reveal className={cn('lg:col-span-6', i % 2 === 1 && 'lg:order-last')}>
                     <ArchFrame variant={i % 2 === 0 ? 'pointed' : 'round'} aspect="5 / 4" outlined>
-                      <Image src={offer.image.src} alt={offer.image.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+                      <Image
+                        src={offer.image.src}
+                        alt={offer.image.alt}
+                        fill
+                        sizes="(min-width: 1024px) 45vw, 100vw"
+                        className="object-cover"
+                      />
                     </ArchFrame>
                   </Reveal>
                   <Reveal delay={0.15} className="lg:col-span-6">
@@ -129,7 +149,8 @@ export function OffersSection({
                     <p className="mt-5 text-lg leading-relaxed text-ink-soft">{offer.description}</p>
                     {offer.price ? (
                       <p className="mt-6 text-ink-soft">
-                        {labels.from} <Price amount={offer.price} locale={locale} className="font-heading text-4xl text-ink" />
+                        {labels.from}{' '}
+                        <Price amount={offer.price} locale={locale} className="font-heading text-4xl text-ink" />
                       </p>
                     ) : null}
                     <div className="mt-6">

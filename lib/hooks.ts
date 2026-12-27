@@ -1,13 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useSyncExternalStore, type RefObject } from 'react';
+
+const never = () => () => undefined;
 
 /** Calls `onDismiss` on outside click or Escape while `active`. */
-export function useDismiss(
-  ref: RefObject<HTMLElement | null>,
-  onDismiss: () => void,
-  active = true,
-): void {
+export function useDismiss(ref: RefObject<HTMLElement | null>, onDismiss: () => void, active = true): void {
   useEffect(() => {
     if (!active) return;
     const onPointer = (event: PointerEvent) => {
@@ -18,6 +16,8 @@ export function useDismiss(
       // Only the top layer closes: a dialog behind this popover must stay open.
       event.stopPropagation();
       onDismiss();
+      // Give focus back to the button that opened it.
+      ref.current?.querySelector<HTMLElement>('[aria-expanded]')?.focus();
     };
     document.addEventListener('pointerdown', onPointer);
     document.addEventListener('keydown', onKey, true);
@@ -29,36 +29,51 @@ export function useDismiss(
 }
 
 export function useMediaQuery(query: string, initial = false): boolean {
-  const [matches, setMatches] = useState(initial);
-  useEffect(() => {
-    const mql = window.matchMedia(query);
-    const update = () => setMatches(mql.matches);
-    update();
-    mql.addEventListener('change', update);
-    return () => mql.removeEventListener('change', update);
-  }, [query]);
-  return matches;
+  const subscribe = useCallback(
+    (notify: () => void) => {
+      const list = window.matchMedia(query);
+      list.addEventListener('change', notify);
+      return () => list.removeEventListener('change', notify);
+    },
+    [query],
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => initial,
+  );
+}
+
+/** False on the server and during hydration, true afterwards. */
+export function useMounted(): boolean {
+  return useSyncExternalStore(
+    never,
+    () => true,
+    () => false,
+  );
+}
+
+function onScroll(notify: () => void) {
+  window.addEventListener('scroll', notify, { passive: true });
+  return () => window.removeEventListener('scroll', notify);
 }
 
 /** True once the page has scrolled past `threshold` pixels. */
 export function useScrolled(threshold = 24): boolean {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > threshold);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [threshold]);
-  return scrolled;
+  return useSyncExternalStore(
+    onScroll,
+    () => window.scrollY > threshold,
+    () => false,
+  );
 }
 
 /** Reads the document direction (set on <html dir>). */
 export function useIsRtl(): boolean {
-  const [rtl, setRtl] = useState(false);
-  useEffect(() => {
-    setRtl(document.documentElement.dir === 'rtl');
-  }, []);
-  return rtl;
+  return useSyncExternalStore(
+    never,
+    () => document.documentElement.dir === 'rtl',
+    () => false,
+  );
 }
 
 /** Locks page scroll while `locked` is true, compensating for the scrollbar. */
@@ -121,34 +136,51 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean
   }, [ref, active]);
 }
 
+const STORAGE_EVENT = 'courtyard-storage';
+/** Keeps the choice for this visit when the browser blocks localStorage. */
+const memory = new Map<string, string>();
+
+function readStored(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key) ?? memory.get(key) ?? null;
+  } catch {
+    return memory.get(key) ?? null;
+  }
+}
+
+function onStorage(notify: () => void) {
+  window.addEventListener('storage', notify);
+  window.addEventListener(STORAGE_EVENT, notify);
+  return () => {
+    window.removeEventListener('storage', notify);
+    window.removeEventListener(STORAGE_EVENT, notify);
+  };
+}
+
 /** localStorage-backed state that is safe during SSR and in private windows. */
 export function usePersistentState<T extends string>(
   key: string,
   initial: T,
   validate: (value: string | null) => value is T,
 ): [T, (value: T) => void] {
-  const [value, setValue] = useState<T>(initial);
-
-  useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(key);
-      if (validate(stored)) setValue(stored);
-    } catch {
-      /* storage unavailable */
-    }
-  }, [key, validate]);
+  const stored = useSyncExternalStore(
+    onStorage,
+    () => readStored(key),
+    () => null,
+  );
 
   const update = useCallback(
     (next: T) => {
-      setValue(next);
+      memory.set(key, next);
       try {
         window.localStorage.setItem(key, next);
       } catch {
-        /* storage unavailable */
+        /* storage unavailable: the choice lasts for this visit */
       }
+      window.dispatchEvent(new Event(STORAGE_EVENT));
     },
     [key],
   );
 
-  return [value, update];
+  return [validate(stored) ? stored : initial, update];
 }

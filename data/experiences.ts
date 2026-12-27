@@ -60,7 +60,12 @@ export const experiences: Experience[] = [
   },
   {
     slug: 'sahara-nights',
-    title: { en: 'Three nights to the Sahara', fr: 'Trois nuits vers le Sahara', es: 'Tres noches hacia el Sáhara', ar: 'ثلاث ليالٍ إلى الصحراء' },
+    title: {
+      en: 'Three nights to the Sahara',
+      fr: 'Trois nuits vers le Sahara',
+      es: 'Tres noches hacia el Sáhara',
+      ar: 'ثلاث ليالٍ إلى الصحراء',
+    },
     summary: {
       en: 'Over the Tizi n’Tichka pass to Aït Benhaddou and the Dadès gorges, then a night under the stars in a private camp at Erg Chebbi.',
       fr: 'Par le col du Tizi n’Tichka jusqu’à Aït Benhaddou et les gorges du Dadès, puis une nuit sous les étoiles dans un camp privé de l’Erg Chebbi.',
@@ -74,7 +79,12 @@ export const experiences: Experience[] = [
   },
   {
     slug: 'rooftop-yoga',
-    title: { en: 'Sunrise yoga on the roof', fr: 'Yoga au lever du soleil', es: 'Yoga al amanecer en la azotea', ar: 'يوغا الشروق على السطح' },
+    title: {
+      en: 'Sunrise yoga on the roof',
+      fr: 'Yoga au lever du soleil',
+      es: 'Yoga al amanecer en la azotea',
+      ar: 'يوغا الشروق على السطح',
+    },
     summary: {
       en: 'A gentle hour of movement as the call to prayer drifts over the rooftops, then fresh orange juice by the plunge pool.',
       fr: 'Une heure de mouvement doux tandis que l’appel à la prière flotte sur les toits, puis un jus d’orange frais au bord du bassin.',

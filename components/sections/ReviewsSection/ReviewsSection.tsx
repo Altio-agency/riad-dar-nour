@@ -47,7 +47,10 @@ export function ReviewsSection({
   };
 
   return (
-    <section className={cn('plaster relative overflow-hidden py-24 md:py-36', className)} aria-roledescription="carousel">
+    <section
+      className={cn('plaster relative overflow-hidden py-24 md:py-36', className)}
+      aria-roledescription="carousel"
+    >
       <ZelligePattern opacity={0.05} size={72} className="text-accent" fade />
       <Container className="relative">
         <SectionTitle eyebrow={eyebrow} title={title} align="center" className="mx-auto" />
@@ -64,7 +67,9 @@ export function ReviewsSection({
                   className="group flex h-full flex-col items-center rounded-xl border border-line bg-surface/80 px-6 py-6 text-center transition-colors hover:border-brass"
                   aria-label={`${labels.sources[s.source]}: ${format(labels.outOf, { rating: nf.format(s.rating), scale: s.scale })} — ${format(labels.readOn, { source: labels.sources[s.source] })}`}
                 >
-                  <span className="text-xs font-medium uppercase tracking-[0.25em] text-ink-soft">{labels.sources[s.source]}</span>
+                  <span className="text-xs font-medium uppercase tracking-[0.25em] text-ink-soft">
+                    {labels.sources[s.source]}
+                  </span>
                   <span className="mt-2 font-heading text-5xl">
                     {nf.format(s.rating)}
                     <span className="text-xl text-ink-soft">/{s.scale}</span>
@@ -93,7 +98,11 @@ export function ReviewsSection({
                   transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                   className="text-center"
                 >
-                  <Rating value={review.rating} label={format(labels.outOf, { rating: review.rating, scale: 5 })} className="justify-center" />
+                  <Rating
+                    value={review.rating}
+                    label={format(labels.outOf, { rating: review.rating, scale: 5 })}
+                    className="justify-center"
+                  />
                   <p className="mt-6 font-heading text-2xl italic">{review.title}</p>
                   <blockquote lang={review.language} className="mt-5 text-lg leading-relaxed text-ink-soft md:text-xl">
                     <p>{review.text}</p>
@@ -125,7 +134,10 @@ export function ReviewsSection({
                   {reviews.map((r, i) => (
                     <span
                       key={r.id}
-                      className={cn('h-1.5 rounded-full transition-all duration-500', i === index ? 'w-8 bg-accent' : 'w-1.5 bg-ink/20')}
+                      className={cn(
+                        'h-1.5 rounded-full transition-all duration-500',
+                        i === index ? 'w-8 bg-accent' : 'w-1.5 bg-ink/20',
+                      )}
                     />
                   ))}
                 </div>

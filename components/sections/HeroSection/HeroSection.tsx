@@ -68,7 +68,6 @@ export function HeroSection({
   return (
     <section
       ref={ref}
-      data-hero
       aria-label={title}
       className={cn('relative bg-indigo', reduce ? 'h-svh' : 'h-[175svh]', className)}
     >

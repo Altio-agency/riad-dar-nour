@@ -1,7 +1,8 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react';
 import type { ThemeMode } from '@/config/theme.config';
+import { useMediaQuery, useMounted, usePersistentState } from '@/lib/hooks';
 import { THEME_STORAGE_KEY } from '@/lib/theme';
 
 interface ThemeContextValue {
@@ -12,28 +13,25 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+type Choice = ThemeMode | 'system';
+const isChoice = (value: string | null): value is Choice => value === 'light' || value === 'evening';
+
 export interface ThemeProviderProps {
   children: ReactNode;
 }
 
-/** Daylight / evening mode. The initial class is applied before paint by themeInitScript. */
+/** Daylight / evening mode. themeInitScript sets the first value before paint. */
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [mode, setModeState] = useState<ThemeMode>('light');
+  const [choice, setChoice] = usePersistentState<Choice>(THEME_STORAGE_KEY, 'system', isChoice);
+  const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
+  const mounted = useMounted();
+  const mode: ThemeMode = choice === 'system' ? (prefersDark ? 'evening' : 'light') : choice;
 
   useEffect(() => {
-    setModeState(document.documentElement.classList.contains('dark') ? 'evening' : 'light');
-  }, []);
+    if (mounted) document.documentElement.classList.toggle('dark', mode === 'evening');
+  }, [mode, mounted]);
 
-  const setMode = useCallback((next: ThemeMode) => {
-    setModeState(next);
-    document.documentElement.classList.toggle('dark', next === 'evening');
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      /* storage unavailable */
-    }
-  }, []);
-
+  const setMode = useCallback((next: ThemeMode) => setChoice(next), [setChoice]);
   const value = useMemo(
     () => ({ mode, setMode, toggle: () => setMode(mode === 'evening' ? 'light' : 'evening') }),
     [mode, setMode],

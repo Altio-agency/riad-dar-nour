@@ -123,7 +123,9 @@ export function MobileMenu({
                         active ? 'text-brass' : 'hover:text-brass',
                       )}
                     >
-                      <span className="w-8 font-body text-xs tabular-nums text-sand/40">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="w-8 font-body text-xs tabular-nums text-sand/75">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
                       {link.label}
                     </Link>
                   </motion.li>

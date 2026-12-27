@@ -28,7 +28,14 @@ export default async function FaqPage({ params }: LocaleParams) {
         breadcrumbs={[{ label: ui.nav.home, href: routes.home }, { label: ui.nav.faq }]}
       />
 
-      <FaqSection eyebrow={copy.faq.eyebrow} title={copy.faq.title} items={items} grouped labels={ui.faq} whatsappNumber={siteConfig.contact.whatsapp} />
+      <FaqSection
+        eyebrow={copy.faq.eyebrow}
+        title={copy.faq.title}
+        items={items}
+        grouped
+        labels={ui.faq}
+        whatsappNumber={siteConfig.contact.whatsapp}
+      />
 
       <CtaSection
         eyebrow={copy.cta.eyebrow}

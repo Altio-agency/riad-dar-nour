@@ -42,18 +42,20 @@ export function resolve<T>(value: T, locale: Locale): Resolved<T> {
     return value.map((item) => resolve(item, locale)) as Resolved<T>;
   }
   if (value !== null && typeof value === 'object') {
-    return Object.fromEntries(
-      Object.entries(value).map(([key, item]) => [key, resolve(item, locale)]),
-    ) as Resolved<T>;
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, resolve(item, locale)])) as Resolved<T>;
   }
   return value as Resolved<T>;
 }
 
 /** Replaces {placeholders} in a label: format('Hello {name}', { name: 'Amina' }). */
 export function format(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
-    key in values ? String(values[key]) : match,
-  );
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
+}
+
+/** Shortens a text at a word end, for search results. */
+export function clip(text: string, max = 155): string {
+  if (text.length <= max) return text;
+  return `${text.slice(0, max - 1).replace(/[\s,.;:،]+\S*$/u, '')}…`;
 }
 
 /** YYYY-MM-DD in local time (safe for date-only values). */

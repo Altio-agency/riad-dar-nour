@@ -28,7 +28,10 @@ for (const file of (await fs.readdir(SOURCE)).sort()) {
       height: Math.round(crop.height * height),
     });
   }
-  const info = await image.resize({ width: MAX_WIDTH, withoutEnlargement: true }).webp({ quality: 80 }).toFile(`${TARGET}/${name}.webp`);
+  const info = await image
+    .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toFile(`${TARGET}/${name}.webp`);
   sizes[name] = [info.width, info.height];
 }
 await fs.writeFile('data/image-sizes.json', `${JSON.stringify(sizes, null, 2)}\n`);

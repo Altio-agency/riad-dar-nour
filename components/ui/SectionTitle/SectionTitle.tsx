@@ -38,15 +38,16 @@ export function SectionTitle({
 }: SectionTitleProps) {
   return (
     <Reveal
-      className={cn(
-        'max-w-2xl',
-        align === 'center' && 'mx-auto text-center',
-        inverted && 'text-sand',
-        className,
-      )}
+      className={cn('max-w-2xl', align === 'center' && 'mx-auto text-center', inverted && 'text-sand', className)}
     >
       {eyebrow ? (
-        <p className={cn('eyebrow mb-4 flex items-center gap-3', align === 'center' && 'justify-center', inverted && 'text-brass')}>
+        <p
+          className={cn(
+            'eyebrow mb-4 flex items-center gap-3',
+            align === 'center' && 'justify-center',
+            inverted && 'text-brass',
+          )}
+        >
           <span aria-hidden className="inline-block h-px w-8 bg-current opacity-60" />
           {eyebrow}
         </p>

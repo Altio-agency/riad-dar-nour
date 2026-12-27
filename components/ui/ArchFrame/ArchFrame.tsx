@@ -115,7 +115,11 @@ export function ArchDivider({ className, count = 7 }: ArchDividerProps) {
           return mid ? (
             <path key={i} d={`M${x} 22 V10 C${x} 4 ${x + 7} 1 ${x + 10} 0 C${x + 13} 1 ${x + 20} 4 ${x + 20} 10 V22`} />
           ) : (
-            <path key={i} d={`M${x + 3} 22 V14 C${x + 3} 10 ${x + 7} 7 ${x + 10} 6 C${x + 13} 7 ${x + 17} 10 ${x + 17} 14 V22`} opacity="0.6" />
+            <path
+              key={i}
+              d={`M${x + 3} 22 V14 C${x + 3} 10 ${x + 7} 7 ${x + 10} 6 C${x + 13} 7 ${x + 17} 10 ${x + 17} 14 V22`}
+              opacity="0.6"
+            />
           );
         })}
       </svg>

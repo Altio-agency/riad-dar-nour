@@ -75,7 +75,14 @@ export function LocationSection({
                 />
               </Reveal>
             ) : image ? (
-              <ImageReveal src={image.src} alt={image.alt} arch="horseshoe" aspect="5 / 4" outlined sizes="(min-width: 1024px) 55vw, 100vw" />
+              <ImageReveal
+                src={image.src}
+                alt={image.alt}
+                arch="horseshoe"
+                aspect="5 / 4"
+                outlined
+                sizes="(min-width: 1024px) 55vw, 100vw"
+              />
             ) : null}
           </div>
         </div>

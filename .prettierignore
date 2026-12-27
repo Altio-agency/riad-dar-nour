@@ -1,0 +1,10 @@
+.next
+node_modules
+coverage
+generated
+public
+package-lock.json
+next-env.d.ts
+test-results
+playwright-report
+assets-src

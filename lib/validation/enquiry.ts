@@ -9,8 +9,12 @@ const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 /** Enquiry rules, shared by the form and the API. Unknown fields are dropped. */
 export const enquirySchema = z
   .object({
-    name: z.string().check(z.trim(), z.minLength(1, 'required'), z.maxLength(120, 'tooLong'), z.regex(oneLine, 'required')),
-    email: z.string().check(z.trim(), z.maxLength(200, 'invalidEmail'), z.regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalidEmail')),
+    name: z
+      .string()
+      .check(z.trim(), z.minLength(1, 'required'), z.maxLength(120, 'tooLong'), z.regex(oneLine, 'required')),
+    email: z
+      .string()
+      .check(z.trim(), z.maxLength(200, 'invalidEmail'), z.regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'invalidEmail')),
     phone: z.string().check(z.trim(), z.maxLength(40, 'tooLong'), z.regex(oneLine, 'tooLong')),
     message: z.string().check(z.trim(), z.maxLength(2000, 'tooLong')),
     checkIn: z.string().check(z.regex(isoDate, 'invalidDates')),

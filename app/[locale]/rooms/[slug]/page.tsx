@@ -13,7 +13,7 @@ import { initPage } from '@/lib/i18n';
 import { lightboxLabels, roomCardLabels } from '@/lib/labels';
 import { routes } from '@/lib/routes';
 import { breadcrumbJsonLd, buildMetadata, hotelRoomJsonLd } from '@/lib/seo';
-import { isLocale, resolve } from '@/lib/utils';
+import { clip, isLocale, resolve } from '@/lib/utils';
 
 interface RoomPageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: RoomPageProps): Promise<Metad
     locale,
     path: `${routes.rooms}/${room.slug}`,
     title: room.name,
-    description: `${room.tagline}. ${room.description}`,
+    description: clip(`${room.tagline}. ${room.description}`),
     image: room.images[0],
   });
 }
@@ -46,7 +46,10 @@ export default async function RoomPage({ params }: RoomPageProps) {
   const room = resolve(data, locale);
   const copy = resolve(sections, locale);
   const similar = resolve(
-    rooms.filter((r) => r.slug !== slug).sort((a, b) => Math.abs(a.price - data.price) - Math.abs(b.price - data.price)).slice(0, 3),
+    rooms
+      .filter((r) => r.slug !== slug)
+      .sort((a, b) => Math.abs(a.price - data.price) - Math.abs(b.price - data.price))
+      .slice(0, 3),
     locale,
   );
 

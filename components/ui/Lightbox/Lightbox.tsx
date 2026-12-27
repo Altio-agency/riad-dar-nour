@@ -65,7 +65,13 @@ export function Lightbox({ images, index, onIndexChange, labels = defaultLabels 
   };
 
   return (
-    <Modal open={open} onClose={() => onIndexChange(null)} variant="bare" title={labels.dialog} closeLabel={labels.close}>
+    <Modal
+      open={open}
+      onClose={() => onIndexChange(null)}
+      variant="bare"
+      title={labels.dialog}
+      closeLabel={labels.close}
+    >
       <div className="relative flex h-full w-full flex-col">
         <div className="flex items-center justify-between px-4 py-3 text-sm text-sand/80 sm:px-6">
           <span aria-live="polite" className="tabular-nums">
@@ -97,7 +103,14 @@ export function Lightbox({ images, index, onIndexChange, labels = defaultLabels 
                 onDragEnd={onDragEnd}
               >
                 <div className="relative h-full w-full">
-                  <Image src={current.src} alt={current.alt} fill sizes="100vw" className="object-contain" draggable={false} />
+                  <Image
+                    src={current.src}
+                    alt={current.alt}
+                    fill
+                    sizes="100vw"
+                    className="object-contain"
+                    draggable={false}
+                  />
                 </div>
                 <figcaption className="mt-4 max-w-2xl text-center text-sm text-sand/75">{current.alt}</figcaption>
               </motion.figure>

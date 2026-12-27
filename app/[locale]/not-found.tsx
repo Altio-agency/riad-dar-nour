@@ -9,7 +9,7 @@ export default async function NotFound() {
   const ui = (await getMessages()) as unknown as Messages;
 
   return (
-    <section data-hero className="relative flex min-h-[90svh] items-center overflow-hidden bg-indigo px-5 pb-20 pt-32 text-sand">
+    <section className="relative flex min-h-[90svh] items-center overflow-hidden bg-indigo px-5 pb-20 pt-32 text-sand">
       <ZelligePattern opacity={0.07} size={84} className="text-brass" />
       <div className="relative mx-auto flex max-w-xl flex-col items-center text-center">
         <ArchFrame variant="horseshoe" aspect="3 / 4" outlined className="w-40">

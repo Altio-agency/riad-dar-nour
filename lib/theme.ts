@@ -4,7 +4,13 @@ export const THEME_STORAGE_KEY = 'courtyard-theme';
 
 function hexToRgb(hex: string): string {
   const value = hex.replace('#', '');
-  const full = value.length === 3 ? value.split('').map((c) => c + c).join('') : value;
+  const full =
+    value.length === 3
+      ? value
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : value;
   const n = parseInt(full, 16);
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
 }

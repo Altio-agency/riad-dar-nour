@@ -1,4 +1,4 @@
-import type { BookingWidgetProvider, CurrencyCode, LocalizedText, SocialPlatform } from '@/types';
+import type { CurrencyCode, LocalizedText, SocialPlatform } from '@/types';
 
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const siteUrl: string =
@@ -61,8 +61,7 @@ export const siteConfig = {
 
   map: {
     /** Google Maps embed URL (Share → Embed a map). */
-    embedUrl:
-      'https://www.google.com/maps?q=31.6311,-7.9897&z=17&output=embed',
+    embedUrl: 'https://www.google.com/maps?q=31.6311,-7.9897&z=17&output=embed',
     directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=31.6311,-7.9897',
   },
 
@@ -82,7 +81,6 @@ export const siteConfig = {
      */
     mode: 'enquiry' as 'enquiry' | 'widget',
     widget: {
-      provider: 'beds24' as BookingWidgetProvider,
       /**
        * Booking engine URL. Placeholders {checkIn} {checkOut} {adults}
        * {children} are replaced with the guest's selection (YYYY-MM-DD).

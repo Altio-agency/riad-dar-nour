@@ -34,7 +34,8 @@ export function RoomCard({
 
   return (
     <article className={cn('group relative flex flex-col', className)}>
-      <Link href={href} className="block focus-visible:outline-offset-8" aria-label={`${room.name} — ${labels.viewRoom}`}>
+      <Link href={href} className="block focus-visible:outline-offset-8">
+        <span className="sr-only">{room.name}</span>
         <ArchFrame variant={arch} aspect={variant === 'feature' ? '3 / 4' : variant === 'compact' ? '4 / 5' : '4 / 5'}>
           {image ? (
             <Image
@@ -42,7 +43,11 @@ export function RoomCard({
               alt={image.alt}
               fill
               priority={priority}
-              sizes={variant === 'compact' ? '(min-width: 1024px) 25vw, 50vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'}
+              sizes={
+                variant === 'compact'
+                  ? '(min-width: 1024px) 25vw, 50vw'
+                  : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'
+              }
               className="object-cover transition-transform duration-[1.6s] ease-calm group-hover:scale-105"
             />
           ) : null}
@@ -93,7 +98,11 @@ export function RoomCard({
             aria-hidden
           >
             <span className="link-underline pb-0.5">{labels.viewRoom}</span>
-            <Icon name="arrow" size={16} className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+            <Icon
+              name="arrow"
+              size={16}
+              className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+            />
           </Link>
         ) : null}
       </div>

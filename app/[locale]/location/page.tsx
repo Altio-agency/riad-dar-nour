@@ -59,7 +59,10 @@ export default async function LocationPage({ params }: LocaleParams) {
       <FaqSection
         eyebrow={copy.faq.eyebrow}
         title={copy.faq.title}
-        items={resolve(faq.filter((f) => f.category === 'arrival'), locale)}
+        items={resolve(
+          faq.filter((f) => f.category === 'arrival'),
+          locale,
+        )}
         labels={ui.faq}
         whatsappNumber={siteConfig.contact.whatsapp}
       />

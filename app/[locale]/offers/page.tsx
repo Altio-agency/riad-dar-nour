@@ -46,7 +46,11 @@ export default async function OffersPage({ params }: LocaleParams) {
         title={copy.bookDirect.title}
         text={copy.bookDirect.text}
         perks={copy.bookDirect.perks}
-        comparison={signature?.otaPrice ? { directPrice: signature.price, otaPrice: signature.otaPrice, caption: signature.name } : undefined}
+        comparison={
+          signature?.otaPrice
+            ? { directPrice: signature.price, otaPrice: signature.otaPrice, caption: signature.name }
+            : undefined
+        }
         locale={locale}
         labels={ui.booking}
         className="plaster-alt"

@@ -51,11 +51,11 @@ export function RoomOverview({
             <dl className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-8 sm:grid-cols-3">
               {facts.map((fact) => (
                 <div key={fact.icon} className="flex items-start gap-3">
-                  <Icon name={fact.icon} className="mt-0.5 text-accent-text" />
-                  <div>
-                    <dt className="sr-only">{fact.label}</dt>
-                    <dd>{fact.value}</dd>
-                  </div>
+                  <dt>
+                    <Icon name={fact.icon} className="mt-0.5 text-accent-text" />
+                    <span className="sr-only">{fact.label}</span>
+                  </dt>
+                  <dd>{fact.value}</dd>
                 </div>
               ))}
             </dl>
@@ -74,7 +74,12 @@ export function RoomOverview({
               </div>
             ) : null}
 
-            <AmenitiesList className="mt-14" title={labels.rooms.amenitiesTitle} amenities={room.amenities} labels={labels.amenities} />
+            <AmenitiesList
+              className="mt-14"
+              title={labels.rooms.amenitiesTitle}
+              amenities={room.amenities}
+              labels={labels.amenities}
+            />
           </div>
 
           <aside className="lg:col-span-5">

@@ -3,6 +3,7 @@
 import { useId, type ReactNode } from 'react';
 import { useCurrency } from '@/components/providers/CurrencyProvider';
 import { Icon } from '@/components/ui/Icon';
+import { radioGroupKeys } from '@/lib/a11y';
 import { formatPrice } from '@/lib/currency';
 import { cn, format } from '@/lib/utils';
 import type { BedType, Locale, RoomView } from '@/types';
@@ -63,9 +64,10 @@ function Chip({ active, children, onClick }: { active: boolean; children: ReactN
       type="button"
       role="radio"
       aria-checked={active}
+      tabIndex={active ? 0 : -1}
       onClick={onClick}
       className={cn(
-        'rounded-full border px-4 py-2 text-sm transition-all duration-300',
+        'rounded-full border min-h-11 px-4 py-2 text-sm transition-all duration-300',
         active ? 'border-ink bg-ink text-canvas' : 'border-line bg-surface hover:border-ink/50',
       )}
     >
@@ -93,7 +95,10 @@ export function RoomFilters({
   const isDefault = value.view === 'any' && value.bed === 'any' && value.guests <= 1 && value.maxPrice >= priceRange[1];
 
   return (
-    <section aria-labelledby={`${id}-title`} className={cn('rounded-xl border border-line bg-surface/70 p-5 backdrop-blur sm:p-7', className)}>
+    <section
+      aria-labelledby={`${id}-title`}
+      className={cn('rounded-xl border border-line bg-surface/70 p-5 backdrop-blur sm:p-7', className)}
+    >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h2 id={`${id}-title`} className="flex items-center gap-3 font-heading text-2xl">
           <Icon name="compass" className="text-accent-text" />
@@ -119,7 +124,7 @@ export function RoomFilters({
       <div className="grid gap-7 lg:grid-cols-[1.4fr_1.2fr_0.8fr_1fr]">
         <fieldset>
           <legend className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">{labels.view}</legend>
-          <div role="radiogroup" aria-label={labels.view} className="flex flex-wrap gap-2">
+          <div role="radiogroup" onKeyDown={radioGroupKeys} aria-label={labels.view} className="flex flex-wrap gap-2">
             <Chip active={value.view === 'any'} onClick={() => set({ view: 'any' })}>
               {labels.any}
             </Chip>
@@ -133,7 +138,7 @@ export function RoomFilters({
 
         <fieldset>
           <legend className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">{labels.bed}</legend>
-          <div role="radiogroup" aria-label={labels.bed} className="flex flex-wrap gap-2">
+          <div role="radiogroup" onKeyDown={radioGroupKeys} aria-label={labels.bed} className="flex flex-wrap gap-2">
             <Chip active={value.bed === 'any'} onClick={() => set({ bed: 'any' })}>
               {labels.any}
             </Chip>
@@ -146,13 +151,15 @@ export function RoomFilters({
         </fieldset>
 
         <fieldset>
-          <legend className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">{labels.capacity}</legend>
+          <legend className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">
+            {labels.capacity}
+          </legend>
           <div className="inline-flex items-center gap-3 rounded-full border border-line bg-surface p-1">
             <button
               type="button"
               onClick={() => set({ guests: Math.max(1, value.guests - 1) })}
               disabled={value.guests <= 1}
-              className="grid h-9 w-9 place-items-center rounded-full transition-colors hover:bg-ink/5 disabled:opacity-30"
+              className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ink/5 disabled:opacity-30"
               aria-label={`− ${labels.capacity}`}
             >
               <Icon name="minus" size={16} />
@@ -164,7 +171,7 @@ export function RoomFilters({
               type="button"
               onClick={() => set({ guests: Math.min(maxGuests, value.guests + 1) })}
               disabled={value.guests >= maxGuests}
-              className="grid h-9 w-9 place-items-center rounded-full transition-colors hover:bg-ink/5 disabled:opacity-30"
+              className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ink/5 disabled:opacity-30"
               aria-label={`+ ${labels.capacity}`}
             >
               <Icon name="plus" size={16} />
@@ -173,7 +180,10 @@ export function RoomFilters({
         </fieldset>
 
         <div>
-          <label htmlFor={`${id}-price`} className="mb-3 block text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">
+          <label
+            htmlFor={`${id}-price`}
+            className="mb-3 block text-xs font-medium uppercase tracking-[0.2em] text-ink-soft"
+          >
             {format(labels.maxPrice, { amount: formatPrice(value.maxPrice, currency, locale) })}
           </label>
           <input

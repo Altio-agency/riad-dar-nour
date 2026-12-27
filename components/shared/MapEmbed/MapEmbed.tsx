@@ -34,7 +34,10 @@ export function MapEmbed({
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className={cn('relative overflow-hidden rounded-xl border border-line bg-surface-alt', className)} style={{ aspectRatio: aspect }}>
+    <div
+      className={cn('relative overflow-hidden rounded-xl border border-line bg-surface-alt', className)}
+      style={{ aspectRatio: aspect }}
+    >
       {loaded ? (
         <iframe
           src={embedUrl}

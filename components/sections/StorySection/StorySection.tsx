@@ -32,7 +32,9 @@ export interface StorySectionProps {
 export function StorySection({
   eyebrow = 'Welcome',
   title = 'A house built around its light',
-  paragraphs = ['Behind an unmarked cedar door, the alley falls away and a courtyard of orange trees opens to the sky.'],
+  paragraphs = [
+    'Behind an unmarked cedar door, the alley falls away and a courtyard of orange trees opens to the sky.',
+  ],
   signature,
   stats = [],
   images = [],
@@ -47,7 +49,11 @@ export function StorySection({
   return (
     <section
       id={id}
-      className={cn('plaster mashrabiya-light overflow-hidden py-24 md:py-36', tone === 'alt' && 'plaster-alt', className)}
+      className={cn(
+        'plaster mashrabiya-light overflow-hidden py-24 md:py-36',
+        tone === 'alt' && 'plaster-alt',
+        className,
+      )}
     >
       <ZelligePattern opacity={0.04} size={110} className="text-ink" fade />
       <Container className="relative">
@@ -55,11 +61,26 @@ export function StorySection({
           {/* Image composition */}
           <div className={cn('relative lg:col-span-6', reverse && 'lg:order-last')}>
             <div className="relative ms-0 w-[82%] lg:w-[78%]">
-              {primary ? <ImageReveal src={primary.src} alt={primary.alt} arch="round" aspect="3 / 4" outlined sizes="(min-width: 1024px) 38vw, 80vw" /> : null}
+              {primary ? (
+                <ImageReveal
+                  src={primary.src}
+                  alt={primary.alt}
+                  arch="round"
+                  aspect="3 / 4"
+                  outlined
+                  sizes="(min-width: 1024px) 38vw, 80vw"
+                />
+              ) : null}
             </div>
             {secondary ? (
               <div className="absolute -bottom-10 end-0 w-[46%] border-[6px] border-canvas shadow-2xl lg:-bottom-16">
-                <ImageReveal src={secondary.src} alt={secondary.alt} aspect="4 / 5" delay={0.3} sizes="(min-width: 1024px) 22vw, 45vw" />
+                <ImageReveal
+                  src={secondary.src}
+                  alt={secondary.alt}
+                  aspect="4 / 5"
+                  delay={0.3}
+                  sizes="(min-width: 1024px) 22vw, 45vw"
+                />
               </div>
             ) : null}
           </div>

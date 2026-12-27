@@ -54,7 +54,14 @@ export function ImageReveal({
       animate={reduce || inView ? { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 } : undefined}
       transition={{ duration: 1.6, delay, ease: [0.22, 1, 0.36, 1] }}
     >
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={cn('object-cover', imageClassName)} />
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className={cn('object-cover', imageClassName)}
+      />
     </motion.div>
   );
 

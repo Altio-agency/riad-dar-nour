@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { CurrencySwitcher } from '@/components/layout/CurrencySwitcher';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { MobileMenu, type MobileMenuLabels } from '@/components/layout/MobileMenu';
@@ -47,8 +47,7 @@ const defaultLabels: NavbarLabels = {
 };
 
 /**
- * Transparent over the hero, solid once the page scrolls (or when the page
- * has no hero). Hides while scrolling down and returns on the way up.
+ * Transparent over the hero, solid once the page scrolls. Hides while scrolling down and returns on the way up.
  */
 export function Navbar({
   links = [],
@@ -62,16 +61,10 @@ export function Navbar({
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [hasHero, setHasHero] = useState(true);
   const pathname = usePathname();
   const { scrollY } = useScroll();
   const reduce = useReducedMotion();
   const { open: openBooking } = useBooking();
-
-  useEffect(() => {
-    setHasHero(!!document.querySelector('[data-hero]'));
-    setMenuOpen(false);
-  }, [pathname]);
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const previous = scrollY.getPrevious() ?? 0;
@@ -81,7 +74,7 @@ export function Navbar({
   });
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
-  const solid = scrolled || !hasHero;
+  const solid = scrolled;
 
   return (
     <>

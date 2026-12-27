@@ -29,9 +29,8 @@ export function ThemeToggle({ labels = defaultLabels, showLabel = false, classNa
       type="button"
       onClick={toggle}
       aria-label={evening ? labels.toLight : labels.toEvening}
-      aria-pressed={evening}
       className={cn(
-        'relative flex h-10 items-center gap-2 overflow-hidden rounded-full px-2.5 text-sm transition-colors hover:bg-tint',
+        'relative flex h-11 min-w-11 justify-center items-center gap-2 overflow-hidden rounded-full px-2.5 text-sm transition-colors hover:bg-tint',
         className,
       )}
     >

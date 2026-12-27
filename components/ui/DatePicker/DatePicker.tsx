@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { useDismiss, useIsRtl } from '@/lib/hooks';
+import { useDismiss, useIsRtl, useMediaQuery } from '@/lib/hooks';
 import { addDays, cn, format, formatDate, intlLocale, isSameDay, nightsBetween, startOfDay } from '@/lib/utils';
 import type { DateRange, Locale } from '@/types';
 import { Icon } from '../Icon';
@@ -86,7 +86,9 @@ export function Calendar({
     return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(2024, 0, 1 + i))); // 1 Jan 2024 is a Monday
   }, [locale]);
 
-  const visibleMonths = Array.from({ length: months }, (_, i) => new Date(view.getFullYear(), view.getMonth() + i, 1));
+  // Phones show one month, so keyboard focus never lands on a hidden day.
+  const shown = useMediaQuery('(min-width: 768px)') ? months : 1;
+  const visibleMonths = Array.from({ length: shown }, (_, i) => new Date(view.getFullYear(), view.getMonth() + i, 1));
 
   const select = (day: Date) => {
     const { checkIn, checkOut } = value;
@@ -100,15 +102,19 @@ export function Calendar({
     onComplete?.();
   };
 
+  // One day must always be reachable with Tab, also after changing the month.
+  const lastDay = new Date(view.getFullYear(), view.getMonth() + shown, 0);
+  const tabDay = focused >= view && focused <= lastDay && focused >= today ? focused : view < today ? today : view;
+
   const moveFocus = (days: number) => {
-    let next = addDays(focused, days);
+    let next = addDays(tabDay, days);
     if (next < today) next = today;
     setFocused(next);
     shouldFocus.current = true;
     const firstVisible = view;
-    const lastVisible = new Date(view.getFullYear(), view.getMonth() + months, 0);
+    const lastVisible = new Date(view.getFullYear(), view.getMonth() + shown, 0);
     if (next < firstVisible) setView(new Date(next.getFullYear(), next.getMonth(), 1));
-    if (next > lastVisible) setView(new Date(next.getFullYear(), next.getMonth() - months + 1, 1));
+    if (next > lastVisible) setView(new Date(next.getFullYear(), next.getMonth() - shown + 1, 1));
   };
 
   useEffect(() => {
@@ -154,7 +160,7 @@ export function Calendar({
           type="button"
           onClick={() => setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))}
           disabled={!canGoBack}
-          className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-ink/5 disabled:opacity-30"
+          className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ink/5 disabled:opacity-30"
           aria-label={labels.prevMonth}
         >
           <Icon name="chevronLeft" />
@@ -165,7 +171,7 @@ export function Calendar({
         <button
           type="button"
           onClick={() => setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))}
-          className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-ink/5"
+          className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-ink/5"
           aria-label={labels.nextMonth}
         >
           <Icon name="chevronRight" />
@@ -173,8 +179,8 @@ export function Calendar({
       </div>
 
       <div className="grid gap-8 md:grid-cols-2" onKeyDown={onKeyDown} onMouseLeave={() => setHover(null)}>
-        {visibleMonths.map((month, monthIndex) => (
-          <div key={month.toISOString()} className={cn(monthIndex > 0 && 'hidden md:block', months === 1 && 'md:col-span-2')}>
+        {visibleMonths.map((month) => (
+          <div key={month.toISOString()} className={cn(shown === 1 && 'md:col-span-2')}>
             <p className="mb-3 text-center font-heading text-xl capitalize">
               {formatDate(month, locale, { month: 'long', year: 'numeric' })}
             </p>
@@ -185,7 +191,11 @@ export function Calendar({
                 </span>
               ))}
             </div>
-            <div className="grid grid-cols-7 gap-y-1" role="group" aria-label={formatDate(month, locale, { month: 'long', year: 'numeric' })}>
+            <div
+              className="grid grid-cols-7 gap-y-1"
+              role="group"
+              aria-label={formatDate(month, locale, { month: 'long', year: 'numeric' })}
+            >
               {monthMatrix(month.getFullYear(), month.getMonth()).map((day, i) => {
                 if (!day) return <span key={`empty-${i}`} />;
                 const disabled = day < today;
@@ -199,7 +209,9 @@ export function Calendar({
                     className={cn(
                       'relative flex justify-center',
                       between && 'bg-accent/10',
-                      isStart && value.checkOut && 'bg-gradient-to-r from-transparent from-50% to-accent/10 to-50% rtl:bg-gradient-to-l',
+                      isStart &&
+                        value.checkOut &&
+                        'bg-gradient-to-r from-transparent from-50% to-accent/10 to-50% rtl:bg-gradient-to-l',
                       isEnd && 'bg-gradient-to-l from-transparent from-50% to-accent/10 to-50% rtl:bg-gradient-to-r',
                     )}
                   >
@@ -210,14 +222,19 @@ export function Calendar({
                       }}
                       type="button"
                       disabled={disabled}
-                      tabIndex={isSameDay(day, focused) ? 0 : -1}
+                      tabIndex={isSameDay(day, tabDay) ? 0 : -1}
                       onClick={() => select(day)}
                       onMouseEnter={() => setHover(day)}
                       onFocus={() => setFocused(day)}
                       aria-pressed={selected}
-                      aria-label={formatDate(day, locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+                      aria-label={formatDate(day, locale, {
+                        weekday: 'long',
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                      })}
                       className={cn(
-                        'relative grid h-10 w-10 place-items-center rounded-full text-sm tabular-nums transition-colors duration-200',
+                        'relative grid h-11 w-full max-w-11 place-items-center rounded-full text-sm tabular-nums transition-colors duration-200',
                         'disabled:cursor-not-allowed disabled:text-ink-soft/40 disabled:line-through',
                         !selected && !disabled && 'hover:bg-ink/10',
                         selected && 'bg-accent font-medium text-on-accent',
@@ -306,7 +323,7 @@ export function DatePicker({
         <span className={cn('mt-1 text-base', !date && 'text-ink-soft')}>{display(date)}</span>
       </span>
     ) : (
-      <span className="flex flex-1 flex-col items-start rounded-md border border-line bg-surface px-4 py-2.5 text-start transition-colors group-hover:border-ink/40">
+      <span className="flex flex-1 flex-col items-start rounded-md border border-field-line bg-surface px-4 py-2.5 text-start transition-colors group-hover:border-ink/40">
         <span className="text-xs text-ink-soft">{label}</span>
         <span className={cn('text-base', !date && 'text-ink-soft')}>{display(date)}</span>
       </span>
@@ -349,14 +366,14 @@ export function DatePicker({
               <button
                 type="button"
                 onClick={() => setRange({ checkIn: null, checkOut: null })}
-                className="text-sm text-ink-soft underline-offset-4 hover:text-ink hover:underline"
+                className="min-h-11 text-sm text-ink-soft underline-offset-4 hover:text-ink hover:underline"
               >
                 {labels.clearDates}
               </button>
               <button
                 type="button"
                 onClick={close}
-                className="rounded-full bg-ink px-5 py-2 text-sm font-medium text-canvas transition-colors hover:bg-ink/90"
+                className="rounded-full bg-ink min-h-11 px-5 py-2 text-sm font-medium text-canvas transition-colors hover:bg-ink/90"
               >
                 {labels.done}
               </button>

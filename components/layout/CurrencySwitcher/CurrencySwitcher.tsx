@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useId, useRef, useState } from 'react';
 import { useCurrency } from '@/components/providers/CurrencyProvider';
 import { Icon } from '@/components/ui/Icon';
+import { radioGroupKeys } from '@/lib/a11y';
 import { SUPPORTED_CURRENCIES, currencySymbol } from '@/lib/currency';
 import { useDismiss } from '@/lib/hooks';
 import { cn } from '@/lib/utils';
@@ -35,16 +36,22 @@ export function CurrencySwitcher({
 
   if (variant === 'list') {
     return (
-      <div role="radiogroup" aria-label={label} className={cn('flex flex-wrap gap-2', className)}>
+      <div
+        role="radiogroup"
+        onKeyDown={radioGroupKeys}
+        aria-label={label}
+        className={cn('flex flex-wrap gap-2', className)}
+      >
         {currencies.map((code) => (
           <button
             key={code}
             type="button"
             role="radio"
             aria-checked={code === currency}
+            tabIndex={code === currency ? 0 : -1}
             onClick={() => setCurrency(code)}
             className={cn(
-              'rounded-full border px-4 py-2 text-sm transition-colors',
+              'rounded-full border min-h-11 px-4 py-2 text-sm transition-colors',
               code === currency ? 'border-current bg-tint font-medium' : 'border-tint opacity-70 hover:opacity-100',
             )}
           >
@@ -63,7 +70,7 @@ export function CurrencySwitcher({
         aria-expanded={open}
         aria-controls={`${id}-list`}
         aria-label={`${label}: ${currency}`}
-        className="flex h-10 items-center gap-1 rounded-full px-3 text-sm font-medium tracking-wider transition-colors hover:bg-tint"
+        className="flex h-11 items-center gap-1 rounded-full px-3 text-sm font-medium tracking-wider transition-colors hover:bg-tint"
         suppressHydrationWarning
       >
         <span suppressHydrationWarning>{currency}</span>
@@ -73,7 +80,6 @@ export function CurrencySwitcher({
         {open ? (
           <motion.ul
             id={`${id}-list`}
-            role="listbox"
             aria-label={label}
             initial={{ opacity: 0, y: placement === 'top' ? 6 : -6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -85,15 +91,16 @@ export function CurrencySwitcher({
             )}
           >
             {currencies.map((code) => (
-              <li key={code} role="option" aria-selected={code === currency}>
+              <li key={code}>
                 <button
                   type="button"
+                  aria-pressed={code === currency}
                   onClick={() => {
                     setCurrency(code);
                     close();
                   }}
                   className={cn(
-                    'flex w-full items-center justify-between gap-4 px-4 py-2.5 text-sm transition-colors hover:bg-ink/5',
+                    'flex w-full items-center justify-between gap-4 min-h-11 px-4 py-2.5 text-sm transition-colors hover:bg-ink/5',
                     code === currency && 'font-medium text-accent-text',
                   )}
                 >

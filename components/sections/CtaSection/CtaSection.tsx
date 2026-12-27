@@ -58,7 +58,13 @@ export function CtaSection({
               <div className="relative mx-auto max-w-md">
                 <div aria-hidden className="absolute -inset-10 rounded-full bg-glow/25 blur-3xl" />
                 <ArchFrame variant="horseshoe" aspect="4 / 5" outlined>
-                  <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 28rem, 90vw" className="object-cover" />
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(min-width: 1024px) 28rem, 90vw"
+                    className="object-cover"
+                  />
                 </ArchFrame>
               </div>
             </Reveal>

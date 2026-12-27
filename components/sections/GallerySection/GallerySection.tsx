@@ -9,6 +9,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Lightbox, type LightboxLabels } from '@/components/ui/Lightbox';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { ZelligePattern } from '@/components/ui/ZelligePattern';
+import { radioGroupKeys } from '@/lib/a11y';
 import { cn } from '@/lib/utils';
 import type { GalleryCategory, GalleryImageData } from '@/types';
 
@@ -81,16 +82,22 @@ export function GallerySection({
         </div>
 
         {filterable && categories.length > 0 ? (
-          <div role="radiogroup" aria-label={labels.filterLabel} className="scrollbar-none -mx-5 mb-10 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
+          <div
+            role="radiogroup"
+            onKeyDown={radioGroupKeys}
+            aria-label={labels.filterLabel}
+            className="scrollbar-none -mx-5 mb-10 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0"
+          >
             {(['all', ...categories] as const).map((cat) => (
               <button
                 key={cat}
                 type="button"
                 role="radio"
                 aria-checked={filter === cat}
+                tabIndex={filter === cat ? 0 : -1}
                 onClick={() => setFilter(cat)}
                 className={cn(
-                  'shrink-0 rounded-full border px-5 py-2 text-sm transition-colors duration-300',
+                  'shrink-0 rounded-full border min-h-11 px-5 py-2 text-sm transition-colors duration-300',
                   filter === cat ? 'border-ink bg-ink text-canvas' : 'border-line hover:border-ink/50',
                 )}
               >
@@ -114,7 +121,9 @@ export function GallerySection({
                 <button
                   type="button"
                   onClick={() => setIndex(i)}
-                  aria-label={labels.openPhoto.replace('{index}', String(i + 1)).replace('{total}', String(visible.length))}
+                  aria-label={labels.openPhoto
+                    .replace('{index}', String(i + 1))
+                    .replace('{total}', String(visible.length))}
                   className={cn(
                     'group relative block w-full overflow-hidden',
                     i % 5 === 0 ? 'aspect-[3/4] rounded-t-[999px]' : i % 3 === 0 ? 'aspect-square' : 'aspect-[4/5]',

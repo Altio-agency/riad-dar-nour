@@ -46,7 +46,10 @@ export function WalkingDirections({
         {samplePhotos ? <p className="mt-6 text-center text-sm text-ink-soft">{labels.samplePhotos}</p> : null}
 
         <ol className="relative mt-20">
-          <span aria-hidden className="absolute bottom-0 start-6 top-0 w-px border-s border-dashed border-brass/60 md:start-1/2" />
+          <span
+            aria-hidden
+            className="absolute bottom-0 start-6 top-0 w-px border-s border-dashed border-brass/60 md:start-1/2"
+          />
           {steps.map((step, i) => {
             const even = i % 2 === 0;
             return (

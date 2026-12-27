@@ -36,7 +36,11 @@ export default async function ContactPage({ params }: LocaleParams) {
         title={copy.contact.title}
         intro={copy.contact.intro}
         contact={{
-          addressLines: [contact.address.street, `${contact.address.postalCode} ${contact.address.city}`, contact.address.countryName],
+          addressLines: [
+            contact.address.street,
+            `${contact.address.postalCode} ${contact.address.city}`,
+            contact.address.countryName,
+          ],
           phone: contact.phone,
           email: contact.email,
           whatsapp: contact.whatsapp,

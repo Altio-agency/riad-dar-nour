@@ -119,9 +119,18 @@ export function ExperiencesSection({
       </Container>
 
       {layout === 'scroll' ? (
-        <div className="scrollbar-none flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-4 sm:px-8 lg:px-[max(3rem,calc((100vw-84rem)/2+3rem))]">
+        <div
+          tabIndex={0}
+          role="group"
+          aria-label={title}
+          className="scrollbar-none flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-5 pb-4 sm:px-8 lg:px-[max(3rem,calc((100vw-84rem)/2+3rem))]"
+        >
           {experiences.map((experience, i) => (
-            <Reveal key={experience.slug} delay={i * 0.08} className="w-[78vw] shrink-0 snap-start sm:w-[44vw] lg:w-[24rem]">
+            <Reveal
+              key={experience.slug}
+              delay={i * 0.08}
+              className="w-[78vw] shrink-0 snap-start sm:w-[44vw] lg:w-[24rem]"
+            >
               <ExperienceCard
                 experience={experience}
                 locale={locale}

@@ -96,17 +96,19 @@ export function BookingPanel({
             maxChildren={maxChildren}
             minNights={minNights}
           />
-          {whatsappNumber ? <p className="mt-8 border-t border-line pt-6 text-center text-sm text-ink-soft">
-            <a
-              href={whatsappUrl(undefined, whatsappNumber)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-medium text-ink underline-offset-4 hover:underline"
-            >
-              <Icon name="whatsapp" size={18} />
-              {labels.orWhatsApp}
-            </a>
-          </p> : null}
+          {whatsappNumber ? (
+            <p className="mt-8 border-t border-line pt-6 text-center text-sm text-ink-soft">
+              <a
+                href={whatsappUrl(undefined, whatsappNumber)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-medium text-ink underline-offset-4 hover:underline"
+              >
+                <Icon name="whatsapp" size={18} />
+                {labels.orWhatsApp}
+              </a>
+            </p>
+          ) : null}
         </>
       )}
     </Modal>

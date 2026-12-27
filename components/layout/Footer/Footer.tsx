@@ -100,10 +100,12 @@ export function Footer({
           <div className="lg:col-span-4">
             <Logo {...logo} size="md" />
             <p className="mt-6 max-w-sm font-heading text-2xl leading-snug text-sand/90">{story}</p>
-            {social.length > 0 ? <div className="mt-8">
-              <p className="mb-3 text-xs uppercase tracking-[0.25em] text-sand/60">{labels.follow}</p>
-              <SocialLinks links={social} />
-            </div> : null}
+            {social.length > 0 ? (
+              <div className="mt-8">
+                <p className="mb-3 text-xs uppercase tracking-[0.25em] text-sand/60">{labels.follow}</p>
+                <SocialLinks links={social} />
+              </div>
+            ) : null}
           </div>
 
           <div className="grid gap-10 sm:grid-cols-2 lg:col-span-4">
@@ -130,7 +132,12 @@ export function Footer({
                   ))}
                 </p>
                 {mapUrl ? (
-                  <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-brass hover:text-sand">
+                  <a
+                    href={mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm text-brass hover:text-sand"
+                  >
                     <Icon name="mapPin" size={16} />
                     {labels.openMap}
                   </a>
@@ -141,15 +148,17 @@ export function Footer({
                 <a href={`mailto:${contact.email}`} className="block break-all hover:text-sand">
                   {contact.email}
                 </a>
-                {contact.whatsapp ? <a
-                  href={whatsappUrl(undefined, contact.whatsapp)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-sand"
-                >
-                  <Icon name="whatsapp" size={16} />
-                  {labels.whatsapp}
-                </a> : null}
+                {contact.whatsapp ? (
+                  <a
+                    href={whatsappUrl(undefined, contact.whatsapp)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-sand"
+                  >
+                    <Icon name="whatsapp" size={16} />
+                    {labels.whatsapp}
+                  </a>
+                ) : null}
                 {hours ? (
                   <p>
                     <span className="block text-sand/75">{hours.label}</span>
@@ -181,11 +190,13 @@ export function Footer({
             </div>
           </div>
 
-          {newsletterEndpoint ? <div className="lg:col-span-4">
-            <h2 className="font-heading text-3xl">{labels.newsletterTitle}</h2>
-            <p className="mt-3 max-w-sm text-sand/75">{labels.newsletterText}</p>
-            <NewsletterForm labels={labels} endpoint={newsletterEndpoint} className="mt-6" />
-          </div> : null}
+          {newsletterEndpoint ? (
+            <div className="lg:col-span-4">
+              <h2 className="font-heading text-3xl">{labels.newsletterTitle}</h2>
+              <p className="mt-3 max-w-sm text-sand/75">{labels.newsletterText}</p>
+              <NewsletterForm labels={labels} endpoint={newsletterEndpoint} className="mt-6" />
+            </div>
+          ) : null}
         </div>
 
         <div className="mt-16 flex flex-col gap-6 border-t border-sand/15 pt-8 text-sm text-sand/60 md:flex-row md:items-center md:justify-between">

@@ -118,7 +118,7 @@ export function OfferPopup({
                 type="button"
                 onClick={dismiss}
                 aria-label={labels.close}
-                className="absolute end-2 top-2 grid h-9 w-9 place-items-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
+                className="absolute end-2 top-2 grid h-11 w-11 place-items-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
               >
                 <Icon name="close" size={18} />
               </button>
@@ -131,7 +131,7 @@ export function OfferPopup({
                 <button
                   type="button"
                   onClick={copy}
-                  className="mt-4 flex w-full items-center justify-between rounded-md border border-dashed border-brass px-3 py-2 text-sm transition-colors hover:bg-brass/10"
+                  className="mt-4 flex w-full items-center justify-between rounded-md border border-dashed border-brass min-h-11 px-3 py-2 text-sm transition-colors hover:bg-brass/10"
                   aria-label={`${labels.copyCode}: ${code}`}
                 >
                   <span>
@@ -150,11 +150,15 @@ export function OfferPopup({
                     dismiss();
                     open({ offer: { title, code, minNights } });
                   }}
-                  className="rounded-t-[999px] rounded-b-md bg-accent px-4 pb-2 pt-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent/90"
+                  className="rounded-t-[999px] rounded-b-md bg-accent min-h-11 px-4 pb-2 pt-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent/90"
                 >
                   {labels.claim}
                 </button>
-                <button type="button" onClick={dismiss} className="text-sm text-ink-soft underline-offset-4 hover:underline">
+                <button
+                  type="button"
+                  onClick={dismiss}
+                  className="min-h-11 text-sm text-ink-soft underline-offset-4 hover:underline"
+                >
                   {labels.popupDismiss}
                 </button>
               </div>

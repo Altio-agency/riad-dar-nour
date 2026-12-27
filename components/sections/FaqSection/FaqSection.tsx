@@ -31,7 +31,8 @@ export function FaqSection({
   className,
 }: FaqSectionProps) {
   const categories = Array.from(new Set(items.map((i) => i.category)));
-  const toAccordion = (list: FaqData[]) => list.map((i) => ({ id: i.id, title: i.question, content: <p>{i.answer}</p> }));
+  const toAccordion = (list: FaqData[]) =>
+    list.map((i) => ({ id: i.id, title: i.question, content: <p>{i.answer}</p> }));
 
   return (
     <section className={cn('plaster py-24 md:py-36', className)}>
@@ -43,7 +44,14 @@ export function FaqSection({
               {whatsappNumber ? (
                 <div className="mt-10 rounded-xl border border-line bg-surface p-6">
                   <p className="font-heading text-2xl">{labels.stillQuestions}</p>
-                  <Button href={whatsappUrl(undefined, whatsappNumber)} external variant="outline" icon="whatsapp" iconPosition="start" className="mt-4">
+                  <Button
+                    href={whatsappUrl(undefined, whatsappNumber)}
+                    external
+                    variant="outline"
+                    icon="whatsapp"
+                    iconPosition="start"
+                    className="mt-4"
+                  >
                     {labels.askUs}
                   </Button>
                 </div>

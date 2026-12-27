@@ -49,14 +49,20 @@ export default async function DiningPage({ params }: LocaleParams) {
       <GallerySection
         eyebrow={copy.gallery.eyebrow}
         title={copy.dining.menuTitle}
-        images={resolve(gallery.filter((g) => g.category === 'dining' || g.category === 'rooftop'), locale)}
+        images={resolve(
+          gallery.filter((g) => g.category === 'dining' || g.category === 'rooftop'),
+          locale,
+        )}
         labels={{ ...ui.gallery, ...lightboxLabels(ui), openPhoto: ui.rooms.openPhoto }}
       />
 
       <FaqSection
         eyebrow={copy.faq.eyebrow}
         title={copy.faq.title}
-        items={resolve(faq.filter((f) => f.category === 'dining' || f.id === 'book-direct'), locale)}
+        items={resolve(
+          faq.filter((f) => f.category === 'dining' || f.id === 'book-direct'),
+          locale,
+        )}
         labels={ui.faq}
         whatsappNumber={siteConfig.contact.whatsapp}
         className="plaster-alt"

@@ -72,7 +72,11 @@ export default async function LocaleLayout({
   const { contact, navigation } = siteConfig;
   const popupOffer = getOffer(siteConfig.offerPopup.offerSlug);
   const offer = popupOffer ? resolve(popupOffer, locale) : null;
-  const roomOptions = rooms.map((room) => ({ value: room.slug, label: resolve(room.name, locale), capacity: room.capacity }));
+  const roomOptions = rooms.map((room) => ({
+    value: room.slug,
+    label: resolve(room.name, locale),
+    capacity: room.capacity,
+  }));
   const fromPrice = Math.min(...rooms.map((room) => room.price));
   const logo = { wordmark: siteConfig.logo.wordmark, sub: siteConfig.logo.sub, src: siteConfig.logo.src || undefined };
   const contactShort = { phone: contact.phone, email: contact.email };
@@ -109,7 +113,11 @@ export default async function LocaleLayout({
                   logo={logo}
                   story={resolve(footerContent.story, locale)}
                   contact={{
-                    addressLines: [contact.address.street, `${contact.address.postalCode} ${contact.address.city}`, contact.address.countryName],
+                    addressLines: [
+                      contact.address.street,
+                      `${contact.address.postalCode} ${contact.address.city}`,
+                      contact.address.countryName,
+                    ],
                     phone: contact.phone,
                     email: contact.email,
                     whatsapp: contact.whatsapp,
@@ -118,13 +126,25 @@ export default async function LocaleLayout({
                   social={[...siteConfig.social]}
                   mapUrl={siteConfig.map.directionsUrl}
                   newsletterEndpoint={siteConfig.newsletter.endpoint}
-                  legalLinks={legalPages.map((page) => ({ href: `/legal/${page.slug}`, label: resolve(page.title, locale) }))}
+                  legalLinks={legalPages.map((page) => ({
+                    href: `/legal/${page.slug}`,
+                    label: resolve(page.title, locale),
+                  }))}
                   hours={{ label: ui.contact.hours, value: ui.contact.hoursValue }}
-                  labels={{ ...ui.footer, currency: ui.switchers.currency, language: ui.switchers.language, whatsapp: ui.contact.whatsapp }}
+                  labels={{
+                    ...ui.footer,
+                    currency: ui.switchers.currency,
+                    language: ui.switchers.language,
+                    whatsapp: ui.contact.whatsapp,
+                  }}
                 />
 
                 {contact.whatsapp ? (
-                  <WhatsAppButton number={contact.whatsapp} message={ui.contact.whatsappHello} label={ui.contact.chat} />
+                  <WhatsAppButton
+                    number={contact.whatsapp}
+                    message={ui.contact.whatsappHello}
+                    label={ui.contact.chat}
+                  />
                 ) : null}
                 <StickyMobileBookingBar fromPrice={fromPrice} locale={locale} labels={ui.booking} />
                 <BookingPanel

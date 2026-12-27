@@ -66,7 +66,12 @@ export function RoomGallery({ images = [], labels = defaultLabels, className }: 
         {rest.slice(0, 2).map((image, i) =>
           trigger(
             i + 1,
-            <div className={cn('relative overflow-hidden rounded-lg', i === 0 ? 'aspect-[4/3]' : 'aspect-[4/3] md:aspect-[16/10]')}>
+            <div
+              className={cn(
+                'relative overflow-hidden rounded-lg',
+                i === 0 ? 'aspect-[4/3]' : 'aspect-[4/3] md:aspect-[16/10]',
+              )}
+            >
               <Image
                 src={image.src}
                 alt={image.alt}

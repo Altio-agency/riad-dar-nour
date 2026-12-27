@@ -78,9 +78,18 @@ export function NewsletterForm({ labels, endpoint, className }: NewsletterFormPr
       <p
         id={`${id}-status`}
         role="status"
-        className={cn('mt-3 min-h-[1.25rem] text-sm', status === 'error' || status === 'failed' ? 'text-glow' : 'text-sand/75')}
+        className={cn(
+          'mt-3 min-h-[1.25rem] text-sm',
+          status === 'error' || status === 'failed' ? 'text-glow' : 'text-sand/75',
+        )}
       >
-        {status === 'done' ? labels.subscribed : status === 'error' ? labels.subscribeError : status === 'failed' ? labels.newsletterFailed : ''}
+        {status === 'done'
+          ? labels.subscribed
+          : status === 'error'
+            ? labels.subscribeError
+            : status === 'failed'
+              ? labels.newsletterFailed
+              : ''}
       </p>
     </form>
   );

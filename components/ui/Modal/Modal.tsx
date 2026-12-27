@@ -1,9 +1,9 @@
 'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { useFocusTrap, useIsRtl, useLockBodyScroll } from '@/lib/hooks';
+import { useFocusTrap, useIsRtl, useLockBodyScroll, useMounted } from '@/lib/hooks';
 import { cn } from '@/lib/utils';
 import { Icon } from '../Icon';
 
@@ -36,14 +36,13 @@ export function Modal({
   closeLabel = 'Close',
   className,
 }: ModalProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const descId = useId();
   const reduce = useReducedMotion();
   const rtl = useIsRtl();
 
-  useEffect(() => setMounted(true), []);
   useLockBodyScroll(open);
   useFocusTrap(panelRef, open);
 
@@ -64,7 +63,11 @@ export function Modal({
       ? { initial: { x: sideOffset }, animate: { x: 0 }, exit: { x: sideOffset } }
       : variant === 'full'
         ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
-        : { initial: { opacity: 0, y: 24, scale: 0.98 }, animate: { opacity: 1, y: 0, scale: 1 }, exit: { opacity: 0, y: 16, scale: 0.98 } };
+        : {
+            initial: { opacity: 0, y: 24, scale: 0.98 },
+            animate: { opacity: 1, y: 0, scale: 1 },
+            exit: { opacity: 0, y: 16, scale: 0.98 },
+          };
 
   return createPortal(
     <AnimatePresence>

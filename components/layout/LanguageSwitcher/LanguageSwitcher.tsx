@@ -45,7 +45,10 @@ export function LanguageSwitcher({
                 locale={l}
                 lang={l}
                 aria-current={l === locale ? 'true' : undefined}
-                className={cn('link-underline pb-0.5 transition-opacity', l === locale ? 'opacity-100' : 'opacity-60 hover:opacity-100')}
+                className={cn(
+                  'link-underline inline-flex min-h-11 items-center transition-opacity',
+                  l === locale ? 'opacity-100' : 'opacity-80 hover:opacity-100',
+                )}
               >
                 {localeNames[l]}
               </Link>
@@ -63,10 +66,12 @@ export function LanguageSwitcher({
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={`${id}-list`}
-        aria-label={`${label}: ${localeNames[locale]}`}
-        className="flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium uppercase tracking-wider transition-colors hover:bg-tint"
+        className="flex h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium uppercase tracking-wider transition-colors hover:bg-tint"
       >
         <Icon name="globe" size={18} />
+        <span className="sr-only">
+          {label}: {localeNames[locale]}
+        </span>
         {locale}
       </button>
       <AnimatePresence>
@@ -91,7 +96,7 @@ export function LanguageSwitcher({
                   onClick={close}
                   aria-current={l === locale ? 'true' : undefined}
                   className={cn(
-                    'flex items-center justify-between gap-4 px-4 py-2.5 text-sm transition-colors hover:bg-ink/5',
+                    'flex items-center justify-between gap-4 min-h-11 px-4 py-2.5 text-sm transition-colors hover:bg-ink/5',
                     l === locale && 'font-medium text-accent-text',
                   )}
                 >

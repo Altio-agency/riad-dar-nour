@@ -41,9 +41,12 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <section data-hero className={cn('relative overflow-hidden bg-indigo pb-16 pt-32 text-sand md:pb-24 md:pt-40', className)}>
+    <section className={cn('relative overflow-hidden bg-indigo pb-16 pt-32 text-sand md:pb-24 md:pt-40', className)}>
       <ZelligePattern opacity={0.07} size={84} className="text-brass" fade />
-      <div aria-hidden className="absolute -bottom-40 start-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-glow/10 blur-3xl rtl:translate-x-1/2" />
+      <div
+        aria-hidden
+        className="absolute -bottom-40 start-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-glow/10 blur-3xl rtl:translate-x-1/2"
+      />
 
       <Container className="relative">
         <div className="grid items-end gap-12 lg:grid-cols-12">
@@ -62,7 +65,11 @@ export function PageHeader({
                           {crumb.label}
                         </span>
                       )}
-                      {i < breadcrumbs.length - 1 ? <span aria-hidden className="text-brass">·</span> : null}
+                      {i < breadcrumbs.length - 1 ? (
+                        <span aria-hidden className="text-brass">
+                          ·
+                        </span>
+                      ) : null}
                     </li>
                   ))}
                 </ol>
@@ -84,7 +91,14 @@ export function PageHeader({
           {image ? (
             <Reveal delay={0.2} className="lg:col-span-5">
               <ArchFrame variant={arch} aspect="4 / 5" outlined className="mx-auto w-full max-w-sm lg:max-w-none">
-                <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 40vw, 90vw"
+                  className="object-cover"
+                />
               </ArchFrame>
             </Reveal>
           ) : null}

@@ -213,8 +213,6 @@ export interface BookingRequest extends DateRange, GuestCount {
   offer?: BookingOffer;
 }
 
-export type BookingWidgetProvider = 'beds24' | 'cloudbeds' | 'lodgify' | 'custom';
-
 /* ------------------------------------------------------------------ */
 /* Icons                                                               */
 /* ------------------------------------------------------------------ */

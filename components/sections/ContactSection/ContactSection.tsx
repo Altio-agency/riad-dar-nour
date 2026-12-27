@@ -56,9 +56,22 @@ export function ContactSection({
       external: true,
     },
     ...(contact.whatsapp
-      ? [{ icon: 'whatsapp' as const, label: labels.whatsapp, value: labels.chat, href: whatsappUrl(labels.whatsappHello, contact.whatsapp), external: true }]
+      ? [
+          {
+            icon: 'whatsapp' as const,
+            label: labels.whatsapp,
+            value: labels.chat,
+            href: whatsappUrl(labels.whatsappHello, contact.whatsapp),
+            external: true,
+          },
+        ]
       : []),
-    { icon: 'phone', label: labels.phone, value: <span dir="ltr">{contact.phone}</span>, href: `tel:${contact.phone.replace(/\s/g, '')}` },
+    {
+      icon: 'phone',
+      label: labels.phone,
+      value: <span dir="ltr">{contact.phone}</span>,
+      href: `tel:${contact.phone.replace(/\s/g, '')}`,
+    },
     { icon: 'mail', label: labels.email, value: contact.email, href: `mailto:${contact.email}` },
     { icon: 'clock', label: labels.hours, value: labels.hoursValue },
   ];
@@ -104,7 +117,10 @@ export function ContactSection({
           </div>
 
           <Reveal delay={0.15} className="lg:col-span-7">
-            <div id="availability" className="scroll-mt-28 rounded-xl border border-line bg-surface p-6 shadow-[0_30px_60px_-40px_rgb(var(--color-overlay)/0.5)] sm:p-10">
+            <div
+              id="availability"
+              className="scroll-mt-28 rounded-xl border border-line bg-surface p-6 shadow-[0_30px_60px_-40px_rgb(var(--color-overlay)/0.5)] sm:p-10"
+            >
               {form}
             </div>
           </Reveal>

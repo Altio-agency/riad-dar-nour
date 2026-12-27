@@ -62,7 +62,9 @@ export function ZelligePattern({
             <polygon points={starPoints(c, c, outer)} />
             <polygon points={starPoints(c, c, outer * 0.55)} />
             {/* Rays from the star to the tile edges and corners create the interlace. */}
-            <path d={`M${c} 0 V${c - outer} M${c} ${size} V${c + outer} M0 ${c} H${c - outer} M${size} ${c} H${c + outer}`} />
+            <path
+              d={`M${c} 0 V${c - outer} M${c} ${size} V${c + outer} M0 ${c} H${c - outer} M${size} ${c} H${c + outer}`}
+            />
             <path
               d={`M0 0 L${c - outer * 0.707} ${c - outer * 0.707} M${size} 0 L${c + outer * 0.707} ${c - outer * 0.707} M0 ${size} L${c - outer * 0.707} ${c + outer * 0.707} M${size} ${size} L${c + outer * 0.707} ${c + outer * 0.707}`}
             />

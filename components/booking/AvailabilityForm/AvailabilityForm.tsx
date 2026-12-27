@@ -78,7 +78,8 @@ export function AvailabilityForm({
 
   const buildMessage = () => {
     const nights = nightsBetween(request.checkIn, request.checkOut);
-    const fmt = (d: Date | null) => (d ? formatDate(d, locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '—');
+    const fmt = (d: Date | null) =>
+      d ? formatDate(d, locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
     const lines = [
       format(labels.whatsappGreeting, { property: propertyName }),
       format(labels.whatsappBody, {
@@ -88,7 +89,9 @@ export function AvailabilityForm({
         guests: guestSummary(request, labels),
       }),
       roomLabel ? format(labels.whatsappRoom, { room: roomLabel }) : '',
-      request.offer ? `${labels.offerLabel}: ${request.offer.title}${request.offer.code ? ` (${request.offer.code})` : ''}` : '',
+      request.offer
+        ? `${labels.offerLabel}: ${request.offer.title}${request.offer.code ? ` (${request.offer.code})` : ''}`
+        : '',
       fields.message.trim(),
       format(labels.whatsappSign, { name: fields.name.trim() }),
     ];
@@ -219,7 +222,11 @@ export function AvailabilityForm({
           <span>
             {labels.offerLabel}: <strong className="font-medium">{request.offer.title}</strong>
           </span>
-          <button type="button" onClick={() => setRequest({ offer: undefined })} className="min-h-[2.75rem] text-accent-text underline-offset-4 hover:underline">
+          <button
+            type="button"
+            onClick={() => setRequest({ offer: undefined })}
+            className="min-h-[2.75rem] text-accent-text underline-offset-4 hover:underline"
+          >
             {labels.removeOffer}
           </button>
         </div>

@@ -38,7 +38,12 @@ export function RoomsExplorer({
   const beds = Array.from(new Set(rooms.map((r) => r.bed))) as BedType[];
   const maxGuests = Math.max(...rooms.map((r) => r.capacity), 2);
 
-  const [filters, setFilters] = useState<RoomFilterState>({ view: 'any', bed: 'any', guests: 1, maxPrice: priceRange[1] });
+  const [filters, setFilters] = useState<RoomFilterState>({
+    view: 'any',
+    bed: 'any',
+    guests: 1,
+    maxPrice: priceRange[1],
+  });
 
   const results = useMemo(
     () =>
@@ -78,7 +83,13 @@ export function RoomsExplorer({
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className={cn(i % 3 === 1 && 'lg:mt-20')}
             >
-              <RoomCard room={room} locale={locale} labels={cardLabels} arch={arches[i % arches.length]} priority={i < 3} />
+              <RoomCard
+                room={room}
+                locale={locale}
+                labels={cardLabels}
+                arch={arches[i % arches.length]}
+                priority={i < 3}
+              />
             </motion.li>
           ))}
         </AnimatePresence>

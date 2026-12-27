@@ -34,7 +34,10 @@ export default async function HomePage({ params }: LocaleParams) {
   const heroCopy = resolve(hero, locale);
   const storyCopy = resolve(story, locale);
   const copy = resolve(sections, locale);
-  const featuredRooms = resolve(rooms.filter((r) => r.featured), locale);
+  const featuredRooms = resolve(
+    rooms.filter((r) => r.featured),
+    locale,
+  );
   const signature = featuredRooms[0];
 
   return (
@@ -56,7 +59,15 @@ export default async function HomePage({ params }: LocaleParams) {
               maxChildren={siteConfig.booking.maxChildren}
               minNights={siteConfig.booking.minNights}
             />
-            <BookButton className="md:hidden" variant="light" shape="arch" size="lg" fullWidth icon="calendar" iconPosition="start">
+            <BookButton
+              className="md:hidden"
+              variant="light"
+              shape="arch"
+              size="lg"
+              fullWidth
+              icon="calendar"
+              iconPosition="start"
+            >
               {ui.booking.checkAvailability}
             </BookButton>
           </>
@@ -89,7 +100,9 @@ export default async function HomePage({ params }: LocaleParams) {
         text={copy.bookDirect.text}
         perks={copy.bookDirect.perks}
         comparison={
-          signature?.otaPrice ? { directPrice: signature.price, otaPrice: signature.otaPrice, caption: signature.name } : undefined
+          signature?.otaPrice
+            ? { directPrice: signature.price, otaPrice: signature.otaPrice, caption: signature.name }
+            : undefined
         }
         locale={locale}
         labels={ui.booking}

@@ -54,7 +54,10 @@ export function DiningSection({
   return (
     <section className={cn('relative overflow-hidden bg-indigo py-24 text-sand md:py-36', className)}>
       <ZelligePattern opacity={0.06} size={96} className="text-brass" />
-      <div aria-hidden className="absolute -top-32 start-1/4 h-[36rem] w-[36rem] animate-flicker rounded-full bg-glow/20 blur-3xl" />
+      <div
+        aria-hidden
+        className="absolute -top-32 start-1/4 h-[36rem] w-[36rem] animate-flicker rounded-full bg-glow/20 blur-3xl"
+      />
 
       <Container className="relative">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
@@ -95,7 +98,8 @@ export function DiningSection({
                   </ul>
                   {price ? (
                     <p className="relative mt-8 text-sm text-sand/70">
-                      <Price amount={price} locale={locale} className="font-heading text-2xl text-sand" /> · {priceLabel}
+                      <Price amount={price} locale={locale} className="font-heading text-2xl text-sand" /> ·{' '}
+                      {priceLabel}
                     </p>
                   ) : null}
                 </div>
@@ -113,15 +117,37 @@ export function DiningSection({
             <div className="grid grid-cols-6 gap-4 md:gap-6">
               {a ? (
                 <div className="col-span-4">
-                  <ImageReveal src={a.src} alt={a.alt} arch="pointed" aspect="4 / 5" sizes="(min-width: 1024px) 38vw, 65vw" />
+                  <ImageReveal
+                    src={a.src}
+                    alt={a.alt}
+                    arch="pointed"
+                    aspect="4 / 5"
+                    sizes="(min-width: 1024px) 38vw, 65vw"
+                  />
                 </div>
               ) : null}
               <div className="col-span-2 flex flex-col justify-end gap-4 md:gap-6">
-                {b ? <ImageReveal src={b.src} alt={b.alt} aspect="3 / 4" delay={0.2} sizes="(min-width: 1024px) 18vw, 33vw" /> : null}
+                {b ? (
+                  <ImageReveal
+                    src={b.src}
+                    alt={b.alt}
+                    aspect="3 / 4"
+                    delay={0.2}
+                    sizes="(min-width: 1024px) 18vw, 33vw"
+                  />
+                ) : null}
               </div>
               {c ? (
                 <div className="col-span-3 col-start-3 -mt-10 md:-mt-24">
-                  <ImageReveal src={c.src} alt={c.alt} arch="round" aspect="1 / 1" direction="center" delay={0.35} sizes="(min-width: 1024px) 28vw, 50vw" />
+                  <ImageReveal
+                    src={c.src}
+                    alt={c.alt}
+                    arch="round"
+                    aspect="1 / 1"
+                    direction="center"
+                    delay={0.35}
+                    sizes="(min-width: 1024px) 28vw, 50vw"
+                  />
                 </div>
               ) : null}
             </div>

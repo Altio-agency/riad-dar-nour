@@ -89,7 +89,7 @@ export function GuestSelector({
           'flex w-full items-center gap-3 text-start text-ink',
           variant === 'bar'
             ? 'rounded-lg px-4 py-3 transition-colors hover:bg-ink/5'
-            : 'rounded-md border border-line bg-surface px-4 py-2.5 transition-colors hover:border-ink/40',
+            : 'rounded-md border border-field-line bg-surface px-4 py-2.5 transition-colors hover:border-ink/40',
         )}
       >
         {variant === 'bar' ? <Icon name="users" className="hidden text-accent-text sm:block" /> : null}
@@ -134,7 +134,7 @@ export function GuestSelector({
                       type="button"
                       onClick={() => update({ ...guests, [row.key]: Math.max(row.min, guests[row.key] - 1) })}
                       disabled={guests[row.key] <= row.min}
-                      className="grid h-9 w-9 place-items-center rounded-full border border-line transition-colors hover:border-ink disabled:opacity-30"
+                      className="grid h-11 w-11 place-items-center rounded-full border border-line transition-colors hover:border-ink disabled:opacity-30"
                       aria-label={`${labels.decrease} — ${row.label}`}
                     >
                       <Icon name="minus" size={16} />
@@ -146,7 +146,7 @@ export function GuestSelector({
                       type="button"
                       onClick={() => update({ ...guests, [row.key]: Math.min(row.max, guests[row.key] + 1) })}
                       disabled={guests[row.key] >= row.max}
-                      className="grid h-9 w-9 place-items-center rounded-full border border-line transition-colors hover:border-ink disabled:opacity-30"
+                      className="grid h-11 w-11 place-items-center rounded-full border border-line transition-colors hover:border-ink disabled:opacity-30"
                       aria-label={`${labels.increase} — ${row.label}`}
                     >
                       <Icon name="plus" size={16} />
@@ -159,7 +159,7 @@ export function GuestSelector({
               <button
                 type="button"
                 onClick={close}
-                className="rounded-full bg-ink px-5 py-2 text-sm font-medium text-canvas transition-colors hover:bg-ink/90"
+                className="rounded-full bg-ink min-h-11 px-5 py-2 text-sm font-medium text-canvas transition-colors hover:bg-ink/90"
               >
                 {labels.done}
               </button>
