@@ -26,6 +26,7 @@ export default async function ContactPage({ params }: LocaleParams) {
         intro={page.intro}
         image={page.image}
         arch="horseshoe"
+        breadcrumbLabel={ui.common.breadcrumb}
         breadcrumbs={[{ label: ui.nav.home, href: routes.home }, { label: ui.nav.contact }]}
       />
 
@@ -47,7 +48,7 @@ export default async function ContactPage({ params }: LocaleParams) {
           <AvailabilityForm
             locale={locale}
             labels={ui.booking}
-            rooms={rooms.map((r) => ({ value: r.slug, label: resolve(r.name, locale) }))}
+            rooms={rooms.map((r) => ({ value: r.slug, label: resolve(r.name, locale), capacity: r.capacity }))}
             propertyName={siteConfig.name}
             email={contact.email}
             whatsappNumber={contact.whatsapp}

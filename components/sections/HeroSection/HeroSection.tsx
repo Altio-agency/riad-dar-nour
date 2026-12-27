@@ -12,7 +12,7 @@ export interface HeroSectionProps {
   eyebrow?: string;
   title?: string;
   subtitle?: string;
-  image?: ImageView;
+  image: ImageView;
   /** Optional muted, looping MP4 shown instead of the image (the image becomes its poster). */
   video?: string;
   scrollHint?: string;
@@ -30,12 +30,7 @@ export function HeroSection({
   eyebrow = 'A riad in the Marrakech medina',
   title = 'From the noise of the souk, into light',
   subtitle = 'Six rooms around a courtyard of orange trees.',
-  image = {
-    src: 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=2400&q=80',
-    alt: 'Zellige fountain beneath carved plaster arches',
-    width: 2400,
-    height: 1600,
-  },
+  image,
   video,
   scrollHint = 'Step inside',
   booking,

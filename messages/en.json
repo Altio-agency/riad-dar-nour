@@ -40,8 +40,11 @@
     "subscribeError": "Please enter a valid email address.",
     "openMap": "Open in Maps",
     "rights": "All rights reserved.",
-    "backToTop": "Back to top",
-    "newsletterFailed": "We could not save your address. Please try again later."
+    "newsletterFailed": "We could not save your address. Please try again later.",
+    "legal": "Legal",
+    "payment": "Payment",
+    "paymentValue": "At the riad, by card or cash",
+    "currencyNote": "Prices in other currencies are approximate."
   },
   "booking": {
     "checkIn": "Check-in",
@@ -105,7 +108,12 @@
     "offerLabel": "Offer",
     "removeOffer": "Remove offer",
     "demoText": "This is a demo website, so your enquiry was not sent or saved.",
-    "minNights": "Minimum {count} nights"
+    "minNights": "Minimum {count} nights",
+    "privacyNote": "We use your details only to answer you.",
+    "privacyLink": "Privacy policy",
+    "tooLong": "This text is too long.",
+    "tooManyGuests": "This room sleeps {count}. Choose another room or fewer guests.",
+    "honeypot": "Leave this field empty"
   },
   "rooms": {
     "filterTitle": "Find your room",
@@ -159,8 +167,6 @@
     "sofaBed": "Sofa bed"
   },
   "common": {
-    "readMore": "Read more",
-    "learnMore": "Learn more",
     "viewAll": "View all",
     "close": "Close",
     "previous": "Previous",
@@ -168,11 +174,11 @@
     "from": "From",
     "perPerson": "per person",
     "included": "Included",
-    "duration": "Duration",
     "enquire": "Enquire",
     "discover": "Discover",
     "imageCount": "{index} / {total}",
-    "dialog": "Dialog"
+    "dialog": "Dialog",
+    "breadcrumb": "Breadcrumb"
   },
   "reviews": {
     "title": "Guest reviews",

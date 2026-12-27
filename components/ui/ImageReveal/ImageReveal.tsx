@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { ArchFrame, type ArchVariant } from '../ArchFrame';
 
 export interface ImageRevealProps {
-  src?: string;
+  src: string;
   alt?: string;
   /** next/image `sizes`, tuned to the layout slot. */
   sizes?: string;
@@ -29,7 +29,7 @@ export interface ImageRevealProps {
  * it enters the viewport.
  */
 export function ImageReveal({
-  src = 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1600&q=80',
+  src,
   alt = '',
   sizes = '(min-width: 1024px) 50vw, 100vw',
   aspect = '4 / 5',

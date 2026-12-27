@@ -1,3 +1,4 @@
+import { CurrencySwitcher } from '@/components/layout/CurrencySwitcher';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { Logo, type LogoProps } from '@/components/shared/Logo';
 import { SocialLinks } from '@/components/shared/SocialLinks';
@@ -18,6 +19,11 @@ export interface FooterLabels extends NewsletterFormLabels {
   rights: string;
   language: string;
   whatsapp: string;
+  legal: string;
+  currency: string;
+  currencyNote: string;
+  payment: string;
+  paymentValue: string;
 }
 
 export interface FooterContact {
@@ -34,6 +40,8 @@ export interface FooterProps {
   story?: string;
   contact?: FooterContact;
   links?: NavItem[];
+  legalLinks?: NavItem[];
+  hours?: { label: string; value: string };
   social?: SocialLink[];
   mapUrl?: string;
   newsletterEndpoint?: string;
@@ -56,6 +64,11 @@ const defaultLabels: FooterLabels = {
   rights: 'All rights reserved.',
   language: 'Language',
   whatsapp: 'WhatsApp',
+  legal: 'Legal',
+  currency: 'Currency',
+  currencyNote: 'Prices in other currencies are approximate.',
+  payment: 'Payment',
+  paymentValue: 'At the riad, by card or cash',
 };
 
 export function Footer({
@@ -65,6 +78,8 @@ export function Footer({
   story = 'A six-room riad in the Marrakech medina, built around a courtyard of light.',
   contact = { addressLines: ['12 Derb el Ma', 'Marrakech'], phone: '', email: '', whatsapp: '' },
   links = [],
+  legalLinks = [],
+  hours,
   social = [],
   mapUrl,
   newsletterEndpoint,
@@ -135,7 +150,34 @@ export function Footer({
                   <Icon name="whatsapp" size={16} />
                   {labels.whatsapp}
                 </a> : null}
+                {hours ? (
+                  <p>
+                    <span className="block text-sand/75">{hours.label}</span>
+                    {hours.value}
+                  </p>
+                ) : null}
+                <p>
+                  <span className="block text-sand/75">{labels.payment}</span>
+                  {labels.paymentValue}
+                </p>
               </address>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4">
+            <h2 className="mb-5 font-body text-xs uppercase tracking-[0.25em] text-brass">{labels.legal}</h2>
+            <ul className="space-y-3">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="link-underline pb-0.5 text-sand/85 hover:text-sand">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <CurrencySwitcher locale={locale} label={labels.currency} variant="list" />
+              <p className="mt-3 text-sand/75">{labels.currencyNote}</p>
             </div>
           </div>
 

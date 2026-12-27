@@ -1,12 +1,14 @@
 'use client';
 
-import { useId, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useBooking } from '@/components/providers/BookingProvider';
 import { Button } from '@/components/ui/Button';
 import { DatePicker } from '@/components/ui/DatePicker';
 import { GuestSelector, guestSummary } from '@/components/ui/GuestSelector';
 import { Icon } from '@/components/ui/Icon';
+import { Link } from '@/i18n/navigation';
 import { defaultLabels } from '@/lib/labels';
+import { enquirySchema, MIN_FILL_SECONDS } from '@/lib/validation/enquiry';
 import { cn, format, formatDate, nightsBetween, toISODate, whatsappUrl } from '@/lib/utils';
 import type { Locale } from '@/types';
 import type { BookingLabels } from '@/types/labels';
@@ -14,6 +16,8 @@ import type { BookingLabels } from '@/types/labels';
 export interface RoomOption {
   value: string;
   label: string;
+  /** Most guests the room can take. */
+  capacity?: number;
 }
 
 export interface AvailabilityFormProps {
@@ -35,7 +39,7 @@ export interface AvailabilityFormProps {
 }
 
 type Status = 'idle' | 'sending' | 'success' | 'ready' | 'demo' | 'error';
-type Errors = Partial<Record<'dates' | 'name' | 'email', string>>;
+type Errors = Partial<Record<'dates' | 'guests' | 'name' | 'email' | 'phone' | 'message', string>>;
 
 /**
  * Enquiry form. With an `endpoint` the request is sent for the guest. Without
@@ -61,8 +65,14 @@ export function AvailabilityForm({
   const [status, setStatus] = useState<Status>('idle');
   const [prepared, setPrepared] = useState({ mailto: '', whatsapp: '' });
   const id = useId();
+  const openedAt = useRef(0);
+  const honeypot = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
-  const roomLabel = rooms.find((r) => r.value === request.roomSlug)?.label;
+  const room = rooms.find((r) => r.value === request.roomSlug);
+  const roomLabel = room?.label;
 
   const requiredNights = Math.max(minNights, request.offer?.minNights ?? 1);
 
@@ -85,14 +95,32 @@ export function AvailabilityForm({
     return lines.filter(Boolean).join('\n\n');
   };
 
+  const values = () => ({
+    ...fields,
+    checkIn: request.checkIn ? toISODate(request.checkIn) : '',
+    checkOut: request.checkOut ? toISODate(request.checkOut) : '',
+    adults: request.adults,
+    children: request.children,
+    roomSlug: request.roomSlug,
+    offer: request.offer?.code ?? request.offer?.title,
+    locale,
+  });
+
   const validate = (): boolean => {
     const next: Errors = {};
-    if (!request.checkIn || !request.checkOut) next.dates = labels.invalidDates;
-    else if (nightsBetween(request.checkIn, request.checkOut) < requiredNights) {
+    const result = enquirySchema.safeParse(values());
+    for (const issue of result.error?.issues ?? []) {
+      const field = String(issue.path[0]);
+      const text = labels[issue.message as 'required' | 'tooLong' | 'invalidEmail' | 'invalidDates'] ?? labels.required;
+      if (field === 'checkIn' || field === 'checkOut') next.dates ??= text;
+      else if (field === 'name' || field === 'email' || field === 'phone' || field === 'message') next[field] ??= text;
+    }
+    if (!next.dates && nightsBetween(request.checkIn, request.checkOut) < requiredNights) {
       next.dates = format(labels.minNights, { count: requiredNights });
     }
-    if (!fields.name.trim()) next.name = labels.required;
-    if (!/^\S+@\S+\.\S+$/.test(fields.email)) next.email = labels.invalidEmail;
+    if (room?.capacity && request.adults + request.children > room.capacity) {
+      next.guests = format(labels.tooManyGuests, { count: room.capacity });
+    }
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -100,6 +128,12 @@ export function AvailabilityForm({
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (!validate()) return;
+
+    // Robots fill the hidden field or answer within a moment.
+    if (honeypot.current?.value || Date.now() - openedAt.current < MIN_FILL_SECONDS * 1000) {
+      setStatus('error');
+      return;
+    }
 
     const message = buildMessage();
     const subject = format(labels.emailSubject, {
@@ -122,18 +156,10 @@ export function AvailabilityForm({
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          ...enquirySchema.parse(values()),
           _subject: subject,
-          name: fields.name,
-          email: fields.email,
-          phone: fields.phone,
-          checkIn: request.checkIn ? toISODate(request.checkIn) : '',
-          checkOut: request.checkOut ? toISODate(request.checkOut) : '',
-          adults: request.adults,
-          children: request.children,
-          room: roomLabel ?? '',
-          offer: request.offer?.code ?? request.offer?.title ?? '',
-          message,
-          locale,
+          website: honeypot.current?.value ?? '',
+          filledInSeconds: Math.round((Date.now() - openedAt.current) / 1000),
         }),
       });
       if (!res.ok) throw new Error('Request failed');
@@ -181,13 +207,13 @@ export function AvailabilityForm({
 
   const fieldError = (key: keyof Errors) =>
     errors[key] ? (
-      <p id={`${id}-${key}-error`} className="mt-1.5 text-sm text-accent-text">
+      <p id={`${id}-${key}-error`} role="alert" className="mt-1.5 text-sm text-accent-text">
         {errors[key]}
       </p>
     ) : null;
 
   return (
-    <form onSubmit={onSubmit} noValidate className={cn('space-y-5', className)}>
+    <form onSubmit={onSubmit} noValidate className={cn('relative space-y-5', className)}>
       {request.offer ? (
         <div className="flex items-center justify-between gap-4 rounded-md border border-line bg-surface px-4 py-3 text-sm">
           <span>
@@ -231,15 +257,16 @@ export function AvailabilityForm({
               className="field h-full min-h-[3.4rem]"
             >
               <option value="">{labels.anyRoom}</option>
-              {rooms.map((room) => (
-                <option key={room.value} value={room.value}>
-                  {room.label}
+              {rooms.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
                 </option>
               ))}
             </select>
           </div>
         ) : null}
       </div>
+      {fieldError('guests')}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -254,6 +281,7 @@ export function AvailabilityForm({
             onChange={(e) => setFields({ ...fields, name: e.target.value })}
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? `${id}-name-error` : undefined}
+            maxLength={120}
             required
           />
           {fieldError('name')}
@@ -286,10 +314,13 @@ export function AvailabilityForm({
           type="tel"
           className="field"
           autoComplete="tel"
+          maxLength={40}
+          aria-invalid={!!errors.phone}
           dir="ltr"
           value={fields.phone}
           onChange={(e) => setFields({ ...fields, phone: e.target.value })}
         />
+        {fieldError('phone')}
       </div>
 
       <div>
@@ -299,11 +330,13 @@ export function AvailabilityForm({
         <textarea
           id={`${id}-message`}
           rows={4}
+          maxLength={2000}
           className="field resize-y"
           placeholder={labels.messagePlaceholder}
           value={fields.message}
           onChange={(e) => setFields({ ...fields, message: e.target.value })}
         />
+        {fieldError('message')}
       </div>
 
       {status === 'error' ? (
@@ -311,6 +344,18 @@ export function AvailabilityForm({
           {labels.error}
         </p>
       ) : null}
+
+      <div aria-hidden className="absolute -start-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor={`${id}-website`}>{labels.honeypot}</label>
+        <input ref={honeypot} id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <p className="text-sm text-ink-soft">
+        {labels.privacyNote}{' '}
+        <Link href="/legal/privacy" className="text-accent-text underline underline-offset-4">
+          {labels.privacyLink}
+        </Link>
+      </p>
 
       <Button type="submit" size="lg" shape="arch" fullWidth icon="arrow" disabled={status === 'sending'}>
         {status === 'sending' ? labels.sending : labels.submit}

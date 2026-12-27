@@ -40,8 +40,11 @@
     "subscribeError": "Introduce un correo electrónico válido.",
     "openMap": "Abrir en Maps",
     "rights": "Todos los derechos reservados.",
-    "backToTop": "Volver arriba",
-    "newsletterFailed": "No hemos podido guardar tu dirección. Inténtalo más tarde."
+    "newsletterFailed": "No hemos podido guardar tu dirección. Inténtalo más tarde.",
+    "legal": "Información legal",
+    "payment": "Pago",
+    "paymentValue": "En el riad, con tarjeta o en efectivo",
+    "currencyNote": "Los precios en otras monedas son aproximados."
   },
   "booking": {
     "checkIn": "Llegada",
@@ -105,7 +108,12 @@
     "offerLabel": "Oferta",
     "removeOffer": "Quitar la oferta",
     "demoText": "Este es un sitio de demostración: tu solicitud no se ha enviado ni guardado.",
-    "minNights": "Mínimo {count} noches"
+    "minNights": "Mínimo {count} noches",
+    "privacyNote": "Usamos tus datos solo para responderte.",
+    "privacyLink": "Política de privacidad",
+    "tooLong": "Este texto es demasiado largo.",
+    "tooManyGuests": "Esta habitación es para {count}. Elige otra habitación o menos huéspedes.",
+    "honeypot": "Deja este campo vacío"
   },
   "rooms": {
     "filterTitle": "Encuentra tu habitación",
@@ -159,8 +167,6 @@
     "sofaBed": "Sofá cama"
   },
   "common": {
-    "readMore": "Leer más",
-    "learnMore": "Saber más",
     "viewAll": "Ver todo",
     "close": "Cerrar",
     "previous": "Anterior",
@@ -168,11 +174,11 @@
     "from": "Desde",
     "perPerson": "por persona",
     "included": "Incluido",
-    "duration": "Duración",
     "enquire": "Consultar",
     "discover": "Descubrir",
     "imageCount": "{index} / {total}",
-    "dialog": "Diálogo"
+    "dialog": "Diálogo",
+    "breadcrumb": "Ruta de navegación"
   },
   "reviews": {
     "title": "Opiniones de huéspedes",

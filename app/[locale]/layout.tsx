@@ -17,6 +17,7 @@ import { WhatsAppButton } from '@/components/shared/WhatsAppButton';
 import { siteConfig } from '@/config/site.config';
 import { themeConfig } from '@/config/theme.config';
 import { footer as footerContent } from '@/data/content';
+import { legalPages } from '@/data/legal';
 import { getOffer } from '@/data/offers';
 import { rooms } from '@/data/rooms';
 import { routing } from '@/i18n/routing';
@@ -71,7 +72,7 @@ export default async function LocaleLayout({
   const { contact, navigation } = siteConfig;
   const popupOffer = getOffer(siteConfig.offerPopup.offerSlug);
   const offer = popupOffer ? resolve(popupOffer, locale) : null;
-  const roomOptions = rooms.map((room) => ({ value: room.slug, label: resolve(room.name, locale) }));
+  const roomOptions = rooms.map((room) => ({ value: room.slug, label: resolve(room.name, locale), capacity: room.capacity }));
   const fromPrice = Math.min(...rooms.map((room) => room.price));
   const logo = { wordmark: siteConfig.logo.wordmark, sub: siteConfig.logo.sub, src: siteConfig.logo.src || undefined };
   const contactShort = { phone: contact.phone, email: contact.email };
@@ -117,7 +118,9 @@ export default async function LocaleLayout({
                   social={[...siteConfig.social]}
                   mapUrl={siteConfig.map.directionsUrl}
                   newsletterEndpoint={siteConfig.newsletter.endpoint}
-                  labels={{ ...ui.footer, language: ui.switchers.language, whatsapp: ui.contact.whatsapp }}
+                  legalLinks={legalPages.map((page) => ({ href: `/legal/${page.slug}`, label: resolve(page.title, locale) }))}
+                  hours={{ label: ui.contact.hours, value: ui.contact.hoursValue }}
+                  labels={{ ...ui.footer, currency: ui.switchers.currency, language: ui.switchers.language, whatsapp: ui.contact.whatsapp }}
                 />
 
                 {contact.whatsapp ? (

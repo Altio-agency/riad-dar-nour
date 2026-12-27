@@ -204,7 +204,7 @@ export const rooms: Room[] = [
       es: 'Ámbar es pequeña y lo sabe, así que cada detalle cuenta: una lámpara de ratán tejida en Salé, una cama orientada al amanecer y la terraza justo al salir, donde el desayuno te encuentra en albornoz.',
       ar: 'العنبر غرفة صغيرة وتعرف ذلك، لذا فكل تفصيل مهم: مصباح من خيزران سلا، وسرير موجّه نحو الشروق، والسطح خلف الباب مباشرة حيث يصلك الإفطار وأنت في روبك.',
     },
-    images: [photos.roomBoho, photos.whiteArches, photos.honey],
+    images: [photos.roomBoho, photos.whiteArches, photos.roomStyled],
     view: 'rooftop',
     bed: 'queen',
     capacity: 2,

@@ -12,20 +12,49 @@
     "check:release": "node scripts/check-release.mts --strict"
   },
   "dependencies": {
+    "@node-rs/argon2": "2.2.2",
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/adapter-mariadb": "7.10.1",
+    "@prisma/client": "7.10.1",
     "clsx": "^2.1.1",
+    "express": "5.3.0",
     "framer-motion": "^14.7.1",
-    "next": "^16.4.3",
+    "next": "16.5.3",
     "next-intl": "^4.14.9",
+    "otpauth": "9.6.0",
+    "pino": "10.4.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/express": "5.0.6",
     "@types/node": "^22.10.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.2.0",
+    "@types/supertest": "7.2.1",
+    "@vitest/coverage-v8": "5.1.2",
     "autoprefixer": "^10.4.20",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
     "postcss": "^8.5.0",
+    "prettier": "3.10.3",
+    "prisma": "7.10.1",
+    "sass": "1.109.0",
+    "sharp": "0.35.6",
+    "supertest": "7.3.2",
     "tailwindcss": "^3.4.19",
-    "typescript": "^5.9.3"
+    "tsx": "4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "mysql2": "3.27.0",
+    "effect": "3.22.6"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

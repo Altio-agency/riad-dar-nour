@@ -40,8 +40,11 @@
     "subscribeError": "يرجى إدخال بريد إلكتروني صحيح.",
     "openMap": "افتح في الخرائط",
     "rights": "جميع الحقوق محفوظة.",
-    "backToTop": "العودة إلى الأعلى",
-    "newsletterFailed": "تعذر حفظ عنوانك. يرجى المحاولة لاحقاً."
+    "newsletterFailed": "تعذر حفظ عنوانك. يرجى المحاولة لاحقاً.",
+    "legal": "معلومات قانونية",
+    "payment": "الدفع",
+    "paymentValue": "في الرياض، بالبطاقة أو نقداً",
+    "currencyNote": "الأسعار بالعملات الأخرى تقريبية."
   },
   "booking": {
     "checkIn": "الوصول",
@@ -105,7 +108,12 @@
     "offerLabel": "العرض",
     "removeOffer": "إزالة العرض",
     "demoText": "هذا موقع تجريبي، لذلك لم يُرسل طلبك ولم يُحفظ.",
-    "minNights": "{count} ليالٍ على الأقل"
+    "minNights": "{count} ليالٍ على الأقل",
+    "privacyNote": "نستخدم بياناتك للرد عليك فقط.",
+    "privacyLink": "سياسة الخصوصية",
+    "tooLong": "هذا النص طويل جداً.",
+    "tooManyGuests": "تتسع هذه الغرفة لـ {count}. اختر غرفة أخرى أو عدداً أقل من الضيوف.",
+    "honeypot": "اترك هذا الحقل فارغاً"
   },
   "rooms": {
     "filterTitle": "اعثر على غرفتك",
@@ -159,8 +167,6 @@
     "sofaBed": "أريكة سرير"
   },
   "common": {
-    "readMore": "اقرأ المزيد",
-    "learnMore": "اعرف المزيد",
     "viewAll": "عرض الكل",
     "close": "إغلاق",
     "previous": "السابق",
@@ -168,11 +174,11 @@
     "from": "ابتداءً من",
     "perPerson": "للشخص",
     "included": "مشمول",
-    "duration": "المدة",
     "enquire": "استفسر",
     "discover": "اكتشف",
     "imageCount": "{index} / {total}",
-    "dialog": "نافذة"
+    "dialog": "نافذة",
+    "breadcrumb": "مسار التنقل"
   },
   "reviews": {
     "title": "آراء الضيوف",

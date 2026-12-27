@@ -293,7 +293,7 @@ export const sections = {
       'Fatima lleva veintidós años cocinando en esta casa. Por la mañana, msemen, amlou y miel del Atlas; por la noche, tajines lentos y cuscús servidos en el patio cuando se encienden los faroles.',
       'تطهو فاطمة في هذا البيت منذ اثنين وعشرين عاماً. في الصباح مسمن وأملو وعسل الأطلس، وفي المساء طواجن على نار هادئة وكسكس يقدَّم في الفناء حين تُضاء الفوانيس.',
     ),
-    images: [photos.tagine, photos.mezze, photos.honey] as ImageAsset[],
+    images: [photos.tagine, photos.mezze, photos.plates] as ImageAsset[],
     menuTitle: t('Tonight’s menu', 'Le menu du soir', 'El menú de esta noche', 'قائمة الليلة'),
     menu: [
       { course: t('To begin', 'Pour commencer', 'Para empezar', 'للبداية'), dish: t('Seven Moroccan salads, warm khobz', 'Sept salades marocaines, khobz chaud', 'Siete ensaladas marroquíes, khobz caliente', 'سبع سلطات مغربية وخبز ساخن') },

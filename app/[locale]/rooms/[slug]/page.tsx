@@ -56,6 +56,7 @@ export default async function RoomPage({ params }: RoomPageProps) {
         eyebrow={ui.rooms.views[room.view]}
         title={room.name}
         intro={room.tagline}
+        breadcrumbLabel={ui.common.breadcrumb}
         breadcrumbs={[
           { label: ui.nav.home, href: routes.home },
           { label: ui.nav.rooms, href: routes.rooms },

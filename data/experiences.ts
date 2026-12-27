@@ -55,7 +55,7 @@ export const experiences: Experience[] = [
     },
     duration: { en: 'Full day', fr: 'Journée complète', es: 'Día completo', ar: 'يوم كامل' },
     price: 95,
-    image: photos.kasbah,
+    image: photos.koutoubia,
     category: { en: 'Excursion', fr: 'Excursion', es: 'Excursión', ar: 'رحلة' },
   },
   {
@@ -69,7 +69,7 @@ export const experiences: Experience[] = [
     },
     duration: { en: '3 nights', fr: '3 nuits', es: '3 noches', ar: '3 ليالٍ' },
     price: 420,
-    image: photos.desert,
+    image: photos.kasbah,
     category: { en: 'Journey', fr: 'Voyage', es: 'Viaje', ar: 'رحلة طويلة' },
   },
   {

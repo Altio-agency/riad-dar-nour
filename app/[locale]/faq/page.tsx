@@ -24,6 +24,7 @@ export default async function FaqPage({ params }: LocaleParams) {
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}
+        breadcrumbLabel={ui.common.breadcrumb}
         breadcrumbs={[{ label: ui.nav.home, href: routes.home }, { label: ui.nav.faq }]}
       />
 

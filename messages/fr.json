@@ -40,8 +40,11 @@
     "subscribeError": "Veuillez saisir une adresse e-mail valide.",
     "openMap": "Ouvrir dans Maps",
     "rights": "Tous droits réservés.",
-    "backToTop": "Haut de page",
-    "newsletterFailed": "Nous n’avons pas pu enregistrer votre adresse. Réessayez plus tard."
+    "newsletterFailed": "Nous n’avons pas pu enregistrer votre adresse. Réessayez plus tard.",
+    "legal": "Informations légales",
+    "payment": "Paiement",
+    "paymentValue": "Au riad, par carte ou en espèces",
+    "currencyNote": "Les prix en autres devises sont indicatifs."
   },
   "booking": {
     "checkIn": "Arrivée",
@@ -105,7 +108,12 @@
     "offerLabel": "Offre",
     "removeOffer": "Retirer l’offre",
     "demoText": "Ceci est un site de démonstration : votre demande n’a été ni envoyée ni enregistrée.",
-    "minNights": "Minimum {count} nuits"
+    "minNights": "Minimum {count} nuits",
+    "privacyNote": "Vos données servent uniquement à vous répondre.",
+    "privacyLink": "Politique de confidentialité",
+    "tooLong": "Ce texte est trop long.",
+    "tooManyGuests": "Cette chambre accueille {count} personnes. Choisissez une autre chambre ou moins de voyageurs.",
+    "honeypot": "Laissez ce champ vide"
   },
   "rooms": {
     "filterTitle": "Trouvez votre chambre",
@@ -159,8 +167,6 @@
     "sofaBed": "Canapé-lit"
   },
   "common": {
-    "readMore": "Lire la suite",
-    "learnMore": "En savoir plus",
     "viewAll": "Tout voir",
     "close": "Fermer",
     "previous": "Précédent",
@@ -168,11 +174,11 @@
     "from": "À partir de",
     "perPerson": "par personne",
     "included": "Inclus",
-    "duration": "Durée",
     "enquire": "Se renseigner",
     "discover": "Découvrir",
     "imageCount": "{index} / {total}",
-    "dialog": "Fenêtre"
+    "dialog": "Fenêtre",
+    "breadcrumb": "Fil d’Ariane"
   },
   "reviews": {
     "title": "Avis de nos hôtes",

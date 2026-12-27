@@ -34,7 +34,7 @@ export function buildMetadata({ locale, path, title, description, image, absolut
   );
   languages['x-default'] = absoluteUrl(localePath('en', path));
 
-  const images = image ? [{ url: image.src, width: 1200, height: 630, alt: image.alt }] : undefined;
+  const images = [{ url: '/og.jpg', width: 1200, height: 630, alt: image?.alt ?? title }];
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -54,7 +54,7 @@ export function buildMetadata({ locale, path, title, description, image, absolut
       card: 'summary_large_image',
       title,
       description,
-      images: image ? [image.src] : undefined,
+      images: ['/og.jpg'],
     },
   };
 }
@@ -106,7 +106,7 @@ export function hotelJsonLd(locale: Locale, images: string[] = []): JsonLdObject
     url: absoluteUrl(localePath(locale, '/')),
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
-    image: images,
+    image: images.map((src) => absoluteUrl(src)),
     priceRange: siteConfig.hotel.priceRange,
     address: postalAddress(),
     geo: {
@@ -134,7 +134,7 @@ export function hotelRoomJsonLd(room: RoomData, locale: Locale): JsonLdObject[] 
     name: room.name,
     description: room.description,
     url,
-    image: room.images.map((i) => i.src),
+    image: room.images.map((i) => absoluteUrl(i.src)),
     bed: {
       '@type': 'BedDetails',
       typeOfBed: room.bed,
@@ -180,7 +180,7 @@ export function offersJsonLd(offers: OfferData[], locale: Locale): JsonLdObject 
         name: offer.title,
         description: offer.description,
         url: absoluteUrl(localePath(locale, `/offers#${offer.slug}`)),
-        image: offer.image.src,
+        image: absoluteUrl(offer.image.src),
         validFrom: offer.validFrom,
         priceValidUntil: offer.validTo,
         ...(offer.price ? { price: offer.price, priceCurrency: siteConfig.currency.base } : {}),

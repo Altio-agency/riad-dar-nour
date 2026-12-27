@@ -23,6 +23,7 @@ export default async function ExperiencesPage({ params }: LocaleParams) {
         intro={page.intro}
         image={page.image}
         arch="horseshoe"
+        breadcrumbLabel={ui.common.breadcrumb}
         breadcrumbs={[{ label: ui.nav.home, href: routes.home }, { label: ui.nav.experiences }]}
       />
 

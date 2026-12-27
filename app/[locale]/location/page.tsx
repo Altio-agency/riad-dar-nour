@@ -27,6 +27,7 @@ export default async function LocationPage({ params }: LocaleParams) {
         intro={page.intro}
         image={page.image}
         arch="pointed"
+        breadcrumbLabel={ui.common.breadcrumb}
         breadcrumbs={[{ label: ui.nav.home, href: routes.home }, { label: ui.nav.location }]}
       />
 

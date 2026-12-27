@@ -27,6 +27,7 @@ export default async function OffersPage({ params }: LocaleParams) {
         intro={page.intro}
         image={page.image}
         arch="round"
+        breadcrumbLabel={ui.common.breadcrumb}
         breadcrumbs={[{ label: ui.nav.home, href: routes.home }, { label: ui.nav.offers }]}
       />
 

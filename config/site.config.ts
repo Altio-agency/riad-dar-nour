@@ -90,14 +90,14 @@ export const siteConfig = {
        * Cloudbeds: https://hotels.cloudbeds.com/reservation/XXXX#checkin={checkIn}&checkout={checkOut}&adults={adults}&kids={children}
        * Lodgify:   https://checkout.lodgify.com/XXXX/en/#/YYYY?arrival={checkIn}&departure={checkOut}&adults={adults}&children={children}
        */
-      url: '',
+      url: '' as string,
     },
     /**
      * Form endpoint that forwards the enquiry by email (Formspree, Basin,
      * Getform or your own API route). When empty, the guest is offered
      * WhatsApp and email buttons with the message already written.
      */
-    enquiryEndpoint: '',
+    enquiryEndpoint: '' as string,
     maxAdults: 8,
     maxChildren: 6,
     minNights: 1,
@@ -121,7 +121,7 @@ export const siteConfig = {
 
   newsletter: {
     /** POST endpoint receiving { email }. Empty hides the newsletter form. */
-    endpoint: '',
+    endpoint: '' as string,
   },
 
   /** Which pages appear where. Keys match lib/routes.ts; labels come from messages/*.json → nav. */
