@@ -1,0 +1,189 @@
+@use 'abstracts' as *;
+
+.adminGate {
+  display: grid;
+  gap: space(6);
+  align-content: center;
+  max-width: 28rem;
+  min-height: 100svh;
+  padding: space(5);
+  margin-inline: auto;
+}
+
+.adminHeader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2) space(6);
+  align-items: center;
+  justify-content: space-between;
+  padding: space(3) space(5);
+  color: color(sand);
+  background-color: color(indigo);
+}
+
+.adminTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(1);
+}
+
+.adminTab {
+  min-height: space(11);
+  padding-inline: space(4);
+  border-radius: radius(md);
+
+  @include on-hover {
+    background-color: color(sand, 0.12);
+  }
+
+  &:focus-visible {
+    outline-color: color(sand);
+  }
+}
+
+.adminTabIsActive {
+  color: color(indigo);
+  background-color: color(sand);
+
+  @include on-hover {
+    background-color: color(sand);
+  }
+}
+
+.adminMain {
+  max-width: 64rem;
+  padding: space(8) space(5) space(20);
+  margin-inline: auto;
+}
+
+.adminTitle {
+  @include text(3xl);
+
+  margin-block-end: space(4);
+}
+
+.adminSubtitle {
+  @include text(xl);
+}
+
+.adminList {
+  @include stack(space(4));
+
+  margin-block-end: space(8);
+}
+
+.adminCard {
+  @include stack(space(4));
+
+  padding: space(6);
+  margin-block-end: space(6);
+  background-color: color(surface);
+  border: 1px solid color(line);
+  border-radius: radius(lg);
+}
+
+.adminRow {
+  display: grid;
+  gap: space(4);
+  align-items: end;
+  padding: space(4) space(6);
+  background-color: color(surface);
+  border: 1px solid color(line);
+  border-radius: radius(md);
+
+  @include from(md) {
+    grid-template-columns: 2fr 1.5fr 1.5fr 1.7fr;
+  }
+}
+
+.adminBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(4);
+  align-items: end;
+  justify-content: space-between;
+}
+
+.adminField {
+  @include text(sm);
+
+  display: grid;
+  gap: space(1.5);
+  font-weight: 500;
+}
+
+.adminInput {
+  @include field;
+
+  font-weight: 400;
+}
+
+.adminCheck {
+  display: flex;
+  gap: space(2);
+  align-items: center;
+  min-height: space(11);
+}
+
+.adminButton {
+  min-height: space(11);
+  padding-inline: space(5);
+  font-weight: 500;
+  color: color(on-accent);
+  background-color: color(accent);
+  border-radius: radius(md);
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.adminButtonQuiet {
+  min-height: space(11);
+  padding-inline: space(4);
+  border: 1px solid color(field-line);
+  border-radius: radius(md);
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.adminLink {
+  color: color(accent-text);
+  text-decoration: underline;
+}
+
+.adminMessage {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.adminCode {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.adminNotice {
+  min-height: space(6);
+  font-weight: 500;
+}
+
+.adminNoticeIsBad {
+  color: color(accent-text);
+}
+
+.adminTableBox {
+  overflow-x: auto;
+}
+
+.adminTable {
+  width: 100%;
+  text-align: start;
+}
+
+.adminCell {
+  padding: space(2) space(3);
+  text-align: start;
+  border-block-end: 1px solid color(line);
+}

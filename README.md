@@ -4,14 +4,17 @@ A reusable website for riads, guesthouses and small boutique hotels (5–30 room
 
 The concept, _The Courtyard_, is the experience of walking into a riad: you come in from a quiet indigo street, through an arch, into light. Arched frames, zellige line patterns, lime-plaster grain and slow mashrabiya light carry that idea through the site.
 
-**Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 3.4, Framer Motion, next-intl 4, next/image and next/font. There are no UI kits or icon libraries; every component is custom.
+**Stack:** Next.js 16 (App Router), React 19, TypeScript, SCSS Modules, next-intl 4, Express 5, Prisma 7. There are no UI kits or icon libraries; every component is custom. Needs Node.js 22.18 or newer.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev                              # http://localhost:3000
+npm run setup -- your@email.com          # optional: turns on the admin at /admin
+npm run check                            # types, rules, translations, tests
 npm run build && npm start
-npm run typecheck
 ```
+
+**More:** [Use the admin](docs/ADMIN.md) · [Put it online](docs/DEPLOY.md) · [Security](docs/SECURITY.md) · [Testing](docs/TESTING.md) · [Decisions](docs/decisions.md) · [Photo credits](CREDITS.md)
 
 ---
 
@@ -21,21 +24,22 @@ For a new property you change three places: **`config/`, `data/` and your photos
 
 ### 1. `config/site.config.ts`: identity and behaviour
 
-| Key                                                  | What to change                                                                                                                          |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`, `shortName`, `url`, `tagline`, `description` | Property name, production domain, SEO description (localised).                                                                          |
-| `logo`                                               | `wordmark` and `sub` for the drawn arch logo, or `src: '/logo.svg'` for an image logo.                                                  |
-| `contact`                                            | Email, phone, **WhatsApp number (digits only, international)**, address, GPS coordinates.                                               |
-| `social`                                             | Instagram, Facebook, Pinterest, TikTok, YouTube, Tripadvisor links.                                                                     |
-| `map`                                                | Google Maps embed URL (_Share → Embed a map_) and directions link.                                                                      |
-| `hotel`                                              | Star rating, room count, check-in/out times and price range (used in schema.org).                                                       |
-| `booking.mode`                                       | `'enquiry'` uses the built-in form (email + WhatsApp). `'widget'` embeds your booking engine.                                           |
-| `booking.widget.url`                                 | Beds24, Cloudbeds or Lodgify URL with `{checkIn}` `{checkOut}` `{adults}` `{children}` placeholders (examples in the file).             |
-| `booking.enquiryEndpoint`                            | A Formspree, Basin or Getform URL, or your own API, that emails you the enquiry. If empty, the form offers a pre-filled `mailto:` link. |
-| `currency`                                           | Base currency of your prices, the currencies offered in the switcher, and exchange rates.                                               |
-| `offerPopup`                                         | `enabled: true/false`, which offer it shows, the delay, and how many days it stays hidden after a guest dismisses it.                   |
-| `newsletter.endpoint`                                | POST endpoint for the footer newsletter (Mailchimp or Brevo form action, or your own API).                                              |
-| `navigation`                                         | Which pages appear in the navbar, the full-screen menu and the footer.                                                                  |
+| Key                                                  | What to change                                                                                                                                              |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`, `shortName`, `url`, `tagline`, `description` | Property name, production domain, SEO description (localised).                                                                                              |
+| `logo`                                               | `wordmark` and `sub` for the drawn arch logo, or `src: '/logo.svg'` for an image logo.                                                                      |
+| `contact`                                            | Email, phone, **WhatsApp number (digits only, international)**, address, GPS coordinates.                                                                   |
+| `social`                                             | Instagram, Facebook, Pinterest, TikTok, YouTube, Tripadvisor links.                                                                                         |
+| `map`                                                | Google Maps embed URL (_Share → Embed a map_) and directions link.                                                                                          |
+| `hotel`                                              | Star rating, room count, check-in/out times and price range (used in schema.org).                                                                           |
+| `booking.mode`                                       | `'enquiry'` uses the built-in form (email + WhatsApp). `'widget'` embeds your booking engine.                                                               |
+| `booking.widget.url`                                 | Beds24, Cloudbeds or Lodgify URL with `{checkIn}` `{checkOut}` `{adults}` `{children}` placeholders (examples in the file).                                 |
+| `booking.enquiryEndpoint`                            | Your own form service. Empty: enquiries go to the admin when a database is set, otherwise the guest gets WhatsApp and email buttons with the message ready. |
+| `demo`                                               | `true` while contact details are examples: shows a notice. Set it to `false` for a real property.                                                           |
+| `currency`                                           | Base currency of your prices, the currencies offered in the switcher, and exchange rates.                                                                   |
+| `offerPopup`                                         | `enabled: true/false`, which offer it shows, the delay, and how many days it stays hidden after a guest dismisses it.                                       |
+| `newsletter.endpoint`                                | POST endpoint for the footer newsletter (Mailchimp or Brevo form action, or your own API).                                                                  |
+| `navigation`                                         | Which pages appear in the navbar, the full-screen menu and the footer.                                                                                      |
 
 ### 2. `config/theme.config.ts`: colours, fonts, shape
 
@@ -43,17 +47,17 @@ For a new property you change three places: **`config/`, `data/` and your photos
 - **Fonts:** change the names here _and_ the imports in `lib/fonts.ts` (next/font needs static imports).
 - **Radius, max width, texture:** `texture.grain` controls the plaster grain; `texture.pattern` sets the default zellige opacity.
 
-Tokens become CSS variables (`lib/theme.ts`) that Tailwind reads (`tailwind.config.ts`), so classes such as `bg-canvas` or `text-accent-text/80` switch automatically between the two modes.
+Tokens become CSS variables (`lib/theme.ts`). Styles read them with helpers such as `color(canvas)` or `color(accent-text, 0.8)` from `styles/abstracts`, so they switch automatically between the two modes.
 
 ### 3. `data/`: content
 
-| File                                                  | Contains                                                                                                                                  |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `images.ts`                                           | The photo library. Replace the Unsplash placeholders with your own files in `/public/images` (`src: '/images/courtyard.jpg'`).            |
-| `rooms.ts`                                            | Rooms: slug, name, story, photos, view, bed, capacity, size, **direct price**, **OTA price** (for the comparison), amenities, highlights. |
-| `experiences.ts`, `offers.ts`, `faq.ts`, `gallery.ts` | Exactly what they say.                                                                                                                    |
-| `reviews.ts`                                          | Platform ratings (Google / Tripadvisor / Booking) and selected reviews, kept in their original language.                                  |
-| `content.ts`                                          | All page copy: metadata, hero, story, restoration, dining menu, book-direct perks, walking directions, CTA, footer line.                  |
+| File                                                  | Contains                                                                                                                                                           |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `images.ts`                                           | The photo library. Put your own photos in `assets-src/photos`, then make the web sizes with `npm run images`.                                                      |
+| `rooms.ts`                                            | Rooms: slug, name, story, photos, view, bed, capacity, size, **direct price**, **OTA price** (for the comparison), amenities, highlights.                          |
+| `experiences.ts`, `offers.ts`, `faq.ts`, `gallery.ts` | Exactly what they say.                                                                                                                                             |
+| `reviews.ts`                                          | Sample reviews, labelled as samples. Replace them with real ones, then set `reviewsAreSamples` to `false`. Add platform ratings only with the real score and link. |
+| `content.ts`                                          | All page copy: metadata, hero, story, restoration, dining menu, book-direct perks, walking directions, CTA, footer line.                                           |
 
 Every property-specific string is a `LocalizedText`:
 
@@ -90,7 +94,8 @@ app/
     rooms/page.tsx        rooms/[slug]/page.tsx
     experiences/  dining/  about/  gallery/  location/  offers/  contact/  faq/
     not-found.tsx         [...rest]/page.tsx (localised 404)
-  sitemap.ts  robots.ts  icon.svg  globals.css
+  sitemap.ts  robots.ts  icon.svg  globals.scss
+  admin/                  The admin (English, not indexed)
 components/
   layout/     Navbar, MobileMenu, Footer (+NewsletterForm), LanguageSwitcher, CurrencySwitcher, ThemeToggle
   sections/   HeroSection, PageHeader, StorySection, RoomsPreview, ExperiencesSection, DiningSection,
@@ -100,6 +105,7 @@ components/
   rooms/      RoomCard, RoomGrid, RoomFilters, RoomsExplorer, RoomGallery, AmenitiesList, SimilarRooms, RoomOverview
   ui/         Button, ArchFrame (+ArchDivider), SectionTitle, Container, Badge, Modal, Lightbox, Accordion,
               DatePicker (+Calendar), GuestSelector, ZelligePattern, ImageReveal, Reveal, Rating, Price, Icon
+  admin/      Screens of the admin
   shared/     WhatsAppButton, OfferPopup, MapEmbed, SocialLinks, Logo, JsonLd
   providers/  ThemeProvider, CurrencyProvider, BookingProvider
 config/       site.config.ts, theme.config.ts
@@ -108,16 +114,22 @@ i18n/         routing, navigation, request
 lib/          seo, currency, utils, theme, fonts, hooks, labels, i18n, routes
 messages/     en, fr, es, ar
 types/        index.ts (domain types), labels.ts (UI label types)
+server/       API: sign-in, enquiries, prices, limits, mail (Express)
+pages/api/    Hands every /api address to server/
+prisma/       Database tables for SQLite and MySQL
+styles/       SCSS helpers and reset
+tests/        unit, api, e2e
+scripts/      setup, checks, images, package
 proxy.ts      next-intl locale routing (Next 16 "proxy", formerly middleware)
 ```
 
 ### Component conventions
 
 - Each component lives in its own folder (`Component.tsx` + `index.ts`) and exports its props interface.
-- All content arrives through typed props. UI strings come in through a `labels` prop that defaults to the English messages, so each component renders on its own with no provider.
+- All content arrives through typed props. UI strings come in through a required `labels` prop.
 - Pages only assemble components: they resolve localised data with `resolve(data, locale)`, then pass plain strings down.
-- Layout uses logical properties throughout (`ms-`, `pe-`, `start-`, `end-`, `text-start`), so the RTL version comes for free. Directional icons mirror automatically.
-- Animations use Framer Motion with calm easing, and all of them switch off under `prefers-reduced-motion`.
+- Layout uses logical properties (`margin-inline-start`, `inset-inline-end`), so the right-to-left version works by itself. Directional icons mirror automatically.
+- Animations are CSS only. All of them switch off when the visitor asks for less motion.
 
 ---
 
@@ -125,7 +137,7 @@ proxy.ts      next-intl locale routing (Next 16 "proxy", formerly middleware)
 
 Every **Book now** / **Check availability** button opens the same `BookingPanel` through `BookingProvider`. Dates, guests and the room choice are shared between `BookingBar` (hero, tablet and up), `StickyMobileBookingBar` (phones), `AvailabilityForm` and the panel.
 
-- **Enquiry mode:** on submit, WhatsApp opens with a pre-filled message (dates, nights, guests, room, name), and the enquiry goes to `enquiryEndpoint`, or to a ready-made `mailto:` link if no endpoint is set.
+- **Enquiry mode:** the enquiry goes to your form service or to the admin. Success is shown only after the server confirms it. Without either, the guest gets WhatsApp and email buttons with the message already written.
 - **Widget mode:** the panel embeds your booking engine in an iframe, with the guest's dates and party already in the URL.
 
 `PriceComparison` and `BookDirectSection` compare each room's `price` and `otaPrice` and list the book-direct perks from `data/content.ts`.
@@ -135,9 +147,9 @@ Every **Book now** / **Check availability** button opens the same `BookingPanel`
 ## SEO, performance and accessibility
 
 - `generateMetadata` on every page (`pageMetadata()` helper) gives a canonical URL, hreflang alternates for every language plus `x-default`, Open Graph and Twitter cards.
-- schema.org JSON-LD: `Hotel` (with `AggregateRating`), `HotelRoom` + `Offer` on room pages, an `Offer` list, `Review`, `FAQPage` and `BreadcrumbList`.
+- schema.org JSON-LD: `Hotel`, `HotelRoom` + `Offer` on room pages, an `Offer` list, `FAQPage` and `BreadcrumbList`.
 - `sitemap.xml` (with language alternates) and `robots.txt` are generated.
-- All pages are statically pre-rendered. next/image serves AVIF/WebP with `sizes` tuned per slot. The Google Map is click-to-load, so it costs nothing until a guest asks for it.
+- All public pages are pre-rendered and refreshed after 5 minutes. next/image serves AVIF/WebP with `sizes` tuned per slot. The Google Map is click-to-load, so it costs nothing until a guest asks for it.
 - Accessibility: skip link, visible focus rings, focus-trapped dialogs that close with Escape, a keyboard-navigable calendar (arrow keys mirror in RTL), ARIA on the accordion, carousel and filters, alt text on every image, and colour tokens chosen for WCAG AA.
 
 ---
@@ -147,7 +159,7 @@ Every **Book now** / **Check availability** button opens the same `BookingPanel`
 - **HeroSection:** a sticky, full-height courtyard image (or a muted MP4 via `hero.video`) seen through an arch `clip-path` that widens into a full-bleed view as you scroll.
 - **ArchFrame:** `round`, `pointed` and `horseshoe` arches (SVG `clipPath` in bounding-box units), with an optional brass outline. Also used for buttons (`shape="arch"`) and dividers (`ArchDivider`).
 - **ZelligePattern:** an eight-point-star interlace drawn in SVG; keep it at 3–8% opacity.
-- **Textures:** `.plaster` (warm wash + SVG grain) and `.mashrabiya-light` (lamp glow masked through a star lattice, drifting slowly) in `app/globals.css`.
+- **Textures:** `.plaster` (warm wash + SVG grain) and `.mashrabiya-light` (lamp glow masked through a star lattice, drifting slowly) as mixins in `styles/abstracts/_textures.scss`.
 - **Evening mode:** an indigo base, brass accents and flickering lamp glows. It follows the OS setting until the guest chooses.
 
-Placeholder photography comes from [Unsplash](https://unsplash.com). Replace it with the property's own photos before launch.
+Demo photos come from Unsplash and are listed in [CREDITS.md](CREDITS.md). Replace them with the property's own photos before launch.

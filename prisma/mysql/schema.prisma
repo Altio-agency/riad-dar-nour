@@ -1,0 +1,89 @@
+// Written by "npm run db:sync". Change prisma/sqlite/schema.prisma instead.
+generator client {
+  provider = "prisma-client"
+  output   = "../../generated/mysql"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id           String    @id @default(cuid())
+  createdAt    DateTime  @default(now())
+  email        String    @unique
+  passwordHash String    @db.Text
+  role         String    @default("staff")
+  mustChange   Boolean   @default(false)
+  failedLogins Int       @default(0)
+  lockedUntil  DateTime?
+  totpSecret   String?   @db.Text
+  totpEnabled  Boolean   @default(false)
+  totpLastStep Int       @default(0)
+  sessions     Session[]
+}
+
+model Session {
+  tokenHash  String   @id
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  expiresAt  DateTime
+
+  @@index([userId])
+}
+
+model Enquiry {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  status    String   @default("new")
+  note      String   @default("")
+  name      String
+  email     String   @db.Text
+  phone     String
+  message   String   @db.Text
+  checkIn   String
+  checkOut  String
+  adults    Int
+  children  Int
+  roomSlug  String?
+  offer     String?
+  locale    String
+
+  @@index([status, createdAt])
+}
+
+/// Changes made in the admin. Everything else about a room stays in data/rooms.ts.
+model RoomOverride {
+  slug       String   @id
+  priceCents Int
+  visible    Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+}
+
+model OfferOverride {
+  slug      String   @id
+  visible   Boolean  @default(true)
+  validTo   String
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  actor     String
+  action    String
+  target    String   @default("")
+  ipHash    String
+
+  @@index([createdAt])
+}
+
+model RateHit {
+  key       String   @id
+  count     Int      @default(1)
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}

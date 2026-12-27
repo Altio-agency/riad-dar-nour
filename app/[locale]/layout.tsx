@@ -18,8 +18,8 @@ import { siteConfig } from '@/config/site.config';
 import { themeConfig } from '@/config/theme.config';
 import { footer as footerContent } from '@/data/content';
 import { legalPages } from '@/data/legal';
-import { getOffer } from '@/data/offers';
-import { rooms } from '@/data/rooms';
+import { enquiryEndpoint } from '@/lib/enquiry-endpoint';
+import { getOffers, getRooms } from '@/server/catalog';
 import { routing } from '@/i18n/routing';
 import { fontVariables } from '@/lib/fonts';
 import { getUi } from '@/lib/i18n';
@@ -45,8 +45,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-/** Rebuild pages once a day so expired offers disappear. */
-export const revalidate = 86400;
+/** Rebuild pages after 5 minutes, so admin changes appear and expired offers disappear. */
+export const revalidate = 300;
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -70,7 +70,8 @@ export default async function LocaleLayout({
 
   const ui = await getUi(locale);
   const { contact, navigation } = siteConfig;
-  const popupOffer = getOffer(siteConfig.offerPopup.offerSlug);
+  const [rooms, offers] = await Promise.all([getRooms(), getOffers()]);
+  const popupOffer = offers.find((item) => item.slug === siteConfig.offerPopup.offerSlug);
   const offer = popupOffer ? resolve(popupOffer, locale) : null;
   const roomOptions = rooms.map((room) => ({
     value: room.slug,
@@ -152,7 +153,7 @@ export default async function LocaleLayout({
                 propertyName={siteConfig.name}
                 email={contact.email}
                 whatsappNumber={contact.whatsapp}
-                enquiryEndpoint={siteConfig.booking.enquiryEndpoint}
+                enquiryEndpoint={enquiryEndpoint()}
                 maxAdults={siteConfig.booking.maxAdults}
                 maxChildren={siteConfig.booking.maxChildren}
                 minNights={siteConfig.booking.minNights}

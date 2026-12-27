@@ -43,6 +43,13 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Packages with native parts are loaded by Node itself, not bundled.
+  serverExternalPackages: [
+    'better-sqlite3',
+    '@prisma/adapter-better-sqlite3',
+    '@prisma/adapter-mariadb',
+    '@node-rs/argon2',
+  ],
   // Lets every module write: @use "abstracts" as *;
   sassOptions: { loadPaths: [path.join(process.cwd(), 'styles')] },
   // AVIF is smaller; browsers without it get WebP.

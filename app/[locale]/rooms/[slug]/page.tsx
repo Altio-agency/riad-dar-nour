@@ -8,7 +8,8 @@ import { PageHeader } from '@/components/sections/PageHeader';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { Container } from '@/components/ui/Container';
 import { sections } from '@/data/content';
-import { getRoom, rooms } from '@/data/rooms';
+import { rooms as allRooms } from '@/data/rooms';
+import { getRooms } from '@/server/catalog';
 import { initPage } from '@/lib/i18n';
 import { lightboxLabels, roomCardLabels } from '@/lib/labels';
 import { routes } from '@/lib/routes';
@@ -21,12 +22,12 @@ interface RoomPageProps {
 }
 
 export function generateStaticParams() {
-  return rooms.map((room) => ({ slug: room.slug }));
+  return allRooms.map((room) => ({ slug: room.slug }));
 }
 
 export async function generateMetadata({ params }: RoomPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const data = getRoom(slug);
+  const data = (await getRooms()).find((item) => item.slug === slug);
   if (!data || !isLocale(locale)) return {};
   const room = resolve(data, locale);
   return buildMetadata({
@@ -41,7 +42,8 @@ export async function generateMetadata({ params }: RoomPageProps): Promise<Metad
 export default async function RoomPage({ params }: RoomPageProps) {
   const { slug } = await params;
   const { locale, ui } = await initPage(params);
-  const data = getRoom(slug);
+  const rooms = await getRooms();
+  const data = rooms.find((item) => item.slug === slug);
   if (!data) notFound();
 
   const room = resolve(data, locale);

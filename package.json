@@ -1,6 +1,6 @@
 {
   "name": "courtyard-riad-template",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "\"The Courtyard\" — a reusable Next.js website template for riads, guesthouses and small boutique hotels.",
   "scripts": {
@@ -20,8 +20,14 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:i18n && npm run check:leaks && npm run test:coverage",
-    "check:all": "npm run check && npm run audit:prod && npm run build && npm run test:e2e"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run check:i18n && npm run check:leaks && npm run db:check && npm run test:coverage",
+    "check:all": "npm run check && npm run audit:prod && npm run build && npm run test:e2e",
+    "postinstall": "node scripts/db.mjs generate",
+    "package": "node scripts/package.mjs",
+    "setup": "tsx scripts/setup.mts",
+    "db:sync": "node scripts/db.mjs sync",
+    "db:check": "node scripts/db.mjs check",
+    "db:migrate": "prisma migrate deploy"
   },
   "dependencies": {
     "@node-rs/argon2": "2.2.2",

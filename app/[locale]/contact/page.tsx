@@ -2,9 +2,10 @@ import { AvailabilityForm } from '@/components/booking/AvailabilityForm';
 import { ContactSection } from '@/components/sections/ContactSection';
 import { LocationSection } from '@/components/sections/LocationSection';
 import { PageHeader } from '@/components/sections/PageHeader';
+import { enquiryEndpoint } from '@/lib/enquiry-endpoint';
+import { getRooms } from '@/server/catalog';
 import { siteConfig } from '@/config/site.config';
 import { pages, sections } from '@/data/content';
-import { rooms } from '@/data/rooms';
 import { initPage, type LocaleParams } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
 import { pageMetadata } from '@/lib/seo';
@@ -17,6 +18,7 @@ export default async function ContactPage({ params }: LocaleParams) {
   const page = resolve(pages.contact, locale);
   const copy = resolve(sections, locale);
   const { contact, booking } = siteConfig;
+  const rooms = await getRooms();
 
   return (
     <>
@@ -57,7 +59,7 @@ export default async function ContactPage({ params }: LocaleParams) {
             email={contact.email}
             whatsappNumber={contact.whatsapp}
             demo={siteConfig.demo}
-            endpoint={booking.enquiryEndpoint}
+            endpoint={enquiryEndpoint()}
             maxAdults={booking.maxAdults}
             maxChildren={booking.maxChildren}
             minNights={booking.minNights}

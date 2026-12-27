@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.webp binary
 *.jpg binary
+.github export-ignore
+docs/brand-draft.md export-ignore

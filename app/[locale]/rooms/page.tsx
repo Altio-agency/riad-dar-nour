@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/sections/PageHeader';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { Container } from '@/components/ui/Container';
 import { pages, sections } from '@/data/content';
-import { rooms } from '@/data/rooms';
+import { getRooms } from '@/server/catalog';
 import { initPage, type LocaleParams } from '@/lib/i18n';
 import { roomCardLabels } from '@/lib/labels';
 import { routes } from '@/lib/routes';
@@ -19,7 +19,7 @@ export default async function RoomsPage({ params }: LocaleParams) {
   const { locale, ui } = await initPage(params);
   const page = resolve(pages.rooms, locale);
   const copy = resolve(sections, locale);
-  const allRooms = resolve(rooms, locale);
+  const allRooms = resolve(await getRooms(), locale);
   const signature = allRooms.find((r) => r.featured && r.otaPrice);
 
   return (

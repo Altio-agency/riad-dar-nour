@@ -6,7 +6,7 @@ export default defineConfig({
   test: {
     include: ['tests/unit/**/*.test.ts', 'tests/api/**/*.test.ts'],
     coverage: {
-      include: ['lib/{utils,currency,a11y,seo,theme}.ts', 'lib/validation/**'],
+      include: ['lib/{utils,currency,a11y,seo,theme}.ts', 'lib/validation/**', 'server/**'],
       thresholds: { lines: 80, functions: 80 },
     },
   },

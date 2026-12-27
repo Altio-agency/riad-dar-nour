@@ -27,3 +27,6 @@ assets-src
 
 .DS_Store
 .vercel
+
+generated
+release

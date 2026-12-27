@@ -17,9 +17,8 @@ import { hero, sections, story } from '@/data/content';
 import { experiences } from '@/data/experiences';
 import { faq } from '@/data/faq';
 import { gallery } from '@/data/gallery';
-import { activeOffers } from '@/data/offers';
 import { reviews, reviewsAreSamples, reviewSources } from '@/data/reviews';
-import { rooms } from '@/data/rooms';
+import { getOffers, getRooms } from '@/server/catalog';
 import { initPage, type LocaleParams } from '@/lib/i18n';
 import { lightboxLabels, roomCardLabels } from '@/lib/labels';
 import { routes } from '@/lib/routes';
@@ -35,8 +34,11 @@ export default async function HomePage({ params }: LocaleParams) {
   const heroCopy = resolve(hero, locale);
   const storyCopy = resolve(story, locale);
   const copy = resolve(sections, locale);
+  const [rooms, offers] = await Promise.all([getRooms(), getOffers()]);
+  const featured = rooms.filter((r) => r.featured);
   const featuredRooms = resolve(
-    rooms.filter((r) => r.featured),
+    // Something must be shown when every featured room is hidden.
+    featured.length ? featured : rooms.slice(0, 1),
     locale,
   );
   const signature = featuredRooms[0];
@@ -156,7 +158,7 @@ export default async function HomePage({ params }: LocaleParams) {
         eyebrow={copy.offers.eyebrow}
         title={copy.offers.title}
         intro={copy.offers.intro}
-        offers={resolve(activeOffers(), locale)}
+        offers={resolve(offers, locale)}
         locale={locale}
         labels={{ ...ui.offers, from: ui.booking.from }}
         cta={{ label: ui.common.viewAll, href: routes.offers }}
