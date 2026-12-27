@@ -1,6 +1,7 @@
 import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/lib/utils';
 import type { SocialLink } from '@/types';
+import styles from './SocialLinks.module.scss';
 
 export interface SocialLinksProps {
   links?: SocialLink[];
@@ -14,7 +15,7 @@ export function SocialLinks({
   className,
 }: SocialLinksProps) {
   return (
-    <ul className={cn('flex flex-wrap items-center gap-2', className)}>
+    <ul className={cn(styles.socialLinksList, className)}>
       {links.map((link) => (
         <li key={link.platform}>
           <a
@@ -23,8 +24,8 @@ export function SocialLinks({
             rel="noopener noreferrer"
             aria-label={link.label}
             className={cn(
-              'grid place-items-center rounded-full border border-tint transition-colors duration-300 hover:border-brass hover:text-brass',
-              size === 'sm' ? 'h-9 w-9' : 'h-11 w-11',
+              styles.socialLinksLink,
+              size === 'sm' ? styles.socialLinksLinkIsSmall : styles.socialLinksLinkIsRegular,
             )}
           >
             <Icon name={link.platform} size={size === 'sm' ? 16 : 18} />

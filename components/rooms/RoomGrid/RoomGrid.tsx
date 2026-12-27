@@ -3,6 +3,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { roomCardLabels, type RoomCardLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
 import type { Locale, RoomData } from '@/types';
+import styles from './RoomGrid.module.scss';
 
 export interface RoomGridProps {
   rooms?: RoomData[];
@@ -25,18 +26,17 @@ export function RoomGrid({
   className,
 }: RoomGridProps) {
   return (
-    <ul className={cn('grid gap-x-8 gap-y-16 sm:grid-cols-2', columns === 3 && 'lg:grid-cols-3', className)}>
+    <ul className={cn(styles.roomGridList, columns === 3 && styles.roomGridListIsWide, className)}>
       {rooms.map((room, i) => (
         <Reveal
           key={room.slug}
           as="li"
-          delay={(i % columns) * 0.12}
           className={cn(
-            staggered && columns === 3 && i % 3 === 1 && 'lg:mt-20',
-            staggered && columns === 2 && i % 2 === 1 && 'sm:mt-24',
+            staggered && columns === 3 && i % 3 === 1 && styles.roomGridItemIsLow,
+            staggered && columns === 2 && i % 2 === 1 && styles.roomGridItemIsLower,
           )}
         >
-          <RoomCard room={room} locale={locale} labels={labels} arch={arches[i % arches.length]} priority={i < 2} />
+          <RoomCard room={room} locale={locale} labels={labels} arch={arches[i % arches.length]} />
         </Reveal>
       ))}
     </ul>

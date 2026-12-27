@@ -5,14 +5,14 @@ import { AvailabilityForm, type RoomOption } from '@/components/booking/Availabi
 import { useBooking } from '@/components/providers/BookingProvider';
 import { Icon } from '@/components/ui/Icon';
 import { Modal } from '@/components/ui/Modal';
-import { defaultLabels } from '@/lib/labels';
 import { toISODate, whatsappUrl } from '@/lib/utils';
 import type { BookingRequest, Locale } from '@/types';
 import type { BookingLabels } from '@/types/labels';
+import styles from './BookingPanel.module.scss';
 
 export interface BookingPanelProps {
   locale?: Locale;
-  labels?: BookingLabels;
+  labels: BookingLabels;
   /** 'enquiry' shows the AvailabilityForm; 'widget' embeds an external booking engine. */
   demo?: boolean;
   mode?: 'enquiry' | 'widget';
@@ -39,7 +39,7 @@ export function buildWidgetUrl(template: string, request: BookingRequest): strin
 /** Slide-over panel opened by every "Book now" / "Check availability" action. */
 export function BookingPanel({
   locale = 'en',
-  labels = defaultLabels.booking,
+  labels,
   demo = false,
   mode = 'enquiry',
   widgetUrl = '',
@@ -66,9 +66,9 @@ export function BookingPanel({
       closeLabel={labels.close}
     >
       {useWidget ? (
-        <div className="relative -mx-6 -my-6 h-[calc(100svh-6rem)] sm:-mx-8">
+        <div className={styles.bookingPanelWidget}>
           {!loaded ? (
-            <p className="absolute inset-0 grid place-items-center text-sm text-ink-soft" role="status">
+            <p className={styles.bookingPanelLoading} role="status">
               {labels.widgetLoading}
             </p>
           ) : null}
@@ -76,7 +76,7 @@ export function BookingPanel({
             key={buildWidgetUrl(widgetUrl, request)}
             src={buildWidgetUrl(widgetUrl, request)}
             title={labels.widgetTitle}
-            className="relative h-full w-full border-0"
+            className={styles.bookingPanelEmbed}
             onLoad={() => setLoaded(true)}
             loading="lazy"
           />
@@ -97,12 +97,12 @@ export function BookingPanel({
             minNights={minNights}
           />
           {whatsappNumber ? (
-            <p className="mt-8 border-t border-line pt-6 text-center text-sm text-ink-soft">
+            <p className={styles.bookingPanelContact}>
               <a
                 href={whatsappUrl(undefined, whatsappNumber)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-medium text-ink underline-offset-4 hover:underline"
+                className={styles.bookingPanelContactLink}
               >
                 <Icon name="whatsapp" size={18} />
                 {labels.orWhatsApp}

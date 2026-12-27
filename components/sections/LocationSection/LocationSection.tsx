@@ -6,6 +6,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { cn } from '@/lib/utils';
 import type { ImageView } from '@/types';
+import styles from './LocationSection.module.scss';
 
 export interface Distance {
   place: string;
@@ -38,31 +39,31 @@ export function LocationSection({
   className,
 }: LocationSectionProps) {
   return (
-    <section className={cn('plaster plaster-alt py-24 md:py-36', className)}>
+    <section className={cn(styles.locationSection, className)}>
       <Container>
-        <div className="grid items-center gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+        <div className={styles.locationSectionGrid}>
+          <div className={styles.locationSectionText}>
             <SectionTitle eyebrow={eyebrow} title={title} intro={text} />
             {distances.length > 0 ? (
-              <Reveal delay={0.15}>
-                <dl className="mt-10 divide-y divide-line border-y border-line">
+              <Reveal>
+                <dl className={styles.locationSectionTimes}>
                   {distances.map((d) => (
-                    <div key={d.place} className="flex items-baseline justify-between gap-6 py-4">
-                      <dt className="font-heading text-xl">{d.place}</dt>
-                      <dd className="shrink-0 text-sm text-ink-soft">{d.time}</dd>
+                    <div key={d.place} className={styles.locationSectionTimesRow}>
+                      <dt className={styles.locationSectionPlace}>{d.place}</dt>
+                      <dd className={styles.locationSectionTime}>{d.time}</dd>
                     </div>
                   ))}
                 </dl>
               </Reveal>
             ) : null}
             {cta ? (
-              <Button href={cta.href} variant="outline" icon="arrow" className="mt-10">
+              <Button href={cta.href} variant="outline" icon="arrow" className={styles.locationSectionAction}>
                 {cta.label}
               </Button>
             ) : null}
           </div>
 
-          <div className="lg:col-span-7">
+          <div className={styles.locationSectionMap}>
             {map ? (
               <Reveal>
                 <MapEmbed

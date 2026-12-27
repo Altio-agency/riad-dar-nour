@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { cn } from '@/lib/utils';
+import styles from './ZelligePattern.module.scss';
 
 export interface ZelligePatternProps {
   /** 0–1. Keep it whisper-quiet: 0.03–0.08. */
@@ -45,7 +46,7 @@ export function ZelligePattern({
     <svg
       aria-hidden
       focusable="false"
-      className={cn('pointer-events-none absolute inset-0 h-full w-full', className)}
+      className={cn(styles.zelligePattern, className)}
       style={{
         opacity,
         ...(fade

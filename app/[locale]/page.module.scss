@@ -1,0 +1,16 @@
+@use 'abstracts' as *;
+
+// Phones get one button; wider screens get the full booking bar.
+.homePageBar {
+  display: none;
+
+  @include from(md) {
+    display: block;
+  }
+}
+
+.homePageButton {
+  @include from(md) {
+    display: none;
+  }
+}

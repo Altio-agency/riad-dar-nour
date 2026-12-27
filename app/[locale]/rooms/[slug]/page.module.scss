@@ -1,0 +1,29 @@
+@use 'abstracts' as *;
+
+.slugPageSection {
+  @include plaster;
+  padding-block-start: space(16);
+
+  @include from(md) {
+    padding-block-start: space(24);
+  }
+}
+
+.slugPageBox {
+  @include plaster;
+  padding-block: space(20);
+
+  @include from(md) {
+    padding-block: space(28);
+  }
+}
+
+.slugPageBox2 {
+  @include plaster;
+  background-color: color(surface-alt);
+  padding-block: space(20);
+
+  @include from(md) {
+    padding-block: space(28);
+  }
+}

@@ -1,0 +1,207 @@
+@use 'abstracts' as *;
+
+.reviewsSection {
+  @include plaster;
+  position: relative;
+  overflow: hidden;
+  padding-block: space(24);
+
+  @include from(md) {
+    padding-block: space(36);
+  }
+}
+
+.reviewsSectionPattern {
+  color: color(accent);
+}
+
+.reviewsSectionInner {
+  position: relative;
+}
+
+.reviewsSectionHeading {
+  margin-inline: auto;
+}
+
+.reviewsSectionSample {
+  @include text(sm);
+  margin-block-start: space(6);
+  text-align: center;
+  color: color(ink-soft);
+}
+
+.reviewsSectionSources {
+  margin-inline: auto;
+  margin-block-start: space(12);
+  display: grid;
+  max-width: 56rem;
+  gap: space(4);
+
+  @include from(sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.reviewsSectionSource {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface, 0.8);
+  padding-inline: space(6);
+  padding-block: space(6);
+  text-align: center;
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    border-color: color(brass);
+  }
+}
+
+.reviewsSectionSourceName {
+  @include text(xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: color(ink-soft);
+}
+
+.reviewsSectionSourceScore {
+  @include text(5xl);
+  margin-block-start: space(2);
+  font-family: font(heading);
+}
+
+.reviewsSectionSourceScale {
+  @include text(xl);
+  color: color(ink-soft);
+}
+
+.reviewsSectionSourceRating {
+  margin-block-start: space(2);
+}
+
+.reviewsSectionSourceCount {
+  @include text(sm);
+  margin-block-start: space(2);
+  color: color(ink-soft);
+}
+
+.reviewsSectionCarousel {
+  position: relative;
+  margin-inline: auto;
+  margin-block-start: space(20);
+  max-width: 56rem;
+}
+
+.reviewsSectionQuoteMark {
+  position: absolute;
+  inset-block-start: space(-10);
+  inset-inline-start: 0px;
+  font-family: font(heading);
+  font-size: rem(160);
+  line-height: 1;
+  color: color(brass, 0.3);
+}
+
+.reviewsSectionStage {
+  position: relative;
+  min-height: space(72);
+}
+
+.reviewsSectionFigure {
+  text-align: center;
+}
+
+.reviewsSectionFigureIsNew {
+  @include enter(fade-in, 500ms) {
+    opacity: 0;
+  }
+}
+
+.reviewsSectionRating2 {
+  justify-content: center;
+}
+
+.reviewsSectionTitle {
+  @include text(2xl);
+  margin-block-start: space(6);
+  font-family: font(heading-italic);
+  font-style: italic;
+}
+
+.reviewsSectionQuote {
+  @include text(lg);
+  margin-block-start: space(5);
+  line-height: 1.625;
+  color: color(ink-soft);
+
+  @include from(md) {
+    @include text(xl);
+  }
+}
+
+.reviewsSectionCaption {
+  @include text(sm);
+  margin-block-start: space(8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(1);
+}
+
+.reviewsSectionAuthor {
+  font-weight: 500;
+  color: color(ink);
+}
+
+.reviewsSectionMeta {
+  color: color(ink-soft);
+}
+
+.reviewsSectionControls {
+  margin-block-start: space(10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: space(6);
+}
+
+.reviewsSectionArrow {
+  display: grid;
+  height: space(12);
+  width: space(12);
+  place-items: center;
+  border-radius: radius(full);
+  border-width: 1px;
+  border-color: color(line);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    border-color: color(ink);
+  }
+}
+
+.reviewsSectionDots {
+  display: flex;
+  gap: space(2);
+}
+
+.reviewsSectionDot {
+  height: space(1.5);
+  border-radius: radius(full);
+  @include transition((color, background-color, border-color, transform, box-shadow, opacity), 500ms);
+}
+
+.reviewsSectionDotIsActive {
+  width: space(8);
+  background-color: color(accent);
+}
+
+.reviewsSectionDotIsIdle {
+  width: space(1.5);
+  background-color: color(ink, 0.2);
+}

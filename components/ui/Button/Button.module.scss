@@ -1,0 +1,145 @@
+@use 'abstracts' as *;
+
+.buttonVariantPrimary {
+  background-color: color(accent);
+  color: color(on-accent);
+  box-shadow: 0 10px 30px -12px color(accent, 0.7);
+
+  @include on-hover {
+    background-color: color(accent, 0.9);
+  }
+}
+
+.buttonVariantSecondary {
+  background-color: color(ink);
+  color: color(canvas);
+
+  @include on-hover {
+    background-color: color(ink, 0.9);
+  }
+}
+
+.buttonVariantOutline {
+  border-width: 1px;
+  border-color: color(ink, 0.3);
+  color: color(ink);
+
+  @include on-hover {
+    border-color: color(ink);
+    background-color: color(ink, 0.05);
+  }
+}
+
+.buttonVariantGhost {
+  color: color(ink);
+
+  @include on-hover {
+    background-color: color(ink, 0.05);
+  }
+}
+
+// For dark backgrounds.
+.buttonVariantGhostLight {
+  color: color(sand);
+
+  @include on-hover {
+    background-color: color(sand, 0.1);
+  }
+}
+
+.buttonVariantLight {
+  background-color: color(sand, 0.95);
+  color: color(indigo);
+  backdrop-filter: blur(8px);
+
+  @include on-hover {
+    background-color: color(sand);
+  }
+}
+
+.buttonVariantLink {
+  padding-inline: 0px;
+  padding-block: 0px;
+  color: color(accent-text);
+  text-underline-offset: 4px;
+
+  @include on-hover {
+    text-decoration-line: underline;
+  }
+}
+
+.buttonSizeSm {
+  @include text(sm);
+  height: space(9);
+  gap: space(2);
+  padding-inline: space(4);
+}
+
+.buttonSizeMd {
+  height: space(12);
+  gap: space(2.5);
+  padding-inline: space(6);
+  font-size: rem(15.2);
+}
+
+.buttonSizeLg {
+  @include text(base);
+  height: space(14);
+  gap: space(3);
+  padding-inline: space(8);
+}
+
+.buttonShapePill {
+  border-radius: radius(full);
+}
+
+.buttonShapeArch {
+  padding-block-start: space(1);
+  border-radius: radius(full) radius(full) radius(md) radius(md);
+}
+
+.buttonShapeSquare {
+  border-radius: radius(md);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  user-select: none;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.buttonMotion {
+  @include transition((color, background-color, border-color, transform, box-shadow, opacity), 300ms, calm);
+
+  &:focus-visible {
+    outline-offset: 4px;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}
+
+.buttonIsFullWidth {
+  width: 100%;
+}
+
+.buttonIcon {
+  @include transition(transform, 300ms, calm);
+
+  @include on-hover('.button') {
+    transform: translateX(space(0.5));
+  }
+
+  @include rtl {
+    @include on-hover('.button') {
+      transform: translateX(space(-0.5));
+    }
+  }
+}

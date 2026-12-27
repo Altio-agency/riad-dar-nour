@@ -3,21 +3,22 @@ import { Button } from '@/components/ui/Button';
 import { ArchFrame } from '@/components/ui/ArchFrame';
 import { ZelligePattern } from '@/components/ui/ZelligePattern';
 import type { Messages } from '@/types/labels';
+import styles from './not-found.module.scss';
 
 export default async function NotFound() {
   await getLocale();
   const ui = (await getMessages()) as unknown as Messages;
 
   return (
-    <section className="relative flex min-h-[90svh] items-center overflow-hidden bg-indigo px-5 pb-20 pt-32 text-sand">
-      <ZelligePattern opacity={0.07} size={84} className="text-brass" />
-      <div className="relative mx-auto flex max-w-xl flex-col items-center text-center">
-        <ArchFrame variant="horseshoe" aspect="3 / 4" outlined className="w-40">
-          <div className="grid h-full w-full place-items-center bg-overlay font-heading text-5xl text-brass">404</div>
+    <section className={styles.notFound}>
+      <ZelligePattern opacity={0.07} size={84} className={styles.notFoundPattern} />
+      <div className={styles.notFoundColumn}>
+        <ArchFrame variant="horseshoe" aspect="3 / 4" outlined className={styles.notFoundArch}>
+          <div className={styles.notFoundGrid}>404</div>
         </ArchFrame>
-        <h1 className="mt-12 text-display-md">{ui.notFound.title}</h1>
-        <p className="mt-5 text-lg text-sand/80">{ui.notFound.text}</p>
-        <Button href="/" variant="light" shape="arch" icon="arrow" className="mt-10">
+        <h1 className={styles.notFoundTitle}>{ui.notFound.title}</h1>
+        <p className={styles.notFoundText}>{ui.notFound.text}</p>
+        <Button href="/" variant="light" shape="arch" icon="arrow" className={styles.notFoundCtaAction}>
           {ui.notFound.cta}
         </Button>
       </div>

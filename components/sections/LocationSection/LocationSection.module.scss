@@ -1,0 +1,64 @@
+@use 'abstracts' as *;
+
+.locationSection {
+  @include plaster;
+  background-color: color(surface-alt);
+  padding-block: space(24);
+
+  @include from(md) {
+    padding-block: space(36);
+  }
+}
+
+.locationSectionGrid {
+  display: grid;
+  align-items: center;
+  gap: space(16);
+
+  @include from(lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.locationSectionText {
+  @include from(lg) {
+    grid-column: span 5 / span 5;
+  }
+}
+
+.locationSectionTimes {
+  margin-block-start: space(10);
+  border-block-start-width: 1px;
+  border-block-end-width: 1px;
+  border-color: color(line);
+  @include divided(color(line));
+}
+
+.locationSectionTimesRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: space(6);
+  padding-block: space(4);
+}
+
+.locationSectionPlace {
+  @include text(xl);
+  font-family: font(heading);
+}
+
+.locationSectionTime {
+  @include text(sm);
+  flex-shrink: 0;
+  color: color(ink-soft);
+}
+
+.locationSectionAction {
+  margin-block-start: space(10);
+}
+
+.locationSectionMap {
+  @include from(lg) {
+    grid-column: span 7 / span 7;
+  }
+}

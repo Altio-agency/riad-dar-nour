@@ -1,0 +1,10 @@
+@use 'abstracts' as *;
+
+.reveal {
+  @include on-scroll(reveal, view(), entry 0px entry 220px) {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+}

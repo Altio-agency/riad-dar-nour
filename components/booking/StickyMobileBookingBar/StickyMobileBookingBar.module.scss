@@ -1,0 +1,82 @@
+@use 'abstracts' as *;
+
+.stickyMobileBookingBar {
+  @include safe-bottom;
+  position: fixed;
+  inset-inline: 0px;
+  inset-block-end: 0px;
+  z-index: z(bar);
+  border-block-start-width: 1px;
+  border-color: color(line);
+  background-color: color(canvas, 0.95);
+  padding-inline: space(4);
+  padding-block-start: space(3);
+  box-shadow: 0 -12px 30px -18px color(overlay, 0.5);
+  backdrop-filter: blur(12px);
+  @include transition((transform, visibility), 500ms, calm);
+
+  @include from(md) {
+    display: none;
+  }
+}
+
+.stickyMobileBookingBarIsHidden {
+  visibility: hidden;
+  transform: translateY(110%);
+}
+
+.stickyMobileBookingBarRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.stickyMobileBookingBarInfo {
+  min-width: 0px;
+}
+
+.stickyMobileBookingBarDates {
+  @include text(sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.stickyMobileBookingBarText {
+  @include text(sm);
+}
+
+.stickyMobileBookingBarMuted {
+  color: color(ink-soft);
+}
+
+.stickyMobileBookingBarPrice {
+  @include text(xl);
+  font-family: font(heading);
+  font-weight: 600;
+}
+
+.stickyMobileBookingBarNote {
+  @include text(xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: color(ink-soft);
+}
+
+.stickyMobileBookingBarButton {
+  @include text(sm);
+  display: flex;
+  height: space(12);
+  flex-shrink: 0;
+  align-items: center;
+  gap: space(2);
+  background-color: color(accent);
+  padding-inline: space(5);
+  padding-block-start: space(0.5);
+  font-weight: 500;
+  color: color(on-accent);
+  border-radius: radius(full) radius(full) radius(md) radius(md);
+}

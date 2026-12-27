@@ -1,0 +1,72 @@
+@use 'abstracts' as *;
+
+.sectionTitleSizeMd {
+  @include display(sm);
+}
+
+.sectionTitleSizeLg {
+  @include display(md);
+}
+
+.sectionTitleSizeXl {
+  @include display(lg);
+}
+
+.sectionTitle {
+  max-width: 42rem;
+}
+
+.sectionTitleIsCenter {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sectionTitleIsInverted {
+  color: color(sand);
+}
+
+.sectionTitleEyebrow {
+  @include eyebrow;
+  margin-block-end: space(4);
+  display: flex;
+  align-items: center;
+  gap: space(3);
+}
+
+.sectionTitleEyebrowIsCenter {
+  justify-content: center;
+}
+
+.sectionTitleEyebrowIsInverted {
+  color: color(brass);
+}
+
+.sectionTitleEyebrowLine {
+  display: inline-block;
+  height: 1px;
+  width: space(8);
+  background-color: currentColor;
+  opacity: 0.6;
+}
+
+.sectionTitleHeading {
+  text-wrap: balance;
+}
+
+.sectionTitleIntro {
+  @include text(lg);
+  margin-block-start: space(5);
+  line-height: 1.625;
+}
+
+.sectionTitleIntroIsInverted {
+  color: color(sand, 0.85);
+}
+
+.sectionTitleIntroIsRegular {
+  color: color(ink-soft);
+}
+
+.sectionTitleExtra {
+  margin-block-start: space(8);
+}

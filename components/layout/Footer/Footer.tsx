@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation';
 import { whatsappUrl } from '@/lib/utils';
 import type { Locale, NavItem, SocialLink } from '@/types';
 import { NewsletterForm, type NewsletterFormLabels } from './NewsletterForm';
+import styles from './Footer.module.scss';
 
 export interface FooterLabels extends NewsletterFormLabels {
   contact: string;
@@ -88,33 +89,33 @@ export function Footer({
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-indigo pb-28 pt-20 text-sand md:pb-12 dark:bg-[rgb(13_19_36)]">
-      <ZelligePattern opacity={0.06} size={88} className="text-brass" />
+    <footer className={styles.footer}>
+      <ZelligePattern opacity={0.06} size={88} className={styles.footerPattern} />
       {/* Arched opening at the top edge echoes a doorway */}
-      <div aria-hidden className="absolute inset-x-0 -top-px flex justify-center">
-        <div className="h-10 w-[min(36rem,80vw)] rounded-b-[999px] bg-canvas" />
+      <div aria-hidden className={styles.footerDoorway}>
+        <div className={styles.footerDoorwayArch} />
       </div>
 
-      <div className="relative mx-auto max-w-content px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+      <div className={styles.footerInner}>
+        <div className={styles.footerGrid}>
+          <div className={styles.footerColumn}>
             <Logo {...logo} size="md" />
-            <p className="mt-6 max-w-sm font-heading text-2xl leading-snug text-sand/90">{story}</p>
+            <p className={styles.footerStory}>{story}</p>
             {social.length > 0 ? (
-              <div className="mt-8">
-                <p className="mb-3 text-xs uppercase tracking-[0.25em] text-sand/60">{labels.follow}</p>
+              <div className={styles.footerSocial}>
+                <p className={styles.footerSmallTitle}>{labels.follow}</p>
                 <SocialLinks links={social} />
               </div>
             ) : null}
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-4">
+          <div className={styles.footerLinks}>
             <div>
-              <h2 className="mb-5 font-body text-xs uppercase tracking-[0.25em] text-brass">{labels.explore}</h2>
-              <ul className="space-y-3">
+              <h2 className={styles.footerColumnTitle}>{labels.explore}</h2>
+              <ul className={styles.footerList}>
                 {links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="link-underline pb-0.5 text-sand/85 hover:text-sand">
+                    <Link href={link.href} className={styles.footerLink}>
                       {link.label}
                     </Link>
                   </li>
@@ -122,30 +123,25 @@ export function Footer({
               </ul>
             </div>
             <div>
-              <h2 className="mb-5 font-body text-xs uppercase tracking-[0.25em] text-brass">{labels.contact}</h2>
-              <address className="space-y-3 not-italic text-sand/85">
+              <h2 className={styles.footerColumnTitle}>{labels.contact}</h2>
+              <address className={styles.footerAddress}>
                 <p>
                   {contact.addressLines.map((line) => (
-                    <span key={line} className="block">
+                    <span key={line} className={styles.footerAddressLine}>
                       {line}
                     </span>
                   ))}
                 </p>
                 {mapUrl ? (
-                  <a
-                    href={mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-brass hover:text-sand"
-                  >
+                  <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={styles.footerMapLink}>
                     <Icon name="mapPin" size={16} />
                     {labels.openMap}
                   </a>
                 ) : null}
-                <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="block hover:text-sand" dir="ltr">
+                <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className={styles.footerPhoneLink} dir="ltr">
                   {contact.phone}
                 </a>
-                <a href={`mailto:${contact.email}`} className="block break-all hover:text-sand">
+                <a href={`mailto:${contact.email}`} className={styles.footerEmailLink}>
                   {contact.email}
                 </a>
                 {contact.whatsapp ? (
@@ -153,7 +149,7 @@ export function Footer({
                     href={whatsappUrl(undefined, contact.whatsapp)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 hover:text-sand"
+                    className={styles.footerWhatsApp}
                   >
                     <Icon name="whatsapp" size={16} />
                     {labels.whatsapp}
@@ -161,45 +157,45 @@ export function Footer({
                 ) : null}
                 {hours ? (
                   <p>
-                    <span className="block text-sand/75">{hours.label}</span>
+                    <span className={styles.footerLabel}>{hours.label}</span>
                     {hours.value}
                   </p>
                 ) : null}
                 <p>
-                  <span className="block text-sand/75">{labels.payment}</span>
+                  <span className={styles.footerLabel}>{labels.payment}</span>
                   {labels.paymentValue}
                 </p>
               </address>
             </div>
           </div>
 
-          <div className="lg:col-span-4">
-            <h2 className="mb-5 font-body text-xs uppercase tracking-[0.25em] text-brass">{labels.legal}</h2>
-            <ul className="space-y-3">
+          <div className={styles.footerColumn}>
+            <h2 className={styles.footerColumnTitle}>{labels.legal}</h2>
+            <ul className={styles.footerList}>
               {legalLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="link-underline pb-0.5 text-sand/85 hover:text-sand">
+                  <Link href={link.href} className={styles.footerLink}>
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="mt-8">
+            <div className={styles.footerSocial}>
               <CurrencySwitcher locale={locale} label={labels.currency} variant="list" />
-              <p className="mt-3 text-sand/75">{labels.currencyNote}</p>
+              <p className={styles.footerCurrencyNote}>{labels.currencyNote}</p>
             </div>
           </div>
 
           {newsletterEndpoint ? (
-            <div className="lg:col-span-4">
-              <h2 className="font-heading text-3xl">{labels.newsletterTitle}</h2>
-              <p className="mt-3 max-w-sm text-sand/75">{labels.newsletterText}</p>
-              <NewsletterForm labels={labels} endpoint={newsletterEndpoint} className="mt-6" />
+            <div className={styles.footerColumn}>
+              <h2 className={styles.footerNewsletterTitle}>{labels.newsletterTitle}</h2>
+              <p className={styles.footerNewsletterText}>{labels.newsletterText}</p>
+              <NewsletterForm labels={labels} endpoint={newsletterEndpoint} className={styles.footerNewsletter} />
             </div>
           ) : null}
         </div>
 
-        <div className="mt-16 flex flex-col gap-6 border-t border-sand/15 pt-8 text-sm text-sand/60 md:flex-row md:items-center md:justify-between">
+        <div className={styles.footerBottom}>
           <p>
             © {year} {propertyName}. {labels.rights}
           </p>

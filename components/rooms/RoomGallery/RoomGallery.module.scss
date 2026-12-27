@@ -1,0 +1,96 @@
+@use 'abstracts' as *;
+
+.roomGalleryButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+
+  &:focus-visible {
+    outline-offset: 4px;
+  }
+}
+
+.roomGalleryExpand {
+  position: absolute;
+  inset-inline-end: space(4);
+  inset-block-start: space(4);
+  display: grid;
+  height: space(10);
+  width: space(10);
+  place-items: center;
+  border-radius: radius(full);
+  background-color: color(sand, 0.85);
+  color: color(indigo);
+  opacity: 0;
+  backdrop-filter: blur(8px);
+  @include transition(opacity, 500ms);
+
+  @include on-hover('.roomGalleryButton') {
+    opacity: 1;
+  }
+
+  .roomGalleryButton:focus-visible & {
+    opacity: 1;
+  }
+}
+
+.roomGallery {
+  display: grid;
+  gap: space(4);
+
+  @include from(md) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: space(6);
+  }
+}
+
+.roomGalleryMain {
+  @include from(md) {
+    grid-column: span 7 / span 7;
+  }
+}
+
+.roomGalleryPhoto {
+  object-fit: cover;
+  @include transition(transform, 1600ms, calm);
+
+  @include on-hover('.roomGalleryButton') {
+    transform: scale(1.05);
+  }
+}
+
+.roomGalleryButtonIsOpen {
+  overflow: visible;
+}
+
+.roomGallerySide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(4);
+
+  @include from(md) {
+    grid-column: span 5 / span 5;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    align-content: flex-end;
+    gap: space(6);
+  }
+}
+
+.roomGalleryFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: radius(lg);
+}
+
+.roomGalleryFrameIsFirst {
+  aspect-ratio: 4/3;
+}
+
+.roomGalleryFrameIsSecond {
+  aspect-ratio: 4/3;
+
+  @include from(md) {
+    aspect-ratio: 16/10;
+  }
+}

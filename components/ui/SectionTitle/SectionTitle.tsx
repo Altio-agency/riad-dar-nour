@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { Reveal } from '../Reveal';
+import styles from './SectionTitle.module.scss';
 
 export interface SectionTitleProps {
   eyebrow?: string;
@@ -19,9 +20,9 @@ export interface SectionTitleProps {
 }
 
 const sizes = {
-  md: 'text-display-sm',
-  lg: 'text-display-md',
-  xl: 'text-display-lg',
+  md: styles.sectionTitleSizeMd,
+  lg: styles.sectionTitleSizeLg,
+  xl: styles.sectionTitleSizeXl,
 };
 
 export function SectionTitle({
@@ -38,27 +39,39 @@ export function SectionTitle({
 }: SectionTitleProps) {
   return (
     <Reveal
-      className={cn('max-w-2xl', align === 'center' && 'mx-auto text-center', inverted && 'text-sand', className)}
+      className={cn(
+        styles.sectionTitle,
+        align === 'center' && styles.sectionTitleIsCenter,
+        inverted && styles.sectionTitleIsInverted,
+        className,
+      )}
     >
       {eyebrow ? (
         <p
           className={cn(
-            'eyebrow mb-4 flex items-center gap-3',
-            align === 'center' && 'justify-center',
-            inverted && 'text-brass',
+            styles.sectionTitleEyebrow,
+            align === 'center' && styles.sectionTitleEyebrowIsCenter,
+            inverted && styles.sectionTitleEyebrowIsInverted,
           )}
         >
-          <span aria-hidden className="inline-block h-px w-8 bg-current opacity-60" />
+          <span aria-hidden className={styles.sectionTitleEyebrowLine} />
           {eyebrow}
         </p>
       ) : null}
-      <Heading id={id} className={cn(sizes[size], 'text-balance')}>
+      <Heading id={id} className={cn(sizes[size], styles.sectionTitleHeading)}>
         {title}
       </Heading>
       {intro ? (
-        <p className={cn('mt-5 text-lg leading-relaxed', inverted ? 'text-sand/85' : 'text-ink-soft')}>{intro}</p>
+        <p
+          className={cn(
+            styles.sectionTitleIntro,
+            inverted ? styles.sectionTitleIntroIsInverted : styles.sectionTitleIntroIsRegular,
+          )}
+        >
+          {intro}
+        </p>
       ) : null}
-      {children ? <div className="mt-8">{children}</div> : null}
+      {children ? <div className={styles.sectionTitleExtra}>{children}</div> : null}
     </Reveal>
   );
 }

@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import styles from './Rating.module.scss';
 
 export interface RatingProps {
   /** Score on the given scale. */
@@ -20,12 +21,8 @@ export function Rating({ value = 5, scale = 5, size = 16, label, showValue = fal
   const display = scale === 10 ? value.toFixed(1) : value.toFixed(1).replace(/\.0$/, '');
 
   return (
-    <span
-      className={cn('inline-flex items-center gap-2', className)}
-      role="img"
-      aria-label={label ?? `${display} / ${scale}`}
-    >
-      <span className="flex gap-0.5 text-brass" aria-hidden>
+    <span className={cn(styles.rating, className)} role="img" aria-label={label ?? `${display} / ${scale}`}>
+      <span className={styles.ratingStars} aria-hidden>
         {Array.from({ length: 5 }, (_, i) => {
           const fill = Math.max(0, Math.min(1, normalized - i));
           return (
@@ -40,7 +37,7 @@ export function Rating({ value = 5, scale = 5, size = 16, label, showValue = fal
         })}
       </span>
       {showValue ? (
-        <span className="text-sm font-medium tabular-nums" aria-hidden>
+        <span className={styles.ratingValue} aria-hidden>
           {display}
         </span>
       ) : null}

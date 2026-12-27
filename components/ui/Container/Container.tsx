@@ -1,5 +1,6 @@
 import type { ElementType, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import styles from './Container.module.scss';
 
 export interface ContainerProps {
   children?: ReactNode;
@@ -11,14 +12,14 @@ export interface ContainerProps {
 }
 
 const sizes = {
-  narrow: 'max-w-3xl',
-  content: 'max-w-content',
-  wide: 'max-w-[110rem]',
+  narrow: styles.containerSizeNarrow,
+  content: styles.containerSizeContent,
+  wide: styles.containerSizeWide,
 };
 
 export function Container({ children, as: Tag = 'div', size = 'content', className, id }: ContainerProps) {
   return (
-    <Tag id={id} className={cn('mx-auto w-full px-5 sm:px-8 lg:px-12', sizes[size], className)}>
+    <Tag id={id} className={cn(styles.container, sizes[size], className)}>
       {children}
     </Tag>
   );

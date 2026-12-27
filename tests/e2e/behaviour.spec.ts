@@ -112,7 +112,50 @@ test('the main text is visible without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('/');
-  const hidden = await page.locator('[style*="opacity:0"], [style*="opacity: 0"]').count();
+  const styles = await page.locator('[style]').evaluateAll((all) => all.map((el) => el.getAttribute('style') ?? ''));
+  const hidden = styles.filter((style) => /opacity:\s*0(;|$)/.test(style)).length;
   expect(hidden).toBe(0);
   await context.close();
+});
+
+test('choosing English is remembered, even in a French browser', async ({ browser, isMobile }) => {
+  test.skip(isMobile, 'desktop header');
+  const context = await browser.newContext({ locale: 'fr-FR' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/fr$/);
+  await page.locator('header button:has-text("Langue")').click();
+  await page.locator('header').getByRole('link', { name: 'English' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await context.close();
+});
+
+test('content is visible with reduced motion', async ({ page }) => {
+  await page.goto('/offers');
+  for (const title of await page.locator('main h1, main h2, main h3').all()) {
+    const opacity = await title.evaluate((el) => {
+      let value = 1;
+      for (let node: Element | null = el; node; node = node.parentElement)
+        value *= Number(getComputedStyle(node).opacity);
+      return value;
+    });
+    expect(opacity).toBe(1);
+  }
+});
+
+test('phone hero shows the title and nothing scrolls by itself', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone layout');
+  await page.goto('/');
+  const title = page.locator('h1');
+  const covered = await title.evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    const top = document.elementFromPoint(box.left + 20, box.top + box.height / 2);
+    return !(top === el || el.contains(top));
+  });
+  expect(covered).toBe(false);
+  await page.waitForTimeout(500);
+  const moved = await page.getByRole('group').evaluateAll((all) => all.filter((el) => el.scrollLeft !== 0).length);
+  expect(moved).toBe(0);
 });

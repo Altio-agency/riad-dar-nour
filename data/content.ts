@@ -177,7 +177,7 @@ export const pages = {
       'Nuestras ofertas solo están disponibles aquí, nunca en las plataformas.',
       'عروضنا متاحة هنا فقط، ولا تجدها على منصات الحجز.',
     ),
-    image: photos.salon,
+    image: photos.fountain,
   },
   contact: {
     metaTitle: t('Contact & availability', 'Contact & disponibilités', 'Contacto y disponibilidad', 'اتصل بنا والتوفر'),
@@ -323,7 +323,7 @@ export const restoration = {
       label: t('people on our team', 'personnes dans l’équipe', 'personas en el equipo', 'فرداً في فريقنا'),
     },
   ],
-  images: [photos.fountain, photos.salon] as ImageAsset[],
+  images: [photos.fountain, photos.blueCourtyard] as ImageAsset[],
   cta: t('Meet the rooms', 'Découvrir les chambres', 'Conocer las habitaciones', 'تعرّف على الغرف'),
 };
 

@@ -1,0 +1,164 @@
+@use 'abstracts' as *;
+
+.datePickerBarField {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+}
+
+.datePickerBarFieldLabel {
+  font-size: rem(11.2);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: color(ink-soft);
+}
+
+.datePickerBarFieldValue {
+  @include text(base);
+  margin-block-start: space(1);
+}
+
+.datePickerValueIsEmpty {
+  color: color(ink-soft);
+}
+
+.datePickerField {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: radius(md);
+  border-width: 1px;
+  border-color: color(field-line);
+  background-color: color(surface);
+  padding-inline: space(4);
+  padding-block: space(2.5);
+  text-align: start;
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover('.datePickerTrigger') {
+    border-color: color(ink, 0.4);
+  }
+}
+
+.datePickerFieldLabel {
+  @include text(xs);
+  color: color(ink-soft);
+}
+
+.datePickerFieldValue {
+  @include text(base);
+}
+
+.datePicker {
+  position: relative;
+}
+
+.datePickerTrigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  color: color(ink);
+}
+
+.datePickerTriggerIsBar {
+  gap: space(6);
+  border-radius: radius(lg);
+  padding-inline: space(4);
+  padding-block: space(3);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(ink, 0.05);
+  }
+}
+
+.datePickerTriggerIsField {
+  gap: space(3);
+}
+
+.datePickerIcon {
+  display: none;
+  color: color(accent-text);
+
+  @include from(sm) {
+    display: block;
+  }
+}
+
+.datePickerDivider {
+  height: space(8);
+  width: 1px;
+  background-color: color(line);
+}
+
+.datePickerPopover {
+  position: absolute;
+  inset-inline-start: 0px;
+  z-index: z(header);
+  width: min(space(168), calc(100vw - space(8)));
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+  padding: space(5);
+  color: color(ink);
+  box-shadow: shadow(2xl);
+  @include enter(drop-in, 300ms) {
+    opacity: 0;
+  }
+
+  @include from(md) {
+    padding: space(6);
+  }
+}
+
+.datePickerPopoverIsAbove {
+  inset-block-end: 100%;
+  margin-block-end: space(3);
+}
+
+.datePickerPopoverIsBelow {
+  inset-block-start: 100%;
+  margin-block-start: space(3);
+}
+
+.datePickerFooter {
+  margin-block-start: space(5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block-start-width: 1px;
+  border-color: color(line);
+  padding-block-start: space(4);
+}
+
+.datePickerClearButton {
+  @include text(sm);
+  min-height: space(11);
+  color: color(ink-soft);
+  text-underline-offset: 4px;
+
+  @include on-hover {
+    color: color(ink);
+    text-decoration-line: underline;
+  }
+}
+
+.datePickerDoneButton {
+  @include text(sm);
+  min-height: space(11);
+  border-radius: radius(full);
+  background-color: color(ink);
+  padding-inline: space(5);
+  padding-block: space(2);
+  font-weight: 500;
+  color: color(canvas);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(ink, 0.9);
+  }
+}

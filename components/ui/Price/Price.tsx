@@ -4,6 +4,7 @@ import { useCurrency } from '@/components/providers/CurrencyProvider';
 import { formatPrice } from '@/lib/currency';
 import { cn } from '@/lib/utils';
 import type { Locale } from '@/types';
+import styles from './Price.module.scss';
 
 export interface PriceProps {
   /** Amount in the base currency from site.config.ts. */
@@ -19,7 +20,7 @@ export function Price({ amount = 0, locale = 'en', className, strike = false }: 
   const { currency } = useCurrency();
   const Tag = strike ? 's' : 'span';
   return (
-    <Tag className={cn('tabular-nums', className)} suppressHydrationWarning>
+    <Tag className={cn(styles.price, className)} suppressHydrationWarning>
       {formatPrice(amount, currency, locale)}
     </Tag>
   );

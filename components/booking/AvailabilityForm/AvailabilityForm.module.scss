@@ -1,0 +1,147 @@
+@use 'abstracts' as *;
+
+.availabilityFormSent {
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(olive, 0.4);
+  background-color: color(olive, 0.1);
+  padding: space(6);
+}
+
+.availabilityFormIcon {
+  color: color(olive);
+}
+
+.availabilityFormSuccess {
+  @include text(lg);
+  margin-block-start: space(3);
+  line-height: 1.625;
+}
+
+.availabilityFormDemo {
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+  padding: space(6);
+}
+
+.availabilityFormDemoText {
+  @include text(lg);
+  line-height: 1.625;
+}
+
+.availabilityFormReadyTitle {
+  @include text(2xl);
+  font-family: font(heading);
+}
+
+.availabilityFormReadyText {
+  margin-block-start: space(3);
+  line-height: 1.625;
+}
+
+.availabilityFormActions {
+  margin-block-start: space(6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+}
+
+.availabilityFormError {
+  @include text(sm);
+  margin-block-start: space(1.5);
+  color: color(accent-text);
+}
+
+.availabilityFormFields {
+  position: relative;
+  @include stack(space(5));
+}
+
+.availabilityFormOffer {
+  @include text(sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+  border-radius: radius(md);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+  padding-inline: space(4);
+  padding-block: space(3);
+}
+
+.availabilityFormOfferTitle {
+  font-weight: 500;
+}
+
+.availabilityFormRemoveOfferButton {
+  min-height: space(11);
+  color: color(accent-text);
+  text-underline-offset: 4px;
+
+  @include on-hover {
+    text-decoration-line: underline;
+  }
+}
+
+.availabilityFormPair {
+  display: grid;
+  gap: space(5);
+
+  @include from(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.availabilityFormHiddenLabel {
+  @include visually-hidden;
+}
+
+.availabilityFormSelect {
+  @include field;
+  height: 100%;
+  min-height: rem(54.4);
+}
+
+.availabilityFormLabel {
+  @include field-label;
+}
+
+.availabilityFormInput {
+  @include field;
+}
+
+.availabilityFormTextarea {
+  @include field;
+  resize: vertical;
+}
+
+.availabilityFormFailure {
+  @include text(sm);
+  border-radius: radius(md);
+  background-color: color(accent, 0.1);
+  padding: space(4);
+  color: color(accent-text);
+}
+
+.availabilityFormTrap {
+  position: absolute;
+  inset-inline-start: -9999px;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+
+.availabilityFormPrivacyNote {
+  @include text(sm);
+  color: color(ink-soft);
+}
+
+.availabilityFormPrivacyLink {
+  color: color(accent-text);
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+}

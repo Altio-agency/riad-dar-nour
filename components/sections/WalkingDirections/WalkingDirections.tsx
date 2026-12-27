@@ -7,6 +7,7 @@ import { defaultLabels } from '@/lib/labels';
 import { cn, format } from '@/lib/utils';
 import type { DirectionStepData } from '@/types';
 import type { DirectionLabels } from '@/types/labels';
+import styles from './WalkingDirections.module.scss';
 
 export interface WalkingDirectionsProps {
   eyebrow?: string;
@@ -39,42 +40,50 @@ export function WalkingDirections({
   className,
 }: WalkingDirectionsProps) {
   return (
-    <section id={id} className={cn('plaster plaster-alt scroll-mt-24 py-24 md:py-36', className)}>
+    <section id={id} className={cn(styles.walkingDirections, className)}>
       <Container>
-        <SectionTitle eyebrow={eyebrow} title={title} intro={intro} align="center" className="mx-auto" />
+        <SectionTitle
+          eyebrow={eyebrow}
+          title={title}
+          intro={intro}
+          align="center"
+          className={styles.walkingDirectionsHeading}
+        />
 
-        {samplePhotos ? <p className="mt-6 text-center text-sm text-ink-soft">{labels.samplePhotos}</p> : null}
+        {samplePhotos ? <p className={styles.walkingDirectionsSamplePhotos}>{labels.samplePhotos}</p> : null}
 
-        <ol className="relative mt-20">
-          <span
-            aria-hidden
-            className="absolute bottom-0 start-6 top-0 w-px border-s border-dashed border-brass/60 md:start-1/2"
-          />
+        <ol className={styles.walkingDirectionsList}>
+          <span aria-hidden className={styles.walkingDirectionsLine} />
           {steps.map((step, i) => {
             const even = i % 2 === 0;
             return (
-              <li key={step.title} className="relative pb-20 last:pb-0 md:pb-28">
-                <div className="grid items-center gap-8 ps-20 md:grid-cols-2 md:gap-24 md:ps-0">
-                  <div className={cn(even ? 'md:order-1' : 'md:order-2')}>
+              <li key={step.title} className={styles.walkingDirectionsStep}>
+                <div className={styles.walkingDirectionsStepGrid}>
+                  <div
+                    className={cn(
+                      even ? styles.walkingDirectionsPictureIsFirst : styles.walkingDirectionsPictureIsLast,
+                    )}
+                  >
                     <ImageReveal
                       src={step.image.src}
                       alt={step.image.alt}
                       aspect="4 / 3"
                       arch={i === steps.length - 1 ? 'pointed' : undefined}
-                      className="rounded-lg"
+                      className={styles.walkingDirectionsPicture}
                       sizes="(min-width: 768px) 40vw, 80vw"
                     />
                   </div>
-                  <Reveal delay={0.1} className={cn(even ? 'md:order-2' : 'md:order-1 md:text-end')}>
-                    <p className="eyebrow">{format(labels.step, { index: i + 1 })}</p>
-                    <h3 className="mt-3 font-heading text-3xl leading-tight">{step.title}</h3>
-                    <p className="mt-3 text-lg leading-relaxed text-ink-soft">{step.text}</p>
+                  <Reveal
+                    className={cn(
+                      even ? styles.walkingDirectionsPictureIsLast : styles.walkingDirectionsTextIsReversed,
+                    )}
+                  >
+                    <p className={styles.walkingDirectionsStepLabel}>{format(labels.step, { index: i + 1 })}</p>
+                    <h3 className={styles.walkingDirectionsStepTitle}>{step.title}</h3>
+                    <p className={styles.walkingDirectionsStepText}>{step.text}</p>
                   </Reveal>
                 </div>
-                <span
-                  aria-hidden
-                  className="absolute start-0 top-0 grid h-14 w-12 place-items-center rounded-t-[999px] rounded-b-md bg-accent font-heading text-xl text-on-accent shadow-lg md:start-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 rtl:md:translate-x-1/2"
-                >
+                <span aria-hidden className={styles.walkingDirectionsStepNumber}>
                   {i + 1}
                 </span>
               </li>
@@ -83,7 +92,7 @@ export function WalkingDirections({
         </ol>
 
         {mapUrl || phone ? (
-          <div className="mt-20 flex flex-wrap items-center justify-center gap-4">
+          <div className={styles.walkingDirectionsActions}>
             {mapUrl ? (
               <Button href={mapUrl} external icon="mapPin" iconPosition="start">
                 {labels.openMap}

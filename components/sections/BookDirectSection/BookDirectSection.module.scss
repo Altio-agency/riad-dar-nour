@@ -1,0 +1,94 @@
+@use 'abstracts' as *;
+
+.bookDirectSection {
+  @include plaster;
+  @include mashrabiya-light;
+  position: relative;
+  overflow: hidden;
+  padding-block: space(24);
+
+  @include from(md) {
+    padding-block: space(36);
+  }
+}
+
+.bookDirectSectionIsAlt {
+  background-color: color(surface-alt);
+}
+
+.bookDirectSectionPattern {
+  color: color(accent);
+}
+
+.bookDirectSectionInner {
+  position: relative;
+}
+
+.bookDirectSectionHeading {
+  margin-block-end: space(16);
+}
+
+.bookDirectSectionGrid {
+  display: grid;
+  gap: space(16);
+
+  @include from(lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: space(12);
+  }
+}
+
+.bookDirectSectionMain {
+  @include from(lg) {
+    grid-column: span 7 / span 7;
+  }
+}
+
+.bookDirectSectionList {
+  margin-block-start: space(12);
+  display: grid;
+  column-gap: space(8);
+  row-gap: space(10);
+
+  @include from(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bookDirectSectionPerk {
+  display: flex;
+  gap: space(5);
+}
+
+.bookDirectSectionPerkIcon {
+  display: grid;
+  height: space(14);
+  width: space(12);
+  flex-shrink: 0;
+  place-items: center;
+  background-color: color(accent, 0.1);
+  color: color(accent-text);
+  border-radius: radius(full) radius(full) radius(md) radius(md);
+}
+
+.bookDirectSectionPerkTitle {
+  @include text(2xl);
+  font-family: font(heading);
+}
+
+.bookDirectSectionPerkText {
+  margin-block-start: space(1.5);
+  line-height: 1.625;
+  color: color(ink-soft);
+}
+
+.bookDirectSectionAside {
+  @include from(lg) {
+    grid-column: span 5 / span 5;
+    padding-block-start: space(8);
+  }
+}
+
+.bookDirectSectionAction {
+  margin-block-start: space(6);
+}

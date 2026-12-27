@@ -1,0 +1,144 @@
+@use 'abstracts' as *;
+
+.walkingDirections {
+  @include plaster;
+  background-color: color(surface-alt);
+  scroll-margin-top: space(24);
+  padding-block: space(24);
+
+  @include from(md) {
+    padding-block: space(36);
+  }
+}
+
+.walkingDirectionsHeading {
+  margin-inline: auto;
+}
+
+.walkingDirectionsSamplePhotos {
+  @include text(sm);
+  margin-block-start: space(6);
+  text-align: center;
+  color: color(ink-soft);
+}
+
+.walkingDirectionsList {
+  position: relative;
+  margin-block-start: space(20);
+}
+
+.walkingDirectionsLine {
+  position: absolute;
+  inset-inline-start: space(6);
+  inset-block: 0px;
+  width: 1px;
+  border-inline-start-width: 1px;
+  border-style: dashed;
+  border-color: color(brass, 0.6);
+
+  @include from(md) {
+    inset-inline-start: 50%;
+  }
+}
+
+.walkingDirectionsStep {
+  position: relative;
+  padding-block-end: space(20);
+
+  &:last-child {
+    padding-block-end: 0px;
+  }
+
+  @include from(md) {
+    padding-block-end: space(28);
+  }
+}
+
+.walkingDirectionsStepGrid {
+  display: grid;
+  align-items: center;
+  gap: space(8);
+  padding-inline-start: space(20);
+
+  @include from(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: space(24);
+    padding-inline-start: 0px;
+  }
+}
+
+.walkingDirectionsPictureIsFirst {
+  @include from(md) {
+    order: 1;
+  }
+}
+
+.walkingDirectionsPictureIsLast {
+  @include from(md) {
+    order: 2;
+  }
+}
+
+.walkingDirectionsPicture {
+  border-radius: radius(lg);
+}
+
+.walkingDirectionsTextIsReversed {
+  @include from(md) {
+    order: 1;
+    text-align: end;
+  }
+}
+
+.walkingDirectionsStepLabel {
+  @include eyebrow;
+}
+
+.walkingDirectionsStepTitle {
+  @include text(3xl);
+  margin-block-start: space(3);
+  font-family: font(heading);
+  line-height: 1.25;
+}
+
+.walkingDirectionsStepText {
+  @include text(lg);
+  margin-block-start: space(3);
+  line-height: 1.625;
+  color: color(ink-soft);
+}
+
+.walkingDirectionsStepNumber {
+  @include text(xl);
+  position: absolute;
+  inset-inline-start: 0px;
+  inset-block-start: 0px;
+  display: grid;
+  height: space(14);
+  width: space(12);
+  place-items: center;
+  background-color: color(accent);
+  font-family: font(heading);
+  color: color(on-accent);
+  box-shadow: shadow(lg);
+  border-radius: radius(full) radius(full) radius(md) radius(md);
+
+  @include from(md) {
+    inset-inline-start: 50%;
+    inset-block-start: 50%;
+    transform: translate(-50%, -50%);
+
+    @include rtl {
+      transform: translate(50%, -50%);
+    }
+  }
+}
+
+.walkingDirectionsActions {
+  margin-block-start: space(20);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: space(4);
+}

@@ -28,7 +28,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   const mode: ThemeMode = choice === 'system' ? (prefersDark ? 'evening' : 'light') : choice;
 
   useEffect(() => {
-    if (mounted) document.documentElement.classList.toggle('dark', mode === 'evening');
+    if (mounted) document.documentElement.dataset.theme = mode;
   }, [mode, mounted]);
 
   const setMode = useCallback((next: ThemeMode) => setChoice(next), [setChoice]);

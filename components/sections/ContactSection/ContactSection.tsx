@@ -9,6 +9,7 @@ import { defaultLabels } from '@/lib/labels';
 import { cn, whatsappUrl } from '@/lib/utils';
 import type { IconName, SocialLink } from '@/types';
 import type { ContactLabels } from '@/types/labels';
+import styles from './ContactSection.module.scss';
 
 export interface ContactDetails {
   addressLines: string[];
@@ -48,7 +49,7 @@ export function ContactSection({
       icon: 'mapPin',
       label: labels.address,
       value: contact.addressLines.map((l) => (
-        <span key={l} className="block">
+        <span key={l} className={styles.contactSectionLine}>
           {l}
         </span>
       )),
@@ -77,50 +78,47 @@ export function ContactSection({
   ];
 
   return (
-    <section id={id} className={cn('plaster relative scroll-mt-24 py-24 md:py-36', className)}>
-      <ZelligePattern opacity={0.04} size={80} className="text-ink" fade />
-      <Container className="relative">
-        <div className="grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+    <section id={id} className={cn(styles.contactSection, className)}>
+      <ZelligePattern opacity={0.04} size={80} className={styles.contactSectionPattern} fade />
+      <Container className={styles.contactSectionInner}>
+        <div className={styles.contactSectionGrid}>
+          <div className={styles.contactSectionDetails}>
             <SectionTitle eyebrow={eyebrow} title={title} intro={intro} />
-            <ul className="mt-12 space-y-7">
-              {items.map((item, i) => {
+            <ul className={styles.contactSectionList}>
+              {items.map((item) => {
                 const body = (
                   <>
-                    <span className="grid h-12 w-11 shrink-0 place-items-center rounded-t-[999px] rounded-b-md bg-brass/15 text-ink">
+                    <span className={styles.contactSectionIconBox}>
                       <Icon name={item.icon} size={20} />
                     </span>
                     <span>
-                      <span className="block text-xs uppercase tracking-[0.2em] text-ink-soft">{item.label}</span>
-                      <span className="mt-1 block text-lg">{item.value}</span>
+                      <span className={styles.contactSectionLabel}>{item.label}</span>
+                      <span className={styles.contactSectionValue}>{item.value}</span>
                     </span>
                   </>
                 );
                 return (
-                  <Reveal key={item.icon} as="li" delay={i * 0.06}>
+                  <Reveal key={item.icon} as="li">
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="group flex items-start gap-5 transition-colors hover:text-accent-text"
+                        className={styles.contactSectionItemLink}
                         {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       >
                         {body}
                       </a>
                     ) : (
-                      <div className="flex items-start gap-5">{body}</div>
+                      <div className={styles.contactSectionItemRow}>{body}</div>
                     )}
                   </Reveal>
                 );
               })}
             </ul>
-            {social.length > 0 ? <SocialLinks links={social} className="mt-10" /> : null}
+            {social.length > 0 ? <SocialLinks links={social} className={styles.contactSectionMap} /> : null}
           </div>
 
-          <Reveal delay={0.15} className="lg:col-span-7">
-            <div
-              id="availability"
-              className="scroll-mt-28 rounded-xl border border-line bg-surface p-6 shadow-[0_30px_60px_-40px_rgb(var(--color-overlay)/0.5)] sm:p-10"
-            >
+          <Reveal className={styles.contactSectionFormColumn}>
+            <div id="availability" className={styles.contactSectionFormCard}>
               {form}
             </div>
           </Reveal>

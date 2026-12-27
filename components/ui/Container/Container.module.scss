@@ -1,0 +1,27 @@
+@use 'abstracts' as *;
+
+.containerSizeNarrow {
+  max-width: 48rem;
+}
+
+.containerSizeContent {
+  max-width: var(--max-width);
+}
+
+.containerSizeWide {
+  max-width: 110rem;
+}
+
+.container {
+  margin-inline: auto;
+  width: 100%;
+  padding-inline: space(5);
+
+  @include from(sm) {
+    padding-inline: space(8);
+  }
+
+  @include from(lg) {
+    padding-inline: space(12);
+  }
+}

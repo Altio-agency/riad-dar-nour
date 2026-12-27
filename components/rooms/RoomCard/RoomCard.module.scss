@@ -1,0 +1,168 @@
+@use 'abstracts' as *;
+
+.roomCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.roomCardLink {
+  display: block;
+
+  &:focus-visible {
+    outline-offset: 8px;
+  }
+}
+
+.roomCardHiddenName {
+  @include visually-hidden;
+}
+
+.roomCardPhoto {
+  object-fit: cover;
+  @include transition(transform, 1600ms, calm);
+
+  @include on-hover('.roomCard') {
+    transform: scale(1.05);
+  }
+}
+
+.roomCardShade {
+  position: absolute;
+  inset: 0px;
+  background-image: linear-gradient(to top, color(overlay, 0.5), transparent, transparent);
+  opacity: 0.8;
+}
+
+.roomCardPattern {
+  position: absolute;
+  inset: 0px;
+  color: color(sand);
+  opacity: 0;
+  @include transition(opacity, 700ms);
+
+  @include on-hover('.roomCard') {
+    opacity: 1;
+  }
+}
+
+.roomCardView {
+  @include text(xs);
+  position: absolute;
+  inset-block-end: space(4);
+  inset-inline-start: space(4);
+  border-radius: radius(full);
+  background-color: color(sand, 0.9);
+  padding-inline: space(3);
+  padding-block: space(1);
+  font-weight: 500;
+  color: color(indigo);
+  backdrop-filter: blur(8px);
+}
+
+.roomCardBody {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+}
+
+.roomCardBodyIsCompact {
+  padding-block-start: space(4);
+}
+
+.roomCardBodyIsRegular {
+  padding-block-start: space(6);
+}
+
+.roomCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.roomCardTitle {
+  font-family: font(heading);
+}
+
+.roomCardTitleIsCompact {
+  @include text(2xl);
+  line-height: 1.25;
+}
+
+.roomCardTitleIsRegular {
+  @include text(3xl);
+  line-height: 1.25;
+}
+
+.roomCardNameLink {
+  @include link-underline;
+  padding-block-end: space(0.5);
+}
+
+.roomCardRate {
+  @include text(sm);
+  flex-shrink: 0;
+  padding-block-start: space(1);
+  text-align: end;
+  color: color(ink-soft);
+}
+
+.roomCardFrom {
+  @include text(xs);
+  display: block;
+}
+
+.roomCardPrice {
+  @include text(xl);
+  font-family: font(heading);
+  font-weight: 600;
+  color: color(ink);
+}
+
+.roomCardTagline {
+  margin-block-start: space(2);
+  line-height: 1.625;
+  color: color(ink-soft);
+}
+
+.roomCardFacts {
+  @include text(sm);
+  margin-block-start: space(4);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: space(5);
+  row-gap: space(2);
+  color: color(ink-soft);
+}
+
+.roomCardFact {
+  display: flex;
+  align-items: center;
+  gap: space(1.5);
+}
+
+.roomCardMore {
+  @include text(sm);
+  margin-block-start: space(6);
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  align-self: flex-start;
+  font-weight: 500;
+  color: color(accent-text);
+}
+
+.roomCardIcon {
+  @include transition(transform, 300ms);
+
+  @include on-hover('.roomCard') {
+    transform: translateX(space(1));
+  }
+
+  @include rtl {
+    @include on-hover('.roomCard') {
+      transform: translateX(space(-1));
+    }
+  }
+}

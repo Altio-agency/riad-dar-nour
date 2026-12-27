@@ -7,11 +7,11 @@ import { DatePicker } from '@/components/ui/DatePicker';
 import { GuestSelector, guestSummary } from '@/components/ui/GuestSelector';
 import { Icon } from '@/components/ui/Icon';
 import { Link } from '@/i18n/navigation';
-import { defaultLabels } from '@/lib/labels';
 import { enquirySchema, MIN_FILL_SECONDS } from '@/lib/validation/enquiry';
 import { cn, format, formatDate, nightsBetween, toISODate, whatsappUrl } from '@/lib/utils';
 import type { Locale } from '@/types';
 import type { BookingLabels } from '@/types/labels';
+import styles from './AvailabilityForm.module.scss';
 
 export interface RoomOption {
   value: string;
@@ -22,7 +22,7 @@ export interface RoomOption {
 
 export interface AvailabilityFormProps {
   locale?: Locale;
-  labels?: BookingLabels;
+  labels: BookingLabels;
   rooms?: RoomOption[];
   propertyName?: string;
   /** Address receiving enquiries (used for the mailto fallback). */
@@ -47,7 +47,7 @@ type Errors = Partial<Record<'dates' | 'guests' | 'name' | 'email' | 'phone' | '
  */
 export function AvailabilityForm({
   locale = 'en',
-  labels = defaultLabels.booking,
+  labels,
   rooms = [],
   propertyName = 'Riad Dar Nour',
   email = '',
@@ -174,27 +174,27 @@ export function AvailabilityForm({
 
   if (status === 'success') {
     return (
-      <div className={cn('rounded-xl border border-olive/40 bg-olive/10 p-6', className)} role="status">
-        <Icon name="check" size={28} className="text-olive" />
-        <p className="mt-3 text-lg leading-relaxed">{labels.success}</p>
+      <div className={cn(styles.availabilityFormSent, className)} role="status">
+        <Icon name="check" size={28} className={styles.availabilityFormIcon} />
+        <p className={styles.availabilityFormSuccess}>{labels.success}</p>
       </div>
     );
   }
 
   if (status === 'demo') {
     return (
-      <div className={cn('rounded-xl border border-line bg-surface p-6', className)} role="status">
-        <p className="text-lg leading-relaxed">{labels.demoText}</p>
+      <div className={cn(styles.availabilityFormDemo, className)} role="status">
+        <p className={styles.availabilityFormDemoText}>{labels.demoText}</p>
       </div>
     );
   }
 
   if (status === 'ready') {
     return (
-      <div className={cn('rounded-xl border border-line bg-surface p-6', className)} role="status">
-        <p className="font-heading text-2xl">{labels.readyTitle}</p>
-        <p className="mt-3 leading-relaxed">{labels.readyText}</p>
-        <div className="mt-6 flex flex-wrap gap-3">
+      <div className={cn(styles.availabilityFormDemo, className)} role="status">
+        <p className={styles.availabilityFormReadyTitle}>{labels.readyTitle}</p>
+        <p className={styles.availabilityFormReadyText}>{labels.readyText}</p>
+        <div className={styles.availabilityFormActions}>
           {prepared.whatsapp ? (
             <Button href={prepared.whatsapp} external icon="whatsapp" iconPosition="start">
               {labels.sendWhatsApp}
@@ -210,22 +210,22 @@ export function AvailabilityForm({
 
   const fieldError = (key: keyof Errors) =>
     errors[key] ? (
-      <p id={`${id}-${key}-error`} role="alert" className="mt-1.5 text-sm text-accent-text">
+      <p id={`${id}-${key}-error`} role="alert" className={styles.availabilityFormError}>
         {errors[key]}
       </p>
     ) : null;
 
   return (
-    <form onSubmit={onSubmit} noValidate className={cn('relative space-y-5', className)}>
+    <form onSubmit={onSubmit} noValidate className={cn(styles.availabilityFormFields, className)}>
       {request.offer ? (
-        <div className="flex items-center justify-between gap-4 rounded-md border border-line bg-surface px-4 py-3 text-sm">
+        <div className={styles.availabilityFormOffer}>
           <span>
-            {labels.offerLabel}: <strong className="font-medium">{request.offer.title}</strong>
+            {labels.offerLabel}: <strong className={styles.availabilityFormOfferTitle}>{request.offer.title}</strong>
           </span>
           <button
             type="button"
             onClick={() => setRequest({ offer: undefined })}
-            className="min-h-[2.75rem] text-accent-text underline-offset-4 hover:underline"
+            className={styles.availabilityFormRemoveOfferButton}
           >
             {labels.removeOffer}
           </button>
@@ -243,7 +243,7 @@ export function AvailabilityForm({
         {fieldError('dates')}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className={styles.availabilityFormPair}>
         <GuestSelector
           variant="field"
           value={{ adults: request.adults, children: request.children }}
@@ -254,14 +254,14 @@ export function AvailabilityForm({
         />
         {rooms.length > 0 ? (
           <div>
-            <label htmlFor={`${id}-room`} className="sr-only">
+            <label htmlFor={`${id}-room`} className={styles.availabilityFormHiddenLabel}>
               {labels.room}
             </label>
             <select
               id={`${id}-room`}
               value={request.roomSlug ?? ''}
               onChange={(e) => setRequest({ roomSlug: e.target.value || undefined })}
-              className="field h-full min-h-[3.4rem]"
+              className={styles.availabilityFormSelect}
             >
               <option value="">{labels.anyRoom}</option>
               {rooms.map((option) => (
@@ -275,14 +275,14 @@ export function AvailabilityForm({
       </div>
       {fieldError('guests')}
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className={styles.availabilityFormPair}>
         <div>
-          <label htmlFor={`${id}-name`} className="field-label">
+          <label htmlFor={`${id}-name`} className={styles.availabilityFormLabel}>
             {labels.name}
           </label>
           <input
             id={`${id}-name`}
-            className="field"
+            className={styles.availabilityFormInput}
             autoComplete="name"
             value={fields.name}
             onChange={(e) => setFields({ ...fields, name: e.target.value })}
@@ -294,13 +294,13 @@ export function AvailabilityForm({
           {fieldError('name')}
         </div>
         <div>
-          <label htmlFor={`${id}-email`} className="field-label">
+          <label htmlFor={`${id}-email`} className={styles.availabilityFormLabel}>
             {labels.email}
           </label>
           <input
             id={`${id}-email`}
             type="email"
-            className="field"
+            className={styles.availabilityFormInput}
             autoComplete="email"
             value={fields.email}
             onChange={(e) => setFields({ ...fields, email: e.target.value })}
@@ -313,13 +313,13 @@ export function AvailabilityForm({
       </div>
 
       <div>
-        <label htmlFor={`${id}-phone`} className="field-label">
+        <label htmlFor={`${id}-phone`} className={styles.availabilityFormLabel}>
           {labels.phone}
         </label>
         <input
           id={`${id}-phone`}
           type="tel"
-          className="field"
+          className={styles.availabilityFormInput}
           autoComplete="tel"
           maxLength={40}
           aria-invalid={!!errors.phone}
@@ -331,14 +331,14 @@ export function AvailabilityForm({
       </div>
 
       <div>
-        <label htmlFor={`${id}-message`} className="field-label">
+        <label htmlFor={`${id}-message`} className={styles.availabilityFormLabel}>
           {labels.message}
         </label>
         <textarea
           id={`${id}-message`}
           rows={4}
           maxLength={2000}
-          className="field resize-y"
+          className={styles.availabilityFormTextarea}
           placeholder={labels.messagePlaceholder}
           value={fields.message}
           onChange={(e) => setFields({ ...fields, message: e.target.value })}
@@ -347,19 +347,19 @@ export function AvailabilityForm({
       </div>
 
       {status === 'error' ? (
-        <p role="alert" className="rounded-md bg-accent/10 p-4 text-sm text-accent-text">
+        <p role="alert" className={styles.availabilityFormFailure}>
           {labels.error}
         </p>
       ) : null}
 
-      <div aria-hidden className="absolute -start-[9999px] h-px w-px overflow-hidden">
+      <div aria-hidden className={styles.availabilityFormTrap}>
         <label htmlFor={`${id}-website`}>{labels.honeypot}</label>
         <input ref={honeypot} id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <p className="text-sm text-ink-soft">
+      <p className={styles.availabilityFormPrivacyNote}>
         {labels.privacyNote}{' '}
-        <Link href="/legal/privacy" className="text-accent-text underline underline-offset-4">
+        <Link href="/legal/privacy" className={styles.availabilityFormPrivacyLink}>
           {labels.privacyLink}
         </Link>
       </p>

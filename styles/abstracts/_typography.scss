@@ -1,0 +1,114 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'functions' as *;
+@use 'motion' as *;
+
+$text-sizes: (
+  xs: 0.75rem 1rem,
+  sm: 0.875rem 1.25rem,
+  base: 1rem 1.5rem,
+  lg: 1.125rem 1.75rem,
+  xl: 1.25rem 1.75rem,
+  2xl: 1.5rem 2rem,
+  3xl: 1.875rem 2.25rem,
+  4xl: 2.25rem 2.5rem,
+  5xl: 3rem 1,
+  6xl: 3.75rem 1,
+  7xl: 4.5rem 1,
+);
+
+@mixin text($size) {
+  $pair: map.get($text-sizes, $size);
+
+  font-size: list.nth($pair, 1);
+  line-height: list.nth($pair, 2);
+}
+
+$display-sizes: (
+  xl: clamp(3rem, 8vw, 7.5rem) 0.95 -0.02em,
+  lg: clamp(2.5rem, 5.5vw, 5rem) 1 -0.015em,
+  md: clamp(2rem, 4vw, 3.5rem) 1.05 -0.01em,
+  sm: clamp(1.5rem, 2.5vw, 2.25rem) 1.15 normal,
+);
+
+/// Large headings that grow with the screen.
+@mixin display($size) {
+  $set: map.get($display-sizes, $size);
+
+  font-size: list.nth($set, 1);
+  line-height: list.nth($set, 2);
+  letter-spacing: list.nth($set, 3);
+}
+
+/// Small label above headings. Arabic gets no capitals or tracking.
+@mixin eyebrow {
+  @include text(xs);
+
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: color(accent-text);
+
+  html[lang='ar'] & {
+    @include text(sm);
+
+    letter-spacing: 0;
+  }
+}
+
+/// Text input, select and textarea.
+@mixin field {
+  @include text(base);
+  @include transition((color, background-color, border-color), 200ms);
+
+  width: 100%;
+  padding: space(3) space(4);
+  color: color(ink);
+  background-color: color(surface);
+  border: 1px solid color(field-line);
+  border-radius: radius(md);
+
+  &::placeholder {
+    color: color(ink-soft);
+  }
+
+  &:hover {
+    border-color: color(ink, 0.6);
+  }
+
+  &:focus {
+    border-color: color(accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color(accent);
+  }
+}
+
+@mixin field-label {
+  @include text(sm);
+
+  display: block;
+  margin-block-end: space(1.5);
+  font-weight: 500;
+  color: color(ink);
+}
+
+/// A line that grows under a link.
+@mixin link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+
+  @include transition(background-size, 400ms, calm);
+
+  [dir='rtl'] & {
+    background-position: 100% 100%;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}

@@ -7,6 +7,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { ZelligePattern } from '@/components/ui/ZelligePattern';
 import { cn } from '@/lib/utils';
 import type { ImageView } from '@/types';
+import styles from './CtaSection.module.scss';
 
 export interface CtaSectionProps {
   eyebrow?: string;
@@ -30,23 +31,23 @@ export function CtaSection({
   className,
 }: CtaSectionProps) {
   return (
-    <section className={cn('relative overflow-hidden bg-indigo py-24 text-sand md:py-32', className)}>
-      <ZelligePattern opacity={0.07} size={84} className="text-brass" />
-      <Container className="relative">
-        <div className="grid items-center gap-14 lg:grid-cols-2">
-          <Reveal className="order-last lg:order-none">
-            <p className="eyebrow mb-5 flex items-center gap-3 text-brass">
-              <span aria-hidden className="h-px w-8 bg-current opacity-70" />
+    <section className={cn(styles.ctaSection, className)}>
+      <ZelligePattern opacity={0.07} size={84} className={styles.ctaSectionPattern} />
+      <Container className={styles.ctaSectionInner}>
+        <div className={styles.ctaSectionGrid}>
+          <Reveal className={styles.ctaSectionText}>
+            <p className={styles.ctaSectionEyebrow}>
+              <span aria-hidden className={styles.ctaSectionEyebrowLine} />
               {eyebrow}
             </p>
-            <h2 className="text-display-lg">{title}</h2>
-            {text ? <p className="mt-6 max-w-lg text-lg leading-relaxed text-sand/80">{text}</p> : null}
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <h2 className={styles.ctaSectionTitle}>{title}</h2>
+            {text ? <p className={styles.ctaSectionIntro}>{text}</p> : null}
+            <div className={styles.ctaSectionActions}>
               <BookButton size="lg" shape="arch" variant="light" icon="arrow">
                 {ctaLabel}
               </BookButton>
               {secondary ? (
-                <Button href={secondary.href} variant="ghost" className="text-sand hover:bg-sand/10">
+                <Button href={secondary.href} variant="ghostLight">
                   {secondary.label}
                 </Button>
               ) : null}
@@ -54,16 +55,16 @@ export function CtaSection({
           </Reveal>
 
           {image ? (
-            <Reveal delay={0.15}>
-              <div className="relative mx-auto max-w-md">
-                <div aria-hidden className="absolute -inset-10 rounded-full bg-glow/25 blur-3xl" />
+            <Reveal>
+              <div className={styles.ctaSectionPicture}>
+                <div aria-hidden className={styles.ctaSectionGlow} />
                 <ArchFrame variant="horseshoe" aspect="4 / 5" outlined>
                   <Image
                     src={image.src}
                     alt={image.alt}
                     fill
                     sizes="(min-width: 1024px) 28rem, 90vw"
-                    className="object-cover"
+                    className={styles.ctaSectionPhoto}
                   />
                 </ArchFrame>
               </div>

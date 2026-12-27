@@ -1,0 +1,160 @@
+@use 'abstracts' as *;
+
+.offerPopup {
+  position: fixed;
+  inset-inline: space(3);
+  inset-block-end: space(24);
+  z-index: z(popup);
+  overflow: hidden;
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+  color: color(ink);
+  box-shadow: shadow(2xl);
+  @include presence(pop) {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+
+  @include from(sm) {
+    inset-inline: auto;
+    inset-inline-start: space(6);
+    width: space(96);
+  }
+
+  @include from(md) {
+    inset-block-end: space(6);
+  }
+}
+
+.offerPopupInner {
+  display: flex;
+}
+
+.offerPopupPicture {
+  position: relative;
+  display: none;
+  width: space(28);
+  flex-shrink: 0;
+
+  @include from(sm) {
+    display: block;
+  }
+}
+
+.offerPopupPhoto {
+  object-fit: cover;
+}
+
+.offerPopupBody {
+  position: relative;
+  flex: 1 1 0%;
+  padding: space(5);
+}
+
+.offerPopupClose {
+  position: absolute;
+  inset-inline-end: space(2);
+  inset-block-start: space(2);
+  display: grid;
+  height: space(11);
+  width: space(11);
+  place-items: center;
+  border-radius: radius(full);
+  color: color(ink-soft);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(ink, 0.05);
+    color: color(ink);
+  }
+}
+
+.offerPopupEyebrow {
+  @include eyebrow;
+}
+
+.offerPopupTitle {
+  @include text(2xl);
+  margin-block-start: space(2);
+  padding-inline-end: space(8);
+  font-family: font(heading);
+  line-height: 1.25;
+}
+
+.offerPopupDescription {
+  @include text(sm);
+  margin-block-start: space(2);
+  line-height: 1.625;
+  color: color(ink-soft);
+}
+
+.offerPopupCodeButton {
+  @include text(sm);
+  margin-block-start: space(4);
+  display: flex;
+  min-height: space(11);
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: radius(md);
+  border-width: 1px;
+  border-style: dashed;
+  border-color: color(brass);
+  padding-inline: space(3);
+  padding-block: space(2);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(brass, 0.1);
+  }
+}
+
+.offerPopupCodeLabel {
+  color: color(ink-soft);
+}
+
+.offerPopupCodeValue {
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.offerPopupCodeStatus {
+  @include text(xs);
+  color: color(accent-text);
+}
+
+.offerPopupActions {
+  margin-block-start: space(4);
+  display: flex;
+  align-items: center;
+  gap: space(4);
+}
+
+.offerPopupClaimButton {
+  @include text(sm);
+  min-height: space(11);
+  background-color: color(accent);
+  padding-inline: space(4);
+  padding-block: space(2.5) space(2);
+  font-weight: 500;
+  color: color(on-accent);
+  border-radius: radius(full) radius(full) radius(md) radius(md);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(accent, 0.9);
+  }
+}
+
+.offerPopupDismissButton {
+  @include text(sm);
+  min-height: space(11);
+  color: color(ink-soft);
+  text-underline-offset: 4px;
+
+  @include on-hover {
+    text-decoration-line: underline;
+  }
+}

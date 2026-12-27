@@ -1,6 +1,7 @@
 import type { SVGProps } from 'react';
 import type { IconName } from '@/types';
 import { cn } from '@/lib/utils';
+import styles from './Icon.module.scss';
 
 /** Hand-drawn 24px line icons (stroke-based, inherit currentColor). */
 const paths: Record<IconName, string> = {
@@ -100,7 +101,7 @@ export function Icon({
       aria-hidden={title ? undefined : true}
       aria-label={title}
       focusable="false"
-      className={cn('shrink-0', flipInRtl && directional.includes(name) && 'rtl:-scale-x-100', className)}
+      className={cn(styles.icon, flipInRtl && directional.includes(name) && styles.iconIsDirectional, className)}
       {...rest}
     >
       {title ? <title>{title}</title> : null}

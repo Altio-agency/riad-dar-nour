@@ -1,0 +1,11 @@
+@use 'abstracts' as *;
+
+.icon {
+  flex-shrink: 0;
+}
+
+.iconIsDirectional {
+  @include rtl {
+    transform: scaleX(-1);
+  }
+}

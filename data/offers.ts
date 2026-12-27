@@ -49,7 +49,7 @@ export const offers: Offer[] = [
       es: 'Válida de noviembre a febrero, excepto del 20 de diciembre al 5 de enero.',
       ar: 'صالح من نوفمبر إلى فبراير، باستثناء الفترة من 20 ديسمبر إلى 5 يناير.',
     },
-    image: photos.salon,
+    image: photos.kasbah,
     discountPercent: 25,
     minNights: 4,
     validFrom: '2026-11-01',

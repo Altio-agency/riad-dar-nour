@@ -1,0 +1,57 @@
+@use 'abstracts' as *;
+
+.notFound {
+  position: relative;
+  display: flex;
+  min-height: 90svh;
+  align-items: center;
+  overflow: hidden;
+  background-color: color(indigo);
+  padding-inline: space(5);
+  padding-block: space(32) space(20);
+  color: color(sand);
+}
+
+.notFoundPattern {
+  color: color(brass);
+}
+
+.notFoundColumn {
+  position: relative;
+  margin-inline: auto;
+  display: flex;
+  max-width: 36rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.notFoundArch {
+  width: space(40);
+}
+
+.notFoundGrid {
+  @include text(5xl);
+  display: grid;
+  height: 100%;
+  width: 100%;
+  place-items: center;
+  background-color: color(overlay);
+  font-family: font(heading);
+  color: color(brass);
+}
+
+.notFoundTitle {
+  @include display(md);
+  margin-block-start: space(12);
+}
+
+.notFoundText {
+  @include text(lg);
+  margin-block-start: space(5);
+  color: color(sand, 0.8);
+}
+
+.notFoundCtaAction {
+  margin-block-start: space(10);
+}

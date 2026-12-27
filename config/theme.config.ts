@@ -2,8 +2,8 @@
  * Theme tokens — the single source of truth for colour, type and shape.
  *
  * Colours are written as hex and turned into CSS variables at runtime
- * (see lib/theme.ts), so Tailwind classes such as `bg-canvas` or
- * `text-accent-text` automatically switch between daylight and evening mode.
+ * (see lib/theme.ts), so SCSS helpers such as `color(canvas)` or
+ * `color(accent-text)` automatically switch between daylight and evening mode.
  *
  * Semantic tokens (canvas, surface, ink, accent…) are what components use.
  * Brand tokens (sand, terracotta, indigo, olive, brass) are kept constant in
@@ -71,7 +71,6 @@ export const themeConfig = {
     md: '0.75rem',
     lg: '1.25rem',
     xl: '2rem',
-    arch: '9999px 9999px 0 0',
   },
 
   layout: {

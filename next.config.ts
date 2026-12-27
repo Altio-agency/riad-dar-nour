@@ -1,3 +1,4 @@
+import path from 'node:path';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 import { siteConfig } from './config/site.config';
@@ -42,7 +43,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ['image/webp'], qualities: [75] },
+  // Lets every module write: @use "abstracts" as *;
+  sassOptions: { loadPaths: [path.join(process.cwd(), 'styles')] },
+  // AVIF is smaller; browsers without it get WebP.
+  images: { formats: ['image/avif', 'image/webp'], qualities: [60, 75] },
+  // Styles travel inside the page, so the first paint waits for no extra request.
+  experimental: { inlineCss: true },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

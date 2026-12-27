@@ -2,11 +2,11 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { ArchFrame } from '@/components/ui/ArchFrame';
 import { Container } from '@/components/ui/Container';
-import { Reveal } from '@/components/ui/Reveal';
 import { ZelligePattern } from '@/components/ui/ZelligePattern';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import type { ImageView } from '@/types';
+import styles from './PageHeader.module.scss';
 
 export interface Breadcrumb {
   label: string;
@@ -41,32 +41,29 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <section className={cn('relative overflow-hidden bg-indigo pb-16 pt-32 text-sand md:pb-24 md:pt-40', className)}>
-      <ZelligePattern opacity={0.07} size={84} className="text-brass" fade />
-      <div
-        aria-hidden
-        className="absolute -bottom-40 start-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-glow/10 blur-3xl rtl:translate-x-1/2"
-      />
+    <section className={cn(styles.pageHeader, className)}>
+      <ZelligePattern opacity={0.07} size={84} className={styles.pageHeaderPattern} fade />
+      <div aria-hidden className={styles.pageHeaderGlow} />
 
-      <Container className="relative">
-        <div className="grid items-end gap-12 lg:grid-cols-12">
-          <div className={cn(image ? 'lg:col-span-7' : 'lg:col-span-10')}>
+      <Container className={styles.pageHeaderInner}>
+        <div className={styles.pageHeaderGrid}>
+          <div className={cn(image ? styles.pageHeaderTextIsNarrow : styles.pageHeaderTextIsWide)}>
             {breadcrumbs && breadcrumbs.length > 0 ? (
-              <nav aria-label={breadcrumbLabel} className="mb-8 text-sm text-sand/70">
-                <ol className="flex flex-wrap items-center gap-2">
+              <nav aria-label={breadcrumbLabel} className={styles.pageHeaderBreadcrumbs}>
+                <ol className={styles.pageHeaderBreadcrumbsList}>
                   {breadcrumbs.map((crumb, i) => (
-                    <li key={crumb.label} className="flex items-center gap-2">
+                    <li key={crumb.label} className={styles.pageHeaderBreadcrumbsItem}>
                       {crumb.href ? (
-                        <Link href={crumb.href} className="link-underline pb-0.5 hover:text-sand">
+                        <Link href={crumb.href} className={styles.pageHeaderBreadcrumbsLink}>
                           {crumb.label}
                         </Link>
                       ) : (
-                        <span aria-current="page" className="text-sand">
+                        <span aria-current="page" className={styles.pageHeaderBreadcrumbsCurrent}>
                           {crumb.label}
                         </span>
                       )}
                       {i < breadcrumbs.length - 1 ? (
-                        <span aria-hidden className="text-brass">
+                        <span aria-hidden className={styles.pageHeaderPattern}>
                           ·
                         </span>
                       ) : null}
@@ -75,32 +72,34 @@ export function PageHeader({
                 </ol>
               </nav>
             ) : null}
-            <Reveal>
+            <div>
               {eyebrow ? (
-                <p className="eyebrow mb-5 flex items-center gap-3 text-brass">
-                  <span aria-hidden className="h-px w-10 bg-current" />
+                <p className={styles.pageHeaderEyebrow}>
+                  <span aria-hidden className={styles.pageHeaderEyebrowLine} />
                   {eyebrow}
                 </p>
               ) : null}
-              <h1 className="text-display-lg">{title}</h1>
-              {intro ? <p className="mt-6 max-w-xl text-lg leading-relaxed text-sand/80 md:text-xl">{intro}</p> : null}
-              {children ? <div className="mt-8">{children}</div> : null}
-            </Reveal>
+              <h1 className={styles.pageHeaderTitle}>{title}</h1>
+              {intro ? <p className={styles.pageHeaderIntro}>{intro}</p> : null}
+              {children ? <div className={styles.pageHeaderExtra}>{children}</div> : null}
+            </div>
           </div>
 
           {image ? (
-            <Reveal delay={0.2} className="lg:col-span-5">
-              <ArchFrame variant={arch} aspect="4 / 5" outlined className="mx-auto w-full max-w-sm lg:max-w-none">
+            <div className={styles.pageHeaderPicture}>
+              <ArchFrame variant={arch} aspect="4 / 5" outlined className={styles.pageHeaderArch}>
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
                   priority
+                  fetchPriority="high"
+                  quality={60}
                   sizes="(min-width: 1024px) 40vw, 90vw"
-                  className="object-cover"
+                  className={styles.pageHeaderPhoto}
                 />
               </ArchFrame>
-            </Reveal>
+            </div>
           ) : null}
         </div>
       </Container>

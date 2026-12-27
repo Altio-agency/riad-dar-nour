@@ -1,0 +1,155 @@
+@use 'abstracts' as *;
+
+.calendar {
+  user-select: none;
+}
+
+.calendarTop {
+  margin-block-end: space(4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendarArrow {
+  display: grid;
+  height: space(11);
+  width: space(11);
+  place-items: center;
+  border-radius: radius(full);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(ink, 0.05);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+  }
+}
+
+.calendarStatus {
+  @include text(sm);
+  color: color(ink-soft);
+}
+
+.calendarArrowNext {
+  display: grid;
+  height: space(11);
+  width: space(11);
+  place-items: center;
+  border-radius: radius(full);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(ink, 0.05);
+  }
+}
+
+.calendarMonths {
+  display: grid;
+  gap: space(8);
+
+  @include from(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.calendarMonthIsSingle {
+  @include from(md) {
+    grid-column: span 2 / span 2;
+  }
+}
+
+.calendarMonthTitle {
+  @include text(xl);
+  margin-block-end: space(3);
+  text-align: center;
+  font-family: font(heading);
+  text-transform: capitalize;
+}
+
+.calendarWeekdays {
+  @include text(xs);
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: color(ink-soft);
+}
+
+.calendarWeekday {
+  padding-block: space(2);
+}
+
+.calendarDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: space(1);
+}
+
+.calendarDayCell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.calendarDayCellIsBetween {
+  background-color: color(accent, 0.1);
+}
+
+.calendarDayCellIsStart {
+  background-image: linear-gradient(to right, transparent 50%, color(accent, 0.1) 50%);
+
+  @include rtl {
+    background-image: linear-gradient(to left, transparent 50%, color(accent, 0.1) 50%);
+  }
+}
+
+.calendarDayCellIsEnd {
+  background-image: linear-gradient(to left, transparent 50%, color(accent, 0.1) 50%);
+
+  @include rtl {
+    background-image: linear-gradient(to right, transparent 50%, color(accent, 0.1) 50%);
+  }
+}
+
+.calendarDay {
+  @include text(sm);
+  position: relative;
+  display: grid;
+  height: space(11);
+  width: 100%;
+  max-width: space(11);
+  place-items: center;
+  border-radius: radius(full);
+  font-variant-numeric: tabular-nums;
+  @include transition((color, background-color, border-color), 200ms);
+}
+
+.calendarDayDisabled {
+  &:disabled {
+    cursor: not-allowed;
+    color: color(ink-soft, 0.4);
+    text-decoration-line: line-through;
+  }
+}
+
+.calendarDayIsFree {
+  @include on-hover {
+    background-color: color(ink, 0.1);
+  }
+}
+
+.calendarDayIsSelected {
+  background-color: color(accent);
+  font-weight: 500;
+  color: color(on-accent);
+}
+
+.calendarDayIsToday {
+  box-shadow:
+    inset 0 0 0 0px #fff,
+    inset 0 0 0 1px color(ink, 0.3);
+}

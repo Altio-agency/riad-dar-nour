@@ -1,0 +1,189 @@
+@use 'abstracts' as *;
+
+.guestSelector {
+  position: relative;
+}
+
+.guestSelectorTrigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: space(3);
+  text-align: start;
+  color: color(ink);
+}
+
+.guestSelectorTriggerIsBar {
+  border-radius: radius(lg);
+  padding-inline: space(4);
+  padding-block: space(3);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(ink, 0.05);
+  }
+}
+
+.guestSelectorTriggerIsField {
+  border-radius: radius(md);
+  border-width: 1px;
+  border-color: color(field-line);
+  background-color: color(surface);
+  padding-inline: space(4);
+  padding-block: space(2.5);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    border-color: color(ink, 0.4);
+  }
+}
+
+.guestSelectorIcon {
+  display: none;
+  color: color(accent-text);
+
+  @include from(sm) {
+    display: block;
+  }
+}
+
+.guestSelectorText {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.guestSelectorLabelIsBar {
+  font-size: rem(11.2);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.guestSelectorLabelIsField {
+  @include text(xs);
+}
+
+.guestSelectorLabel {
+  color: color(ink-soft);
+}
+
+.guestSelectorSummary {
+  @include text(base);
+}
+
+.guestSelectorSummaryIsBar {
+  margin-block-start: space(1);
+}
+
+.guestSelectorChevron {
+  @include transition(transform, 150ms);
+}
+
+.guestSelectorChevronIsOpen {
+  transform: rotate(180deg);
+}
+
+.guestSelectorPopover {
+  position: absolute;
+  inset-inline-end: 0px;
+  z-index: z(header);
+  width: min(space(88), calc(100vw - space(8)));
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+  padding: space(5);
+  color: color(ink);
+  box-shadow: shadow(2xl);
+  @include enter(drop-in, 300ms) {
+    opacity: 0;
+  }
+}
+
+.guestSelectorPopoverIsAbove {
+  inset-block-end: 100%;
+  margin-block-end: space(3);
+}
+
+.guestSelectorPopoverIsBelow {
+  inset-block-start: 100%;
+  margin-block-start: space(3);
+}
+
+.guestSelectorList {
+  @include stack(space(5));
+}
+
+.guestSelectorRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.guestSelectorRowTitle {
+  font-weight: 500;
+}
+
+.guestSelectorHint {
+  @include text(sm);
+  color: color(ink-soft);
+}
+
+.guestSelectorStepper {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+}
+
+.guestSelectorStepperButton {
+  display: grid;
+  height: space(11);
+  width: space(11);
+  place-items: center;
+  border-radius: radius(full);
+  border-width: 1px;
+  border-color: color(line);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    border-color: color(ink);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+  }
+}
+
+.guestSelectorStepperValue {
+  width: space(6);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.guestSelectorFooter {
+  margin-block-start: space(5);
+  display: flex;
+  justify-content: flex-end;
+  border-block-start-width: 1px;
+  border-color: color(line);
+  padding-block-start: space(4);
+}
+
+.guestSelectorDoneButton {
+  @include text(sm);
+  min-height: space(11);
+  border-radius: radius(full);
+  background-color: color(ink);
+  padding-inline: space(5);
+  padding-block: space(2);
+  font-weight: 500;
+  color: color(canvas);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(ink, 0.9);
+  }
+}

@@ -3,6 +3,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { cn } from '@/lib/utils';
+import styles from './NewsletterForm.module.scss';
 
 export interface NewsletterFormLabels {
   emailLabel: string;
@@ -48,10 +49,10 @@ export function NewsletterForm({ labels, endpoint, className }: NewsletterFormPr
 
   return (
     <form onSubmit={onSubmit} noValidate className={className}>
-      <label htmlFor={`${id}-email`} className="sr-only">
+      <label htmlFor={`${id}-email`} className={styles.newsletterFormHiddenLabel}>
         {labels.emailLabel}
       </label>
-      <div className="flex items-center gap-2 border-b border-sand/30 pb-2 transition-colors focus-within:border-brass">
+      <div className={styles.newsletterFormRow}>
         <input
           id={`${id}-email`}
           type="email"
@@ -64,13 +65,9 @@ export function NewsletterForm({ labels, endpoint, className }: NewsletterFormPr
           placeholder={labels.emailPlaceholder}
           aria-invalid={status === 'error'}
           aria-describedby={`${id}-status`}
-          className="min-w-0 flex-1 bg-transparent py-2 text-base text-sand placeholder:text-sand/60 focus:outline-none"
+          className={styles.newsletterFormInput}
         />
-        <button
-          type="submit"
-          disabled={status === 'sending'}
-          className="flex shrink-0 items-center gap-2 text-sm font-medium text-brass transition-colors hover:text-sand disabled:opacity-60"
-        >
+        <button type="submit" disabled={status === 'sending'} className={styles.newsletterFormButton}>
           {labels.subscribe}
           <Icon name="arrow" size={16} />
         </button>
@@ -79,8 +76,10 @@ export function NewsletterForm({ labels, endpoint, className }: NewsletterFormPr
         id={`${id}-status`}
         role="status"
         className={cn(
-          'mt-3 min-h-[1.25rem] text-sm',
-          status === 'error' || status === 'failed' ? 'text-glow' : 'text-sand/75',
+          styles.newsletterFormText,
+          status === 'error' || status === 'failed'
+            ? styles.newsletterFormTextIsError
+            : styles.newsletterFormTextIsNeutral,
         )}
       >
         {status === 'done'

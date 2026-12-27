@@ -1,0 +1,69 @@
+@use 'abstracts' as *;
+
+.faqSection {
+  @include plaster;
+  padding-block: space(24);
+
+  @include from(md) {
+    padding-block: space(36);
+  }
+}
+
+.faqSectionIsAlt {
+  background-color: color(surface-alt);
+}
+
+.faqSectionGrid {
+  display: grid;
+  gap: space(14);
+
+  @include from(lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.faqSectionAside {
+  @include from(lg) {
+    grid-column: span 4 / span 4;
+  }
+}
+
+.faqSectionAsideInner {
+  @include from(lg) {
+    position: sticky;
+    inset-block-start: space(28);
+  }
+}
+
+.faqSectionHelp {
+  margin-block-start: space(10);
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+  padding: space(6);
+}
+
+.faqSectionHelpTitle {
+  @include text(2xl);
+  font-family: font(heading);
+}
+
+.faqSectionHelpAction {
+  margin-block-start: space(4);
+}
+
+.faqSectionMain {
+  @include from(lg) {
+    grid-column: span 8 / span 8;
+  }
+}
+
+.faqSectionGroups {
+  @include stack(space(14));
+}
+
+.faqSectionGroupTitle {
+  @include eyebrow;
+  margin-block-end: space(2);
+}

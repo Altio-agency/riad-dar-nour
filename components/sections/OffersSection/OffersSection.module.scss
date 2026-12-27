@@ -1,0 +1,212 @@
+@use 'abstracts' as *;
+
+.offersSectionMeta {
+  @include text(sm);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: space(5);
+  row-gap: space(2);
+  color: color(ink-soft);
+}
+
+.offersSectionMetaItem {
+  display: flex;
+  align-items: center;
+  gap: space(1.5);
+}
+
+.offersSectionMetaCode {
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: color(ink);
+}
+
+.offersSection {
+  @include plaster;
+  padding-block: space(24);
+
+  @include from(md) {
+    padding-block: space(36);
+  }
+}
+
+.offersSectionTop {
+  margin-block-end: space(16);
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+
+  @include from(md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.offersSectionTopAction {
+  flex-shrink: 0;
+  align-self: flex-start;
+
+  @include from(md) {
+    align-self: auto;
+  }
+}
+
+.offersSectionCards {
+  display: grid;
+  gap: space(8);
+
+  @include from(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.offersSectionCard {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+}
+
+.offersSectionCardFrame {
+  position: relative;
+  aspect-ratio: 16/11;
+  overflow: hidden;
+}
+
+.offersSectionCardPhoto {
+  object-fit: cover;
+  @include transition(transform, 1600ms, calm);
+
+  @include on-hover('.offersSectionCard') {
+    transform: scale(1.05);
+  }
+}
+
+.offersSectionCardBadge {
+  position: absolute;
+  inset-inline-start: space(4);
+  inset-block-start: space(4);
+}
+
+.offersSectionCardBody {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  padding: space(6);
+}
+
+.offersSectionCardTitle {
+  @include text(2xl);
+  font-family: font(heading);
+  line-height: 1.25;
+}
+
+.offersSectionCardText {
+  margin-block-start: space(3);
+  flex: 1 1 0%;
+  line-height: 1.625;
+  color: color(ink-soft);
+}
+
+.offersSectionCardRate {
+  @include text(sm);
+  margin-block-start: space(4);
+  color: color(ink-soft);
+}
+
+.offersSectionCardPrice {
+  @include text(2xl);
+  font-family: font(heading);
+  color: color(ink);
+}
+
+.offersSectionCardAction {
+  margin-block-start: space(5);
+  align-self: flex-start;
+}
+
+.offersSectionRows {
+  @include stack(space(24));
+
+  @include from(md) {
+    @include stack(space(32));
+  }
+}
+
+.offersSectionRow {
+  scroll-margin-top: space(28);
+}
+
+.offersSectionRowGrid {
+  display: grid;
+  align-items: center;
+  gap: space(10);
+
+  @include from(lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: space(16);
+  }
+}
+
+.offersSectionRowCell {
+  @include from(lg) {
+    grid-column: span 6 / span 6;
+  }
+}
+
+.offersSectionRowCellIsLast {
+  @include from(lg) {
+    order: 9999;
+  }
+}
+
+.offersSectionRowPhoto {
+  object-fit: cover;
+}
+
+.offersSectionRowTitle {
+  @include display(md);
+  margin-block-start: space(5);
+}
+
+.offersSectionRowText {
+  @include text(lg);
+  margin-block-start: space(5);
+  line-height: 1.625;
+  color: color(ink-soft);
+}
+
+.offersSectionRowRate {
+  margin-block-start: space(6);
+  color: color(ink-soft);
+}
+
+.offersSectionRowPrice {
+  @include text(4xl);
+  font-family: font(heading);
+  color: color(ink);
+}
+
+.offersSectionRowMeta {
+  margin-block-start: space(6);
+}
+
+.offersSectionRowConditions {
+  @include text(sm);
+  margin-block-start: space(4);
+  font-style: italic;
+  color: color(ink-soft);
+}
+
+.offersSectionRowAction {
+  margin-block-start: space(8);
+}

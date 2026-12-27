@@ -65,7 +65,7 @@ export default async function DiningPage({ params }: LocaleParams) {
         )}
         labels={ui.faq}
         whatsappNumber={siteConfig.contact.whatsapp}
-        className="plaster-alt"
+        tone="alt"
       />
 
       <CtaSection

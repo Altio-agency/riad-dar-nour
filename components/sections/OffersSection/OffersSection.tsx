@@ -12,6 +12,7 @@ import { defaultLabels } from '@/lib/labels';
 import { cn, format, formatDate } from '@/lib/utils';
 import type { Locale, OfferData } from '@/types';
 import type { OfferLabels } from '@/types/labels';
+import styles from './OffersSection.module.scss';
 
 export interface OffersSectionProps {
   eyebrow?: string;
@@ -40,23 +41,23 @@ function OfferMeta({
   labels: OfferLabels & { from: string };
 }) {
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
-      <li className="flex items-center gap-1.5">
+    <ul className={styles.offersSectionMeta}>
+      <li className={styles.offersSectionMetaItem}>
         <Icon name="calendar" size={16} />
         {format(labels.validUntil, {
           date: formatDate(offer.validTo, locale, { day: 'numeric', month: 'long', year: 'numeric' }),
         })}
       </li>
       {offer.minNights ? (
-        <li className="flex items-center gap-1.5">
+        <li className={styles.offersSectionMetaItem}>
           <Icon name="moon" size={16} />
           {format(labels.minNights, { count: offer.minNights })}
         </li>
       ) : null}
       {offer.code ? (
-        <li className="flex items-center gap-1.5">
+        <li className={styles.offersSectionMetaItem}>
           <Icon name="key" size={16} />
-          {labels.code}: <span className="font-medium tracking-widest text-ink">{offer.code}</span>
+          {labels.code}: <span className={styles.offersSectionMetaCode}>{offer.code}</span>
         </li>
       ) : null}
     </ul>
@@ -75,49 +76,51 @@ export function OffersSection({
   className,
 }: OffersSectionProps) {
   return (
-    <section className={cn('plaster py-24 md:py-36', className)}>
+    <section className={cn(styles.offersSection, className)}>
       <Container>
-        <div className="mb-16 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className={styles.offersSectionTop}>
           <SectionTitle eyebrow={eyebrow} title={title} intro={intro} />
           {cta ? (
-            <Button href={cta.href} variant="outline" icon="arrow" className="shrink-0 self-start md:self-auto">
+            <Button href={cta.href} variant="outline" icon="arrow" className={styles.offersSectionTopAction}>
               {cta.label}
             </Button>
           ) : null}
         </div>
 
         {layout === 'cards' ? (
-          <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {offers.map((offer, i) => (
-              <Reveal key={offer.slug} as="li" delay={i * 0.1}>
-                <article
-                  id={offer.slug}
-                  className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface"
-                >
-                  <div className="relative aspect-[16/11] overflow-hidden">
+          <ul className={styles.offersSectionCards}>
+            {offers.map((offer) => (
+              <Reveal key={offer.slug} as="li">
+                <article id={offer.slug} className={styles.offersSectionCard}>
+                  <div className={styles.offersSectionCardFrame}>
                     <Image
                       src={offer.image.src}
                       alt={offer.image.alt}
                       fill
                       sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
-                      className="object-cover transition-transform duration-[1.6s] ease-calm group-hover:scale-105"
+                      className={styles.offersSectionCardPhoto}
                     />
                     {offer.discountPercent ? (
-                      <Badge tone="accent" className="absolute start-4 top-4">
+                      <Badge tone="accent" className={styles.offersSectionCardBadge}>
                         {format(labels.save, { percent: offer.discountPercent })}
                       </Badge>
                     ) : null}
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-heading text-2xl leading-tight">{offer.title}</h3>
-                    <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{offer.description}</p>
+                  <div className={styles.offersSectionCardBody}>
+                    <h3 className={styles.offersSectionCardTitle}>{offer.title}</h3>
+                    <p className={styles.offersSectionCardText}>{offer.description}</p>
                     {offer.price ? (
-                      <p className="mt-4 text-sm text-ink-soft">
+                      <p className={styles.offersSectionCardRate}>
                         {labels.from}{' '}
-                        <Price amount={offer.price} locale={locale} className="font-heading text-2xl text-ink" />
+                        <Price amount={offer.price} locale={locale} className={styles.offersSectionCardPrice} />
                       </p>
                     ) : null}
-                    <BookButton request={claimRequest(offer)} variant="link" icon="arrow" className="mt-5 self-start">
+                    <BookButton
+                      request={claimRequest(offer)}
+                      variant="link"
+                      icon="arrow"
+                      className={styles.offersSectionCardAction}
+                    >
                       {labels.claim}
                     </BookButton>
                   </div>
@@ -126,38 +129,44 @@ export function OffersSection({
             ))}
           </ul>
         ) : (
-          <ul className="space-y-24 md:space-y-32">
+          <ul className={styles.offersSectionRows}>
             {offers.map((offer, i) => (
-              <li key={offer.slug} id={offer.slug} className="scroll-mt-28">
-                <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-                  <Reveal className={cn('lg:col-span-6', i % 2 === 1 && 'lg:order-last')}>
+              <li key={offer.slug} id={offer.slug} className={styles.offersSectionRow}>
+                <article className={styles.offersSectionRowGrid}>
+                  <Reveal className={cn(styles.offersSectionRowCell, i % 2 === 1 && styles.offersSectionRowCellIsLast)}>
                     <ArchFrame variant={i % 2 === 0 ? 'pointed' : 'round'} aspect="5 / 4" outlined>
                       <Image
                         src={offer.image.src}
                         alt={offer.image.alt}
                         fill
                         sizes="(min-width: 1024px) 45vw, 100vw"
-                        className="object-cover"
+                        className={styles.offersSectionRowPhoto}
                       />
                     </ArchFrame>
                   </Reveal>
-                  <Reveal delay={0.15} className="lg:col-span-6">
+                  <Reveal className={styles.offersSectionRowCell}>
                     {offer.discountPercent ? (
                       <Badge tone="accent">{format(labels.save, { percent: offer.discountPercent })}</Badge>
                     ) : null}
-                    <h3 className="mt-5 text-display-md">{offer.title}</h3>
-                    <p className="mt-5 text-lg leading-relaxed text-ink-soft">{offer.description}</p>
+                    <h3 className={styles.offersSectionRowTitle}>{offer.title}</h3>
+                    <p className={styles.offersSectionRowText}>{offer.description}</p>
                     {offer.price ? (
-                      <p className="mt-6 text-ink-soft">
+                      <p className={styles.offersSectionRowRate}>
                         {labels.from}{' '}
-                        <Price amount={offer.price} locale={locale} className="font-heading text-4xl text-ink" />
+                        <Price amount={offer.price} locale={locale} className={styles.offersSectionRowPrice} />
                       </p>
                     ) : null}
-                    <div className="mt-6">
+                    <div className={styles.offersSectionRowMeta}>
                       <OfferMeta offer={offer} locale={locale} labels={labels} />
                     </div>
-                    <p className="mt-4 text-sm italic text-ink-soft">{offer.conditions}</p>
-                    <BookButton request={claimRequest(offer)} shape="arch" size="lg" icon="arrow" className="mt-8">
+                    <p className={styles.offersSectionRowConditions}>{offer.conditions}</p>
+                    <BookButton
+                      request={claimRequest(offer)}
+                      shape="arch"
+                      size="lg"
+                      icon="arrow"
+                      className={styles.offersSectionRowAction}
+                    >
                       {labels.claim}
                     </BookButton>
                   </Reveal>

@@ -4,6 +4,7 @@ import { Reveal } from '@/components/ui/Reveal';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { roomCardLabels, type RoomCardLabels } from '@/lib/labels';
 import type { Locale, RoomData } from '@/types';
+import styles from './SimilarRooms.module.scss';
 
 export interface SimilarRoomsProps {
   rooms?: RoomData[];
@@ -28,9 +29,9 @@ export function SimilarRooms({
     <section className={className} aria-labelledby="similar-rooms-title">
       <Container>
         <SectionTitle id="similar-rooms-title" eyebrow={eyebrow} title={title} size="md" />
-        <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className={styles.similarRoomsList}>
           {rooms.map((room, i) => (
-            <Reveal key={room.slug} as="li" delay={i * 0.1}>
+            <Reveal key={room.slug} as="li">
               <RoomCard
                 room={room}
                 locale={locale}

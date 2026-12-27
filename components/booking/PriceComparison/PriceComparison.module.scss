@@ -1,0 +1,109 @@
+@use 'abstracts' as *;
+
+.priceComparison {
+  overflow: hidden;
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+}
+
+.priceComparisonCaption {
+  @include text(sm);
+  border-block-end-width: 1px;
+  border-color: color(line);
+  padding-inline: space(6);
+  padding-block: space(3);
+  color: color(ink-soft);
+}
+
+.priceComparisonColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.priceComparisonOta {
+  border-inline-end-width: 1px;
+  border-color: color(line);
+  padding: space(6);
+}
+
+.priceComparisonOtaLabel {
+  @include text(sm);
+  color: color(ink-soft);
+}
+
+.priceComparisonOtaPrice {
+  @include text(3xl);
+  margin-block-start: space(2);
+  font-family: font(heading);
+  color: color(ink-soft);
+  text-decoration-line: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.priceComparisonPerNight {
+  @include text(xs);
+  margin-block-start: space(1);
+  color: color(ink-soft);
+}
+
+.priceComparisonDirect {
+  position: relative;
+  background-color: color(accent, 0.07);
+  padding: space(6);
+}
+
+.priceComparisonDirectLabel {
+  @include text(sm);
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  font-weight: 500;
+  color: color(accent-text);
+}
+
+.priceComparisonDirectPrice {
+  @include text(4xl);
+  margin-block-start: space(2);
+  font-family: font(heading);
+  font-weight: 600;
+}
+
+.priceComparisonSaving {
+  @include text(sm);
+  background-color: color(ink);
+  padding-inline: space(6);
+  padding-block: space(3);
+  text-align: center;
+  font-weight: 500;
+  color: color(canvas);
+}
+
+.priceComparisonPerks {
+  padding-inline: space(6);
+  padding-block: space(5);
+}
+
+.priceComparisonPerksTitle {
+  @include text(xs);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: color(ink-soft);
+}
+
+.priceComparisonPerksList {
+  margin-block-start: space(3);
+  @include stack(space(2));
+}
+
+.priceComparisonPerksItem {
+  @include text(sm);
+  display: flex;
+  align-items: center;
+  gap: space(3);
+}
+
+.priceComparisonPerksIcon {
+  color: color(olive);
+}

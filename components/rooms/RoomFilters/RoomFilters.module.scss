@@ -1,0 +1,159 @@
+@use 'abstracts' as *;
+
+.roomFiltersChip {
+  @include text(sm);
+  min-height: space(11);
+  border-radius: radius(full);
+  border-width: 1px;
+  padding-inline: space(4);
+  padding-block: space(2);
+  @include transition((color, background-color, border-color, transform, box-shadow, opacity), 300ms);
+}
+
+.roomFiltersChipIsActive {
+  border-color: color(ink);
+  background-color: color(ink);
+  color: color(canvas);
+}
+
+.roomFiltersChipIsIdle {
+  border-color: color(line);
+  background-color: color(surface);
+
+  @include on-hover {
+    border-color: color(ink, 0.5);
+  }
+}
+
+.roomFilters {
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface, 0.7);
+  padding: space(5);
+  backdrop-filter: blur(8px);
+
+  @include from(sm) {
+    padding: space(7);
+  }
+}
+
+.roomFiltersTop {
+  margin-block-end: space(6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.roomFiltersTitle {
+  @include text(2xl);
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  font-family: font(heading);
+}
+
+.roomFiltersTitleIcon {
+  color: color(accent-text);
+}
+
+.roomFiltersSummary {
+  @include text(sm);
+  display: flex;
+  align-items: center;
+  gap: space(4);
+}
+
+.roomFiltersCount {
+  color: color(ink-soft);
+}
+
+.roomFiltersResetButton {
+  font-weight: 500;
+  color: color(accent-text);
+  text-underline-offset: 4px;
+
+  @include on-hover {
+    text-decoration-line: underline;
+  }
+
+  &:disabled {
+    text-decoration-line: none;
+    opacity: 0.4;
+  }
+}
+
+.roomFiltersGrid {
+  display: grid;
+  gap: space(7);
+
+  @include from(lg) {
+    grid-template-columns: 1.4fr 1.2fr 0.8fr 1fr;
+  }
+}
+
+.roomFiltersLegend {
+  @include text(xs);
+  margin-block-end: space(3);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: color(ink-soft);
+}
+
+.roomFiltersChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+}
+
+.roomFiltersStepper {
+  display: inline-flex;
+  align-items: center;
+  gap: space(3);
+  border-radius: radius(full);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+  padding: space(1);
+}
+
+.roomFiltersStepperButton {
+  display: grid;
+  height: space(11);
+  width: space(11);
+  place-items: center;
+  border-radius: radius(full);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(ink, 0.05);
+  }
+
+  &:disabled {
+    opacity: 0.3;
+  }
+}
+
+.roomFiltersStepperValue {
+  width: space(8);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.roomFiltersPriceLabel {
+  @include text(xs);
+  margin-block-end: space(3);
+  display: block;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: color(ink-soft);
+}
+
+.roomFiltersPriceInput {
+  width: 100%;
+  accent-color: rgb(var(--color-accent));
+}

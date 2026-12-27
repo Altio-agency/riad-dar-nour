@@ -10,6 +10,7 @@ import { defaultLabels } from '@/lib/labels';
 import { format } from '@/lib/utils';
 import type { IconName, Locale, RoomData } from '@/types';
 import type { AmenityLabels, BookingLabels, RoomLabels } from '@/types/labels';
+import styles from './RoomOverview.module.scss';
 
 export interface RoomOverviewProps {
   room: RoomData;
@@ -39,21 +40,19 @@ export function RoomOverview({
   return (
     <section className={className}>
       <Container>
-        <div className="grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className={styles.roomOverviewGrid}>
+          <div className={styles.roomOverviewText}>
             <Reveal>
-              <p className="font-heading text-3xl leading-snug text-ink sm:text-4xl">{room.description}</p>
-              <p className="mt-8 text-lg leading-relaxed text-ink-soft first-letter:float-start first-letter:me-3 first-letter:font-heading first-letter:text-7xl first-letter:leading-[0.8] first-letter:text-accent-text">
-                {room.story}
-              </p>
+              <p className={styles.roomOverviewDescription}>{room.description}</p>
+              <p className={styles.roomOverviewStory}>{room.story}</p>
             </Reveal>
 
-            <dl className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-8 sm:grid-cols-3">
+            <dl className={styles.roomOverviewFacts}>
               {facts.map((fact) => (
-                <div key={fact.icon} className="flex items-start gap-3">
+                <div key={fact.icon} className={styles.roomOverviewFact}>
                   <dt>
-                    <Icon name={fact.icon} className="mt-0.5 text-accent-text" />
-                    <span className="sr-only">{fact.label}</span>
+                    <Icon name={fact.icon} className={styles.roomOverviewFactIcon} />
+                    <span className={styles.roomOverviewHiddenLabel}>{fact.label}</span>
                   </dt>
                   <dd>{fact.value}</dd>
                 </div>
@@ -61,12 +60,12 @@ export function RoomOverview({
             </dl>
 
             {room.highlights.length > 0 ? (
-              <div className="mt-14">
-                <h2 className="text-display-sm">{labels.rooms.highlightsTitle}</h2>
-                <ul className="mt-6 space-y-4">
+              <div className={styles.roomOverviewHighlights}>
+                <h2 className={styles.roomOverviewHighlightsTitle}>{labels.rooms.highlightsTitle}</h2>
+                <ul className={styles.roomOverviewHighlightsList}>
                   {room.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-4 text-lg">
-                      <span aria-hidden className="mt-2.5 h-2 w-2 shrink-0 rotate-45 bg-brass" />
+                    <li key={h} className={styles.roomOverviewHighlightsItem}>
+                      <span aria-hidden className={styles.roomOverviewHighlightsMark} />
                       {h}
                     </li>
                   ))}
@@ -75,24 +74,24 @@ export function RoomOverview({
             ) : null}
 
             <AmenitiesList
-              className="mt-14"
+              className={styles.roomOverviewHighlights}
               title={labels.rooms.amenitiesTitle}
               amenities={room.amenities}
               labels={labels.amenities}
             />
           </div>
 
-          <aside className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-xl border border-line bg-surface p-7 lg:sticky lg:top-28">
-              <ZelligePattern opacity={0.05} size={60} className="text-brass" fade />
-              <div className="relative">
-                <p className="text-sm text-ink-soft">{labels.booking.from}</p>
-                <p className="mt-1 flex items-baseline gap-2">
-                  <Price amount={room.price} locale={locale} className="font-heading text-5xl font-semibold" />
-                  <span className="text-ink-soft">{labels.booking.perNight}</span>
+          <aside className={styles.roomOverviewAside}>
+            <div className={styles.roomOverviewCard}>
+              <ZelligePattern opacity={0.05} size={60} className={styles.roomOverviewPattern} fade />
+              <div className={styles.roomOverviewCardBody}>
+                <p className={styles.roomOverviewCardFrom}>{labels.booking.from}</p>
+                <p className={styles.roomOverviewCardRate}>
+                  <Price amount={room.price} locale={locale} className={styles.roomOverviewCardPrice} />
+                  <span className={styles.roomOverviewCardPerNight}>{labels.booking.perNight}</span>
                 </p>
                 <BookButton
-                  className="mt-6"
+                  className={styles.roomOverviewCardAction}
                   size="lg"
                   shape="arch"
                   fullWidth
@@ -102,13 +101,13 @@ export function RoomOverview({
                 >
                   {labels.rooms.bookRoom}
                 </BookButton>
-                <p className="mt-4 flex items-center justify-center gap-2 text-center text-sm text-ink-soft">
-                  <Icon name="sparkle" size={16} className="text-brass" />
+                <p className={styles.roomOverviewCardNote}>
+                  <Icon name="sparkle" size={16} className={styles.roomOverviewPattern} />
                   {labels.booking.bestRate}
                 </p>
                 {room.otaPrice ? (
                   <PriceComparison
-                    className="mt-7"
+                    className={styles.roomOverviewCardComparison}
                     directPrice={room.price}
                     otaPrice={room.otaPrice}
                     perks={perks}

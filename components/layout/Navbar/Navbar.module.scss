@@ -1,0 +1,184 @@
+@use 'abstracts' as *;
+
+.navbarSkipLink {
+  @include text(sm);
+  position: fixed;
+  inset-inline-start: space(4);
+  inset-block-start: space(4);
+  z-index: z(skip-link);
+  transform: translateY(space(-24));
+  border-radius: radius(full);
+  background-color: color(accent);
+  padding-inline: space(5);
+  padding-block: space(3);
+  font-weight: 500;
+  color: color(on-accent);
+  @include transition(transform, 150ms);
+
+  &:focus {
+    transform: translateY(0px);
+  }
+}
+
+.navbarHeader {
+  position: fixed;
+  inset-inline: 0px;
+  inset-block-start: 0px;
+  z-index: z(header);
+  @include transition((background-color, color, box-shadow, transform), 500ms, calm);
+}
+
+.navbarHeaderIsHidden {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(-100%);
+  }
+}
+
+.navbarHeaderIsSolid {
+  background-color: color(canvas, 0.9);
+  color: color(ink);
+  box-shadow: 0 1px 0 rgb(var(--color-line));
+  backdrop-filter: blur(12px);
+}
+
+.navbarHeaderIsClear {
+  background-image: linear-gradient(to bottom, color(overlay, 0.5), transparent);
+  color: color(sand);
+}
+
+.navbarInner {
+  margin-inline: auto;
+  display: flex;
+  height: space(20);
+  max-width: 110rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(6);
+  padding-inline: space(5);
+
+  @include from(sm) {
+    padding-inline: space(8);
+  }
+
+  @include from(lg) {
+    padding-inline: space(12);
+  }
+}
+
+.navbarLogo {
+  flex-shrink: 0;
+}
+
+.navbarNav {
+  display: none;
+
+  @include from(xl) {
+    display: block;
+  }
+}
+
+.navbarList {
+  display: flex;
+  align-items: center;
+  gap: space(1);
+}
+
+.navbarLink {
+  position: relative;
+  border-radius: radius(full);
+  padding-inline: space(3.5);
+  padding-block: space(2);
+  font-size: rem(14.72);
+  @include transition(opacity, 300ms);
+}
+
+.navbarLinkIsActive {
+  opacity: 1;
+}
+
+.navbarLinkIsIdle {
+  opacity: 0.8;
+
+  @include on-hover {
+    opacity: 1;
+  }
+}
+
+.navbarLinkLine {
+  position: absolute;
+  inset-inline: space(3.5);
+  inset-block-end: space(-0.5);
+  height: 1px;
+  background-color: currentColor;
+}
+
+.navbarActions {
+  display: flex;
+  align-items: center;
+  gap: space(1);
+
+  @include from(sm) {
+    gap: space(2);
+  }
+}
+
+.navbarSwitchers {
+  display: none;
+  align-items: center;
+
+  @include from(md) {
+    display: flex;
+  }
+}
+
+.navbarBookButton {
+  @include text(sm);
+  display: none;
+  height: space(11);
+  align-items: center;
+  gap: space(2);
+  padding-inline: space(6);
+  padding-block-start: space(0.5);
+  font-weight: 500;
+  border-radius: radius(full) radius(full) radius(md) radius(md);
+  @include transition((color, background-color, border-color), 300ms);
+
+  @include from(sm) {
+    display: inline-flex;
+  }
+}
+
+.navbarBookButtonIsSolid {
+  background-color: color(accent);
+  color: color(on-accent);
+
+  @include on-hover {
+    background-color: color(accent, 0.9);
+  }
+}
+
+.navbarBookButtonIsClear {
+  background-color: color(sand);
+  color: color(indigo);
+
+  @include on-hover {
+    background-color: rgb(255 255 255 / 1);
+  }
+}
+
+.navbarMenuButton {
+  display: grid;
+  height: space(11);
+  width: space(11);
+  place-items: center;
+  border-radius: radius(full);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  @include from(xl) {
+    display: none;
+  }
+}

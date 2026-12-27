@@ -1,0 +1,12 @@
+@use 'abstracts' as *;
+
+.demoNotice {
+  @include text(sm);
+  border-block-start-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+  padding-inline: space(5);
+  padding-block: space(4);
+  text-align: center;
+  color: color(ink);
+}

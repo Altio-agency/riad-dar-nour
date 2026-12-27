@@ -4,9 +4,11 @@ import Image from 'next/image';
 import { useState, type ReactNode } from 'react';
 import { ArchFrame } from '@/components/ui/ArchFrame';
 import { Icon } from '@/components/ui/Icon';
-import { Lightbox, type LightboxLabels } from '@/components/ui/Lightbox';
+import type { LightboxLabels } from '@/components/ui/Lightbox';
+import { LazyLightbox } from '@/components/ui/Lightbox/LazyLightbox';
 import { cn, format } from '@/lib/utils';
 import type { ImageView } from '@/types';
+import styles from './RoomGallery.module.scss';
 
 export interface RoomGalleryProps {
   images?: ImageView[];
@@ -35,18 +37,18 @@ export function RoomGallery({ images = [], labels = defaultLabels, className }: 
       type="button"
       onClick={() => setIndex(i)}
       aria-label={format(labels.openPhoto, { index: i + 1, total: images.length })}
-      className={cn('group relative block w-full overflow-hidden focus-visible:outline-offset-4', extra)}
+      className={cn(styles.roomGalleryButton, extra)}
     >
       {child}
-      <span className="absolute end-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-sand/85 text-indigo opacity-0 backdrop-blur transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">
+      <span className={styles.roomGalleryExpand}>
         <Icon name="expand" size={18} />
       </span>
     </button>
   );
 
   return (
-    <div className={cn('grid gap-4 md:grid-cols-12 md:gap-6', className)}>
-      <div className="md:col-span-7">
+    <div className={cn(styles.roomGallery, className)}>
+      <div className={styles.roomGalleryMain}>
         {trigger(
           0,
           <ArchFrame variant="horseshoe" aspect="4 / 5" outlined>
@@ -55,21 +57,22 @@ export function RoomGallery({ images = [], labels = defaultLabels, className }: 
               alt={main.alt}
               fill
               priority
+              fetchPriority="high"
               sizes="(min-width: 768px) 58vw, 100vw"
-              className="object-cover transition-transform duration-[1.6s] ease-calm group-hover:scale-105"
+              className={styles.roomGalleryPhoto}
             />
           </ArchFrame>,
-          'overflow-visible',
+          styles.roomGalleryButtonIsOpen,
         )}
       </div>
-      <div className="grid grid-cols-2 gap-4 md:col-span-5 md:grid-cols-1 md:content-end md:gap-6">
+      <div className={styles.roomGallerySide}>
         {rest.slice(0, 2).map((image, i) =>
           trigger(
             i + 1,
             <div
               className={cn(
-                'relative overflow-hidden rounded-lg',
-                i === 0 ? 'aspect-[4/3]' : 'aspect-[4/3] md:aspect-[16/10]',
+                styles.roomGalleryFrame,
+                i === 0 ? styles.roomGalleryFrameIsFirst : styles.roomGalleryFrameIsSecond,
               )}
             >
               <Image
@@ -77,13 +80,13 @@ export function RoomGallery({ images = [], labels = defaultLabels, className }: 
                 alt={image.alt}
                 fill
                 sizes="(min-width: 768px) 40vw, 50vw"
-                className="object-cover transition-transform duration-[1.6s] ease-calm group-hover:scale-105"
+                className={styles.roomGalleryPhoto}
               />
             </div>,
           ),
         )}
       </div>
-      <Lightbox images={images} index={index} onIndexChange={setIndex} labels={labels} />
+      <LazyLightbox images={images} index={index} onIndexChange={setIndex} labels={labels} />
     </div>
   );
 }

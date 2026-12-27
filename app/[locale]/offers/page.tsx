@@ -53,7 +53,7 @@ export default async function OffersPage({ params }: LocaleParams) {
         }
         locale={locale}
         labels={ui.booking}
-        className="plaster-alt"
+        tone="alt"
       />
 
       <JsonLd data={offersJsonLd(allOffers, locale)} />

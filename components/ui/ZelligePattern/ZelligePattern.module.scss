@@ -1,0 +1,9 @@
+@use 'abstracts' as *;
+
+.zelligePattern {
+  pointer-events: none;
+  position: absolute;
+  inset: 0px;
+  height: 100%;
+  width: 100%;
+}

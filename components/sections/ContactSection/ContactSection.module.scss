@@ -1,0 +1,110 @@
+@use 'abstracts' as *;
+
+.contactSectionLine {
+  display: block;
+}
+
+.contactSection {
+  @include plaster;
+  position: relative;
+  scroll-margin-top: space(24);
+  padding-block: space(24);
+
+  @include from(md) {
+    padding-block: space(36);
+  }
+}
+
+.contactSectionPattern {
+  color: color(ink);
+}
+
+.contactSectionInner {
+  position: relative;
+}
+
+.contactSectionGrid {
+  display: grid;
+  gap: space(16);
+
+  @include from(lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.contactSectionDetails {
+  @include from(lg) {
+    grid-column: span 5 / span 5;
+  }
+}
+
+.contactSectionList {
+  margin-block-start: space(12);
+  @include stack(space(7));
+}
+
+.contactSectionIconBox {
+  display: grid;
+  height: space(12);
+  width: space(11);
+  flex-shrink: 0;
+  place-items: center;
+  background-color: color(brass, 0.15);
+  color: color(ink);
+  border-radius: radius(full) radius(full) radius(md) radius(md);
+}
+
+.contactSectionLabel {
+  @include text(xs);
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: color(ink-soft);
+}
+
+.contactSectionValue {
+  @include text(lg);
+  margin-block-start: space(1);
+  display: block;
+}
+
+.contactSectionItemLink {
+  display: flex;
+  align-items: flex-start;
+  gap: space(5);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    color: color(accent-text);
+  }
+}
+
+.contactSectionItemRow {
+  display: flex;
+  align-items: flex-start;
+  gap: space(5);
+}
+
+.contactSectionMap {
+  margin-block-start: space(10);
+}
+
+.contactSectionFormColumn {
+  @include from(lg) {
+    grid-column: span 7 / span 7;
+  }
+}
+
+.contactSectionFormCard {
+  scroll-margin-top: space(28);
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+  padding: space(6);
+  box-shadow: 0 30px 60px -40px color(overlay, 0.5);
+
+  @include from(sm) {
+    padding: space(10);
+  }
+}

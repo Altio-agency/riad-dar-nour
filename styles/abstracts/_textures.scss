@@ -1,0 +1,67 @@
+@use 'functions' as *;
+@use 'motion' as *;
+
+$grain: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.18 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>";
+$star: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'><g fill='black'><rect x='21' y='21' width='30' height='30'/><rect x='21' y='21' width='30' height='30' transform='rotate(45 36 36)'/></g></svg>";
+
+/// Lime plaster: a warm wash with fine grain, instead of flat white.
+@mixin plaster($background: canvas) {
+  position: relative;
+  isolation: isolate;
+  background-color: color($background);
+  background-image:
+    radial-gradient(120% 80% at 10% 0%, color(glow, 0.1), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, color(terracotta, 0.06), transparent 65%);
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: z(behind);
+    pointer-events: none;
+    content: '';
+    background-image: url($grain);
+    opacity: var(--grain-opacity);
+    mix-blend-mode: multiply;
+  }
+
+  [data-theme='evening'] &::before {
+    opacity: calc(var(--grain-opacity) * 0.6);
+    mix-blend-mode: screen;
+  }
+}
+
+/// Light through a carved wooden screen: a glow masked by a star lattice.
+@mixin mashrabiya-light {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    position: absolute;
+    inset: -10% -10% auto auto;
+    z-index: z(base);
+    width: min(70vw, 52rem);
+    height: min(70vw, 52rem);
+    pointer-events: none;
+    content: '';
+    background: radial-gradient(closest-side, color(glow, 0.5), color(glow, 0) 75%);
+    mask-image: url($star);
+    mask-size: 72px 72px;
+    opacity: 0.55;
+    transform: skewY(-8deg);
+
+    @include loop(drift, 30s) {
+      50% {
+        transform: translate3d(2%, 1.5%, 0) rotate(1deg);
+      }
+    }
+  }
+
+  [dir='rtl'] &::after {
+    inset: -10% auto auto -10%;
+    transform: skewY(8deg);
+  }
+
+  [data-theme='evening'] &::after {
+    opacity: 0.35;
+  }
+}

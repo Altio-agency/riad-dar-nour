@@ -1,0 +1,160 @@
+@use 'abstracts' as *;
+
+.mobileMenu {
+  position: fixed;
+  inset: 0px;
+  z-index: z(menu);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background-color: color(indigo);
+  color: color(sand);
+  @include presence(door, 600ms) {
+    clip-path: circle(0% at var(--menu-corner));
+  }
+}
+
+.mobileMenuPattern {
+  color: color(brass);
+}
+
+.mobileMenuTop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: space(5);
+  padding-block: space(5);
+
+  @include from(sm) {
+    padding-inline: space(8);
+  }
+}
+
+.mobileMenuClose {
+  display: grid;
+  height: space(12);
+  width: space(12);
+  place-items: center;
+  border-radius: radius(full);
+  border-width: 1px;
+  border-color: color(sand, 0.2);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    border-color: color(brass);
+    color: color(brass);
+  }
+}
+
+.mobileMenuNav {
+  position: relative;
+  flex: 1 1 0%;
+  padding-inline: space(6);
+
+  @include from(sm) {
+    padding-inline: space(12);
+  }
+}
+
+.mobileMenuList {
+  @include stack(space(1));
+}
+
+.mobileMenuItem {
+  @include enter(rise-in, 700ms) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.mobileMenuLink {
+  @include text(4xl);
+  display: flex;
+  align-items: baseline;
+  gap: space(4);
+  padding-block: space(1.5);
+  font-family: font(heading);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include from(sm) {
+    @include text(5xl);
+  }
+}
+
+.mobileMenuLinkIsIdle {
+  @include on-hover {
+    color: color(brass);
+  }
+}
+
+.mobileMenuNumber {
+  @include text(xs);
+  width: space(8);
+  font-family: font(body);
+  font-variant-numeric: tabular-nums;
+  color: color(sand, 0.75);
+}
+
+.mobileMenuBottom {
+  @include safe-bottom;
+  position: relative;
+  margin-block-start: space(10);
+  border-block-start-width: 1px;
+  border-color: color(sand, 0.15);
+  padding-inline: space(6);
+  padding-block: space(8);
+  @include enter(menu-foot, 600ms, 600ms) {
+    opacity: 0;
+  }
+  @include stack(space(6));
+
+  @include from(sm) {
+    padding-inline: space(12);
+  }
+}
+
+.mobileMenuBookButton {
+  @include text(base);
+  display: flex;
+  height: space(14);
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: space(3);
+  background-color: color(brass);
+  font-weight: 500;
+  color: color(indigo);
+  border-radius: radius(full) radius(full) radius(md) radius(md);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(sand);
+  }
+}
+
+.mobileMenuSwitchers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.mobileMenuContact {
+  @include text(sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+  color: color(sand, 0.75);
+}
+
+.mobileMenuContactLink {
+  display: block;
+
+  @include on-hover {
+    color: color(brass);
+  }
+}

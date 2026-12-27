@@ -1,0 +1,66 @@
+@use 'abstracts' as *;
+
+.archFrame {
+  position: relative;
+}
+
+.archFrameOutline {
+  pointer-events: none;
+  position: absolute;
+  inset: space(-3);
+  height: calc(100% + space(6));
+  width: calc(100% + space(6));
+  color: color(brass, 0.7);
+
+  @include from(sm) {
+    inset: space(-4);
+    height: calc(100% + space(8));
+    width: calc(100% + space(8));
+  }
+}
+
+.archFrameDefs {
+  position: absolute;
+}
+
+.archFrameInner {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: color(surface-alt);
+}
+
+.archFrameInnerIsRound {
+  border-start-start-radius: radius(full);
+  border-start-end-radius: radius(full);
+}
+
+.archFrameRoundOutline {
+  pointer-events: none;
+  position: absolute;
+  inset: space(-3);
+  border-width: 1px;
+  border-block-end-width: 0px;
+  border-color: color(brass, 0.7);
+  border-start-start-radius: radius(full);
+  border-start-end-radius: radius(full);
+
+  @include from(sm) {
+    inset: space(-4);
+  }
+}
+
+.archFrameDivider {
+  display: flex;
+  align-items: center;
+  gap: space(4);
+  color: color(brass);
+}
+
+.archFrameDividerLine {
+  height: 1px;
+  flex: 1 1 0%;
+  background-color: currentColor;
+  opacity: 0.4;
+}

@@ -11,6 +11,7 @@ import { roomCardLabels } from '@/lib/labels';
 import { routes } from '@/lib/routes';
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo';
 import { resolve } from '@/lib/utils';
+import styles from './page.module.scss';
 
 export const generateMetadata = pageMetadata('rooms');
 
@@ -33,7 +34,7 @@ export default async function RoomsPage({ params }: LocaleParams) {
         breadcrumbs={[{ label: ui.nav.home, href: routes.home }, { label: ui.nav.rooms }]}
       />
 
-      <section className="plaster py-20 md:py-28">
+      <section className={styles.roomsPageSection}>
         <Container>
           <RoomsExplorer
             rooms={allRooms}

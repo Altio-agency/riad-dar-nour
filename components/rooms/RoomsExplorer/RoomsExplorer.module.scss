@@ -1,0 +1,37 @@
+@use 'abstracts' as *;
+
+.roomsExplorerList {
+  margin-block-start: space(14);
+  display: grid;
+  column-gap: space(8);
+  row-gap: space(16);
+
+  @include from(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.roomsExplorerItem {
+  @include enter(fade-in, 500ms) {
+    opacity: 0;
+  }
+}
+
+.roomsExplorerItemIsLow {
+  @include from(lg) {
+    margin-block-start: space(20);
+  }
+}
+
+.roomsExplorerEmpty {
+  @include text(lg);
+  margin-inline: auto;
+  margin-block-start: space(6);
+  max-width: 28rem;
+  text-align: center;
+  color: color(ink-soft);
+}

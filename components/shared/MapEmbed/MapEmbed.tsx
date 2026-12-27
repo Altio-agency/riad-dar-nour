@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { ZelligePattern } from '@/components/ui/ZelligePattern';
 import { cn } from '@/lib/utils';
+import styles from './MapEmbed.module.scss';
 
 export interface MapEmbedProps {
   /** Google Maps (or OpenStreetMap) embed URL. */
@@ -34,41 +35,29 @@ export function MapEmbed({
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div
-      className={cn('relative overflow-hidden rounded-xl border border-line bg-surface-alt', className)}
-      style={{ aspectRatio: aspect }}
-    >
+    <div className={cn(styles.mapEmbed, className)} style={{ aspectRatio: aspect }}>
       {loaded ? (
         <iframe
           src={embedUrl}
           title={title}
-          className="absolute inset-0 h-full w-full border-0"
+          className={styles.mapEmbedIframe}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen
         />
       ) : (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 p-6 text-center">
-          <ZelligePattern opacity={0.08} size={64} className="text-ink" />
-          <span className="relative grid h-16 w-16 place-items-center rounded-t-[999px] rounded-b-md bg-accent text-on-accent shadow-lg">
+        <div className={styles.mapEmbedPlaceholder}>
+          <ZelligePattern opacity={0.08} size={64} className={styles.mapEmbedPattern} />
+          <span className={styles.mapEmbedPin}>
             <Icon name="mapPin" size={28} />
           </span>
-          {address ? <p className="relative max-w-xs font-heading text-xl">{address}</p> : null}
-          <div className="relative flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => setLoaded(true)}
-              className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-canvas transition-colors hover:bg-ink/90"
-            >
+          {address ? <p className={styles.mapEmbedAddress}>{address}</p> : null}
+          <div className={styles.mapEmbedActions}>
+            <button type="button" onClick={() => setLoaded(true)} className={styles.mapEmbedButton}>
               {labels.loadMap}
             </button>
             {directionsUrl ? (
-              <a
-                href={directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-ink/30 px-5 py-2.5 text-sm font-medium transition-colors hover:border-ink"
-              >
+              <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className={styles.mapEmbedLink}>
                 {labels.openMap}
               </a>
             ) : null}

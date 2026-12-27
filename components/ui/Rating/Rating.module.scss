@@ -1,0 +1,19 @@
+@use 'abstracts' as *;
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+}
+
+.ratingStars {
+  display: flex;
+  gap: space(0.5);
+  color: color(brass);
+}
+
+.ratingValue {
+  @include text(sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}

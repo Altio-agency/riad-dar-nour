@@ -10,6 +10,7 @@ import { defaultLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
 import type { Locale, PerkData } from '@/types';
 import type { BookingLabels } from '@/types/labels';
+import styles from './BookDirectSection.module.scss';
 
 export interface BookDirectSectionProps {
   eyebrow?: string;
@@ -21,6 +22,8 @@ export interface BookDirectSectionProps {
   locale?: Locale;
   labels?: BookingLabels;
   ctaLabel?: string;
+  /** 'alt' uses the darker section background. */
+  tone?: 'default' | 'alt';
   className?: string;
 }
 
@@ -34,32 +37,33 @@ export function BookDirectSection({
   locale = 'en',
   labels = defaultLabels.booking,
   ctaLabel,
+  tone = 'default',
   className,
 }: BookDirectSectionProps) {
   return (
-    <section className={cn('plaster mashrabiya-light relative overflow-hidden py-24 md:py-36', className)}>
-      <ZelligePattern opacity={0.05} size={90} className="text-accent" fade />
-      <Container className="relative">
-        <ArchDivider className="mb-16" />
-        <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
+    <section className={cn(styles.bookDirectSection, tone === 'alt' && styles.bookDirectSectionIsAlt, className)}>
+      <ZelligePattern opacity={0.05} size={90} className={styles.bookDirectSectionPattern} fade />
+      <Container className={styles.bookDirectSectionInner}>
+        <ArchDivider className={styles.bookDirectSectionHeading} />
+        <div className={styles.bookDirectSectionGrid}>
+          <div className={styles.bookDirectSectionMain}>
             <SectionTitle eyebrow={eyebrow} title={title} intro={text} />
-            <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2">
-              {perks.map((perk, i) => (
-                <Reveal key={perk.title} as="li" delay={i * 0.08} className="flex gap-5">
-                  <span className="grid h-14 w-12 shrink-0 place-items-center rounded-t-[999px] rounded-b-md bg-accent/10 text-accent-text">
+            <ul className={styles.bookDirectSectionList}>
+              {perks.map((perk) => (
+                <Reveal key={perk.title} as="li" className={styles.bookDirectSectionPerk}>
+                  <span className={styles.bookDirectSectionPerkIcon}>
                     <Icon name={perk.icon} size={22} />
                   </span>
                   <div>
-                    <h3 className="font-heading text-2xl">{perk.title}</h3>
-                    <p className="mt-1.5 leading-relaxed text-ink-soft">{perk.text}</p>
+                    <h3 className={styles.bookDirectSectionPerkTitle}>{perk.title}</h3>
+                    <p className={styles.bookDirectSectionPerkText}>{perk.text}</p>
                   </div>
                 </Reveal>
               ))}
             </ul>
           </div>
 
-          <Reveal delay={0.2} className="lg:col-span-5 lg:pt-8">
+          <Reveal className={styles.bookDirectSectionAside}>
             {comparison ? (
               <PriceComparison
                 directPrice={comparison.directPrice}
@@ -70,7 +74,7 @@ export function BookDirectSection({
                 labels={labels}
               />
             ) : null}
-            <BookButton size="lg" shape="arch" icon="arrow" fullWidth className="mt-6">
+            <BookButton size="lg" shape="arch" icon="arrow" fullWidth className={styles.bookDirectSectionAction}>
               {ctaLabel ?? labels.checkAvailability}
             </BookButton>
           </Reveal>

@@ -14,6 +14,7 @@ import { lightboxLabels, roomCardLabels } from '@/lib/labels';
 import { routes } from '@/lib/routes';
 import { breadcrumbJsonLd, buildMetadata, hotelRoomJsonLd } from '@/lib/seo';
 import { clip, isLocale, resolve } from '@/lib/utils';
+import styles from './page.module.scss';
 
 interface RoomPageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -67,14 +68,14 @@ export default async function RoomPage({ params }: RoomPageProps) {
         ]}
       />
 
-      <section className="plaster pt-16 md:pt-24">
+      <section className={styles.slugPageSection}>
         <Container>
           <RoomGallery images={room.images} labels={{ ...lightboxLabels(ui), openPhoto: ui.rooms.openPhoto }} />
         </Container>
       </section>
 
       <RoomOverview
-        className="plaster py-20 md:py-28"
+        className={styles.slugPageBox}
         room={room}
         locale={locale}
         labels={{ rooms: ui.rooms, booking: ui.booking, amenities: ui.amenities }}
@@ -82,7 +83,7 @@ export default async function RoomPage({ params }: RoomPageProps) {
       />
 
       <SimilarRooms
-        className="plaster plaster-alt py-20 md:py-28"
+        className={styles.slugPageBox2}
         rooms={similar}
         title={ui.rooms.similarTitle}
         locale={locale}

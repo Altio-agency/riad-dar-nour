@@ -1,0 +1,104 @@
+@use 'abstracts' as *;
+
+.languageSwitcherList {
+  @include text(sm);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: space(4);
+  row-gap: space(2);
+}
+
+.languageSwitcherLink {
+  @include link-underline;
+  display: inline-flex;
+  min-height: space(11);
+  align-items: center;
+  @include transition(opacity, 150ms);
+}
+
+.languageSwitcherLinkIsActive {
+  opacity: 1;
+}
+
+.languageSwitcherLinkIsIdle {
+  opacity: 0.8;
+
+  @include on-hover {
+    opacity: 1;
+  }
+}
+
+.languageSwitcher {
+  position: relative;
+}
+
+.languageSwitcherTrigger {
+  @include text(sm);
+  display: flex;
+  height: space(11);
+  align-items: center;
+  gap: space(1.5);
+  border-radius: radius(full);
+  padding-inline: space(3);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+.languageSwitcherHiddenLabel {
+  @include visually-hidden;
+}
+
+.languageSwitcherMenu {
+  position: absolute;
+  inset-inline-end: 0px;
+  z-index: z(header);
+  min-width: space(44);
+  overflow: hidden;
+  border-radius: radius(lg);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+  padding-block: space(2);
+  color: color(ink);
+  box-shadow: shadow(xl);
+  @include enter(drop-in, 300ms) {
+    opacity: 0;
+  }
+}
+
+.languageSwitcherMenuIsAbove {
+  inset-block-end: 100%;
+  margin-block-end: space(2);
+}
+
+.languageSwitcherMenuIsBelow {
+  inset-block-start: 100%;
+  margin-block-start: space(2);
+}
+
+.languageSwitcherItem {
+  @include text(sm);
+  display: flex;
+  min-height: space(11);
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+  padding-inline: space(4);
+  padding-block: space(2.5);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(ink, 0.05);
+  }
+}
+
+.languageSwitcherItemIsActive {
+  font-weight: 500;
+  color: color(accent-text);
+}

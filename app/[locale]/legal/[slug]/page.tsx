@@ -7,6 +7,7 @@ import { initPage } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
 import { buildMetadata } from '@/lib/seo';
 import { isLocale, resolve } from '@/lib/utils';
+import styles from './page.module.scss';
 
 interface LegalPageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -39,15 +40,15 @@ export default async function LegalPageView({ params }: LegalPageProps) {
         breadcrumbs={[{ label: ui.nav.home, href: routes.home }, { label: page.title }]}
         breadcrumbLabel={ui.common.breadcrumb}
       />
-      <section className="plaster py-20 md:py-28">
+      <section className={styles.slugPageSection}>
         <Container size="narrow">
-          <p role="note" className="rounded-md border border-line bg-surface p-5 text-sm">
+          <p role="note" className={styles.slugPageText}>
             {resolve(legalNotice, locale)}
           </p>
           {page.sections.map((section) => (
-            <div key={section.heading} className="mt-12">
-              <h2 className="text-display-sm">{section.heading}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-ink-soft">{section.text}</p>
+            <div key={section.heading} className={styles.slugPage}>
+              <h2 className={styles.slugPageHeading}>{section.heading}</h2>
+              <p className={styles.slugPageText2}>{section.text}</p>
             </div>
           ))}
         </Container>

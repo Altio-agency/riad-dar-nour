@@ -1,0 +1,52 @@
+@use 'abstracts' as *;
+
+.badgeToneAccent {
+  background-color: color(accent);
+  color: color(on-accent);
+}
+
+.badgeToneBrass {
+  background-color: color(brass, 0.15);
+  color: color(ink);
+  box-shadow:
+    inset 0 0 0 0px #fff,
+    inset 0 0 0 1px color(brass, 0.4);
+}
+
+.badgeToneOlive {
+  background-color: color(olive, 0.15);
+  color: color(ink);
+  box-shadow:
+    inset 0 0 0 0px #fff,
+    inset 0 0 0 1px color(olive, 0.4);
+}
+
+.badgeToneNeutral {
+  background-color: color(ink, 0.06);
+  color: color(ink);
+}
+
+.badgeToneOutline {
+  color: color(ink);
+  box-shadow:
+    inset 0 0 0 0px #fff,
+    inset 0 0 0 1px color(ink, 0.25);
+}
+
+.badgeToneLight {
+  background-color: color(sand, 0.9);
+  color: color(indigo);
+  backdrop-filter: blur(8px);
+}
+
+.badge {
+  @include text(xs);
+  display: inline-flex;
+  align-items: center;
+  gap: space(1.5);
+  border-radius: radius(full);
+  padding-inline: space(3);
+  padding-block: space(1);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}

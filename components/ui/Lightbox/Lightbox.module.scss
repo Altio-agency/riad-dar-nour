@@ -1,0 +1,130 @@
+@use 'abstracts' as *;
+
+.lightbox {
+  position: relative;
+  display: flex;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+}
+
+.lightboxTop {
+  @include text(sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: space(4);
+  padding-block: space(3);
+  color: color(sand, 0.8);
+
+  @include from(sm) {
+    padding-inline: space(6);
+  }
+}
+
+.lightboxCount {
+  font-variant-numeric: tabular-nums;
+}
+
+.lightboxClose {
+  display: grid;
+  height: space(11);
+  width: space(11);
+  place-items: center;
+  border-radius: radius(full);
+  color: color(sand);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(sand, 0.1);
+  }
+}
+
+.lightboxStage {
+  position: relative;
+  flex: 1 1 0%;
+}
+
+.lightboxFigure {
+  position: absolute;
+  inset: 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-inline: space(4);
+  padding-block-end: space(6);
+  @include enter(fade-in, 500ms) {
+    opacity: 0;
+  }
+
+  @include from(sm) {
+    padding-inline: space(20);
+  }
+}
+
+.lightboxPicture {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+.lightboxPhoto {
+  object-fit: contain;
+}
+
+.lightboxCaption {
+  @include text(sm);
+  margin-block-start: space(4);
+  max-width: 42rem;
+  text-align: center;
+  color: color(sand, 0.75);
+}
+
+.lightboxPrevious {
+  position: absolute;
+  inset-inline-start: space(2);
+  inset-block-start: 50%;
+  display: grid;
+  height: space(12);
+  width: space(12);
+  transform: translateY(-50%);
+  place-items: center;
+  border-radius: radius(full);
+  background-color: color(sand, 0.1);
+  color: color(sand);
+  backdrop-filter: blur(8px);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(sand, 0.2);
+  }
+
+  @include from(sm) {
+    inset-inline-start: space(6);
+  }
+}
+
+.lightboxNext {
+  position: absolute;
+  inset-inline-end: space(2);
+  inset-block-start: 50%;
+  display: grid;
+  height: space(12);
+  width: space(12);
+  transform: translateY(-50%);
+  place-items: center;
+  border-radius: radius(full);
+  background-color: color(sand, 0.1);
+  color: color(sand);
+  backdrop-filter: blur(8px);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(sand, 0.2);
+  }
+
+  @include from(sm) {
+    inset-inline-end: space(6);
+  }
+}

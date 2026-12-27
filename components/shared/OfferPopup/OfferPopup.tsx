@@ -1,11 +1,12 @@
 'use client';
 
 import Image from 'next/image';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useId, useState } from 'react';
 import { useBooking } from '@/components/providers/BookingProvider';
 import { Icon } from '@/components/ui/Icon';
+import { usePresence } from '@/lib/hooks';
 import type { ImageView } from '@/types';
+import styles from './OfferPopup.module.scss';
 
 export interface OfferPopupLabels {
   popupLabel: string;
@@ -61,7 +62,7 @@ export function OfferPopup({
   const [visible, setVisible] = useState(false);
   const [copied, setCopied] = useState(false);
   const { open, isOpen } = useBooking();
-  const reduce = useReducedMotion();
+  const { mounted, closing } = usePresence(visible && !isOpen);
   const titleId = useId();
 
   useEffect(() => {
@@ -96,76 +97,65 @@ export function OfferPopup({
   };
 
   return (
-    <AnimatePresence>
-      {visible && !isOpen ? (
-        <motion.aside
+    <>
+      {mounted ? (
+        <aside
           role="dialog"
           aria-labelledby={titleId}
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 40 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-3 bottom-24 z-[45] overflow-hidden rounded-xl border border-line bg-surface text-ink shadow-2xl sm:inset-x-auto sm:start-6 sm:w-[24rem] md:bottom-6"
+          data-closing={closing || undefined}
+          inert={closing}
+          className={styles.offerPopup}
         >
-          <div className="flex">
+          <div className={styles.offerPopupInner}>
             {image ? (
-              <div className="relative hidden w-28 shrink-0 sm:block">
-                <Image src={image.src} alt={image.alt} fill sizes="112px" className="object-cover" />
+              <div className={styles.offerPopupPicture}>
+                <Image src={image.src} alt={image.alt} fill sizes="112px" className={styles.offerPopupPhoto} />
               </div>
             ) : null}
-            <div className="relative flex-1 p-5">
-              <button
-                type="button"
-                onClick={dismiss}
-                aria-label={labels.close}
-                className="absolute end-2 top-2 grid h-11 w-11 place-items-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
-              >
+            <div className={styles.offerPopupBody}>
+              <button type="button" onClick={dismiss} aria-label={labels.close} className={styles.offerPopupClose}>
                 <Icon name="close" size={18} />
               </button>
-              <p className="eyebrow">{labels.popupLabel}</p>
-              <h2 id={titleId} className="mt-2 pe-8 font-heading text-2xl leading-tight">
+              <p className={styles.offerPopupEyebrow}>{labels.popupLabel}</p>
+              <h2 id={titleId} className={styles.offerPopupTitle}>
                 {title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{description}</p>
+              <p className={styles.offerPopupDescription}>{description}</p>
               {code ? (
                 <button
                   type="button"
                   onClick={copy}
-                  className="mt-4 flex w-full items-center justify-between rounded-md border border-dashed border-brass min-h-11 px-3 py-2 text-sm transition-colors hover:bg-brass/10"
+                  className={styles.offerPopupCodeButton}
                   aria-label={`${labels.copyCode}: ${code}`}
                 >
                   <span>
-                    <span className="text-ink-soft">{labels.code} </span>
-                    <span className="font-medium tracking-widest">{code}</span>
+                    <span className={styles.offerPopupCodeLabel}>{labels.code} </span>
+                    <span className={styles.offerPopupCodeValue}>{code}</span>
                   </span>
-                  <span className="text-xs text-accent-text" aria-live="polite">
+                  <span className={styles.offerPopupCodeStatus} aria-live="polite">
                     {copied ? labels.copied : labels.copyCode}
                   </span>
                 </button>
               ) : null}
-              <div className="mt-4 flex items-center gap-4">
+              <div className={styles.offerPopupActions}>
                 <button
                   type="button"
                   onClick={() => {
                     dismiss();
                     open({ offer: { title, code, minNights } });
                   }}
-                  className="rounded-t-[999px] rounded-b-md bg-accent min-h-11 px-4 pb-2 pt-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent/90"
+                  className={styles.offerPopupClaimButton}
                 >
                   {labels.claim}
                 </button>
-                <button
-                  type="button"
-                  onClick={dismiss}
-                  className="min-h-11 text-sm text-ink-soft underline-offset-4 hover:underline"
-                >
+                <button type="button" onClick={dismiss} className={styles.offerPopupDismissButton}>
                   {labels.popupDismiss}
                 </button>
               </div>
             </div>
           </div>
-        </motion.aside>
+        </aside>
       ) : null}
-    </AnimatePresence>
+    </>
   );
 }

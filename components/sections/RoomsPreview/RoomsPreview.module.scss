@@ -1,0 +1,33 @@
+@use 'abstracts' as *;
+
+.roomsPreview {
+  @include plaster;
+  background-color: color(surface-alt);
+  padding-block: space(24);
+
+  @include from(md) {
+    padding-block: space(36);
+  }
+}
+
+.roomsPreviewTop {
+  margin-block-end: space(16);
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+
+  @include from(md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.roomsPreviewTopAction {
+  flex-shrink: 0;
+  align-self: flex-start;
+
+  @include from(md) {
+    align-self: auto;
+  }
+}

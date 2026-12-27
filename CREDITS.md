@@ -21,7 +21,6 @@ fill in the name, and check that the licence allows your use.
 | jemaa.webp         | not recorded | https://images.unsplash.com/photo-1587974928442-77dc3e0dba72 | Unsplash License |
 | kasbah.webp        | not recorded | https://images.unsplash.com/photo-1489749798305-4fea3ae63d43 | Unsplash License |
 | plungePool.webp    | not recorded | https://images.unsplash.com/photo-1551882547-ff40c63fe5fa    | Unsplash License |
-| salon.webp         | not recorded | https://images.unsplash.com/photo-1545158535-c3f7168c28b6    | Unsplash License |
 | hammam.webp        | not recorded | https://images.unsplash.com/photo-1544161515-4ab6ce6db874    | Unsplash License |
 | tagine.webp        | not recorded | https://images.unsplash.com/photo-1541518763669-27fef04b14ea | Unsplash License |
 | mezze.webp         | not recorded | https://images.unsplash.com/photo-1511690656952-34342bb7c2f2 | Unsplash License |

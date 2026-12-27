@@ -3,6 +3,7 @@ import { defaultLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
 import type { AmenityKey, IconName } from '@/types';
 import type { AmenityLabels } from '@/types/labels';
+import styles from './AmenitiesList.module.scss';
 
 export interface AmenitiesListProps {
   amenities?: AmenityKey[];
@@ -38,11 +39,11 @@ export function AmenitiesList({
 }: AmenitiesListProps) {
   return (
     <div className={className}>
-      {title ? <h2 className="mb-6 text-display-sm">{title}</h2> : null}
-      <ul className={cn('grid gap-x-8 gap-y-4 sm:grid-cols-2', columns === 3 && 'lg:grid-cols-3')}>
+      {title ? <h2 className={styles.amenitiesListTitle}>{title}</h2> : null}
+      <ul className={cn(styles.amenitiesListGrid, columns === 3 && styles.amenitiesListGridIsWide)}>
         {amenities.map((key) => (
-          <li key={key} className="flex items-center gap-4 border-b border-line pb-4">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-t-[999px] rounded-b-sm bg-brass/15 text-ink">
+          <li key={key} className={styles.amenitiesListItem}>
+            <span className={styles.amenitiesListIconBox}>
               <Icon name={icons[key]} size={18} />
             </span>
             <span>{labels[key]}</span>

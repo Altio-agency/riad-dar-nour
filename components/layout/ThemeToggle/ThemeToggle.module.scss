@@ -1,0 +1,36 @@
+@use 'abstracts' as *;
+
+.themeToggle {
+  @include text(sm);
+  position: relative;
+  display: flex;
+  height: space(11);
+  min-width: space(11);
+  align-items: center;
+  justify-content: center;
+  gap: space(2);
+  overflow: hidden;
+  border-radius: radius(full);
+  padding-inline: space(2.5);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+.themeToggleIconBox {
+  position: relative;
+  display: grid;
+  height: space(5);
+  width: space(5);
+  place-items: center;
+}
+
+.themeToggleIcon {
+  position: absolute;
+  @include enter(turn-in, 400ms) {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.6);
+  }
+}

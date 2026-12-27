@@ -1,0 +1,49 @@
+@use 'abstracts' as *;
+
+.bookingBar {
+  display: flex;
+  flex-direction: column;
+  gap: space(2);
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line, 0.6);
+  background-color: color(surface, 0.95);
+  padding: space(2);
+  color: color(ink);
+  box-shadow: 0 30px 60px -25px color(overlay, 0.55);
+  backdrop-filter: blur(12px);
+
+  @include from(md) {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.bookingBarDates {
+  @include from(md) {
+    flex: 2;
+  }
+}
+
+.bookingBarDivider {
+  display: none;
+  height: space(10);
+  width: 1px;
+  background-color: color(line);
+
+  @include from(md) {
+    display: block;
+  }
+}
+
+.bookingBarGuests {
+  @include from(md) {
+    flex: 1 1 0%;
+  }
+}
+
+.bookingBarAction {
+  @include from(md) {
+    margin-inline-start: space(2);
+  }
+}

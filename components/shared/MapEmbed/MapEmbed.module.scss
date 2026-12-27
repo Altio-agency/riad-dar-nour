@@ -1,0 +1,91 @@
+@use 'abstracts' as *;
+
+.mapEmbed {
+  position: relative;
+  overflow: hidden;
+  border-radius: radius(xl);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface-alt);
+}
+
+.mapEmbedIframe {
+  position: absolute;
+  inset: 0px;
+  height: 100%;
+  width: 100%;
+  border-width: 0px;
+}
+
+.mapEmbedPlaceholder {
+  position: absolute;
+  inset: 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: space(5);
+  padding: space(6);
+  text-align: center;
+}
+
+.mapEmbedPattern {
+  color: color(ink);
+}
+
+.mapEmbedPin {
+  position: relative;
+  display: grid;
+  height: space(16);
+  width: space(16);
+  place-items: center;
+  background-color: color(accent);
+  color: color(on-accent);
+  box-shadow: shadow(lg);
+  border-radius: radius(full) radius(full) radius(md) radius(md);
+}
+
+.mapEmbedAddress {
+  @include text(xl);
+  position: relative;
+  max-width: 20rem;
+  font-family: font(heading);
+}
+
+.mapEmbedActions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: space(3);
+}
+
+.mapEmbedButton {
+  @include text(sm);
+  border-radius: radius(full);
+  background-color: color(ink);
+  padding-inline: space(5);
+  padding-block: space(2.5);
+  font-weight: 500;
+  color: color(canvas);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(ink, 0.9);
+  }
+}
+
+.mapEmbedLink {
+  @include text(sm);
+  border-radius: radius(full);
+  border-width: 1px;
+  border-color: color(ink, 0.3);
+  padding-inline: space(5);
+  padding-block: space(2.5);
+  font-weight: 500;
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    border-color: color(ink);
+  }
+}

@@ -1,0 +1,146 @@
+@use 'abstracts' as *;
+
+.pageHeader {
+  position: relative;
+  overflow: hidden;
+  background-color: color(indigo);
+  padding-block: space(32) space(16);
+  color: color(sand);
+
+  @include from(md) {
+    padding-block: space(40) space(24);
+  }
+}
+
+.pageHeaderPattern {
+  color: color(brass);
+}
+
+.pageHeaderGlow {
+  position: absolute;
+  inset-block-end: space(-40);
+  inset-inline-start: 50%;
+  height: space(120);
+  width: space(240);
+  transform: translateX(-50%);
+  border-radius: radius(full);
+  background-color: color(glow, 0.1);
+  filter: blur(64px);
+
+  @include rtl {
+    transform: translateX(50%);
+  }
+}
+
+.pageHeaderInner {
+  position: relative;
+}
+
+.pageHeaderGrid {
+  display: grid;
+  align-items: flex-end;
+  gap: space(12);
+
+  @include from(lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.pageHeaderTextIsNarrow {
+  @include from(lg) {
+    grid-column: span 7 / span 7;
+  }
+}
+
+.pageHeaderTextIsWide {
+  @include from(lg) {
+    grid-column: span 10 / span 10;
+  }
+}
+
+.pageHeaderBreadcrumbs {
+  @include text(sm);
+  margin-block-end: space(8);
+  color: color(sand, 0.7);
+}
+
+.pageHeaderBreadcrumbsList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(2);
+}
+
+.pageHeaderBreadcrumbsItem {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+}
+
+.pageHeaderBreadcrumbsLink {
+  @include link-underline;
+  padding-block-end: space(0.5);
+
+  @include on-hover {
+    color: color(sand);
+  }
+}
+
+.pageHeaderBreadcrumbsCurrent {
+  color: color(sand);
+}
+
+.pageHeaderEyebrow {
+  @include eyebrow;
+  margin-block-end: space(5);
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  color: color(brass);
+}
+
+.pageHeaderEyebrowLine {
+  height: 1px;
+  width: space(10);
+  background-color: currentColor;
+}
+
+.pageHeaderTitle {
+  @include display(lg);
+}
+
+.pageHeaderIntro {
+  @include text(lg);
+  margin-block-start: space(6);
+  max-width: 36rem;
+  line-height: 1.625;
+  color: color(sand, 0.8);
+
+  @include from(md) {
+    @include text(xl);
+  }
+}
+
+.pageHeaderExtra {
+  margin-block-start: space(8);
+}
+
+.pageHeaderPicture {
+  @include from(lg) {
+    grid-column: span 5 / span 5;
+  }
+}
+
+.pageHeaderArch {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 24rem;
+
+  @include from(lg) {
+    max-width: none;
+  }
+}
+
+.pageHeaderPhoto {
+  object-fit: cover;
+}

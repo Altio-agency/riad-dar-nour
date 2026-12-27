@@ -21,7 +21,6 @@ export const gallery: GalleryImage[] = [
   item('g11', 'rooms', photos.roomBoho),
   item('g12', 'medina', photos.jemaa),
   item('g13', 'dining', photos.mezze),
-  item('g14', 'courtyard', photos.salon),
   item('g15', 'medina', photos.koutoubia),
   item('g16', 'rooms', photos.roomCalm),
 ];

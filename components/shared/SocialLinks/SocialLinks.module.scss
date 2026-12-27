@@ -1,0 +1,32 @@
+@use 'abstracts' as *;
+
+.socialLinksList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(2);
+}
+
+.socialLinksLink {
+  border-color: color-mix(in srgb, currentColor 25%, transparent);
+  display: grid;
+  place-items: center;
+  border-radius: radius(full);
+  border-width: 1px;
+  @include transition((color, background-color, border-color), 300ms);
+
+  @include on-hover {
+    border-color: color(brass);
+    color: color(brass);
+  }
+}
+
+.socialLinksLinkIsSmall {
+  height: space(9);
+  width: space(9);
+}
+
+.socialLinksLinkIsRegular {
+  height: space(11);
+  width: space(11);
+}

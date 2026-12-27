@@ -1,0 +1,162 @@
+@use 'abstracts' as *;
+
+.gallerySection {
+  @include plaster;
+  position: relative;
+  padding-block: space(24);
+
+  @include from(md) {
+    padding-block: space(36);
+  }
+}
+
+.gallerySectionPattern {
+  color: color(ink);
+}
+
+.gallerySectionInner {
+  position: relative;
+}
+
+.gallerySectionTop {
+  margin-block-end: space(12);
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+
+  @include from(md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.gallerySectionTopAction {
+  flex-shrink: 0;
+  align-self: flex-start;
+
+  @include from(md) {
+    align-self: auto;
+  }
+}
+
+.gallerySectionFilters {
+  @include hide-scrollbar;
+  margin-inline: space(-5);
+  margin-block-end: space(10);
+  display: flex;
+  gap: space(2);
+  overflow-x: auto;
+  padding-inline: space(5);
+
+  @include from(sm) {
+    margin-inline: 0px;
+    flex-wrap: wrap;
+    padding-inline: 0px;
+  }
+}
+
+.gallerySectionFilter {
+  @include text(sm);
+  min-height: space(11);
+  flex-shrink: 0;
+  border-radius: radius(full);
+  border-width: 1px;
+  padding-inline: space(5);
+  padding-block: space(2);
+  @include transition((color, background-color, border-color), 300ms);
+}
+
+.gallerySectionFilterIsActive {
+  border-color: color(ink);
+  background-color: color(ink);
+  color: color(canvas);
+}
+
+.gallerySectionFilterIsIdle {
+  border-color: color(line);
+
+  @include on-hover {
+    border-color: color(ink, 0.5);
+  }
+}
+
+.gallerySectionList {
+  columns: 2;
+  gap: space(4);
+
+  @include from(md) {
+    columns: 3;
+    gap: space(6);
+  }
+}
+
+.gallerySectionItem {
+  margin-block-end: space(4);
+  break-inside: avoid;
+  @include enter(fade-in, 500ms) {
+    opacity: 0;
+  }
+
+  @include from(md) {
+    margin-block-end: space(6);
+  }
+}
+
+.gallerySectionButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+.gallerySectionButtonIsArch {
+  aspect-ratio: 3/4;
+  border-start-start-radius: radius(full);
+  border-start-end-radius: radius(full);
+}
+
+.gallerySectionButtonIsSquare {
+  aspect-ratio: 1 / 1;
+}
+
+.gallerySectionButtonIsTall {
+  aspect-ratio: 4/5;
+}
+
+.gallerySectionPhoto {
+  object-fit: cover;
+  @include transition(transform, 1600ms, calm);
+
+  @include on-hover('.gallerySectionButton') {
+    transform: scale(1.05);
+  }
+}
+
+.gallerySectionShade {
+  position: absolute;
+  inset: 0px;
+  display: flex;
+  align-items: flex-end;
+  background-image: linear-gradient(to top, color(overlay, 0.7), transparent, transparent);
+  padding: space(4);
+  text-align: start;
+  opacity: 0;
+  @include transition(opacity, 500ms);
+
+  @include on-hover('.gallerySectionButton') {
+    opacity: 1;
+  }
+
+  .gallerySectionButton:focus-visible & {
+    opacity: 1;
+  }
+}
+
+.gallerySectionShadeLabel {
+  @include text(sm);
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  color: color(sand);
+}

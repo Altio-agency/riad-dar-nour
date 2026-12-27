@@ -1,2 +1,3 @@
-export { DatePicker, Calendar } from './DatePicker';
-export type { DatePickerProps, DatePickerLabels, CalendarProps } from './DatePicker';
+export { DatePicker } from './DatePicker';
+export type { DatePickerProps } from './DatePicker';
+export type { DatePickerLabels } from './labels';

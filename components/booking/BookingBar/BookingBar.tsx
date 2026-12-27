@@ -4,14 +4,14 @@ import { useBooking } from '@/components/providers/BookingProvider';
 import { Button } from '@/components/ui/Button';
 import { DatePicker } from '@/components/ui/DatePicker';
 import { GuestSelector } from '@/components/ui/GuestSelector';
-import { defaultLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
 import type { Locale } from '@/types';
 import type { BookingLabels } from '@/types/labels';
+import styles from './BookingBar.module.scss';
 
 export interface BookingBarProps {
   locale?: Locale;
-  labels?: BookingLabels;
+  labels: BookingLabels;
   /** Where the date and guest popovers open. Use 'top' when the bar sits low in the viewport. */
   placement?: 'bottom' | 'top';
   maxAdults?: number;
@@ -26,7 +26,7 @@ export interface BookingBarProps {
  */
 export function BookingBar({
   locale = 'en',
-  labels = defaultLabels.booking,
+  labels,
   placement = 'top',
   maxAdults = 8,
   maxChildren = 6,
@@ -42,10 +42,7 @@ export function BookingBar({
         open();
       }}
       aria-label={labels.checkAvailability}
-      className={cn(
-        'flex flex-col gap-2 rounded-xl border border-line/60 bg-surface/95 p-2 text-ink shadow-[0_30px_60px_-25px_rgb(var(--color-overlay)/0.55)] backdrop-blur-md md:flex-row md:items-center',
-        className,
-      )}
+      className={cn(styles.bookingBar, className)}
     >
       <DatePicker
         variant="bar"
@@ -55,9 +52,9 @@ export function BookingBar({
         labels={labels}
         placement={placement}
         minNights={minNights}
-        className="md:flex-[2]"
+        className={styles.bookingBarDates}
       />
-      <span aria-hidden className="hidden h-10 w-px bg-line md:block" />
+      <span aria-hidden className={styles.bookingBarDivider} />
       <GuestSelector
         variant="bar"
         value={{ adults: request.adults, children: request.children }}
@@ -66,9 +63,9 @@ export function BookingBar({
         placement={placement}
         maxAdults={maxAdults}
         maxChildren={maxChildren}
-        className="md:flex-1"
+        className={styles.bookingBarGuests}
       />
-      <Button type="submit" size="lg" shape="arch" icon="arrow" className="md:ms-2">
+      <Button type="submit" size="lg" shape="arch" icon="arrow" className={styles.bookingBarAction}>
         {labels.checkAvailability}
       </Button>
     </form>

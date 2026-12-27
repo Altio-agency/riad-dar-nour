@@ -1,0 +1,51 @@
+@use 'abstracts' as *;
+
+.bookingPanelWidget {
+  position: relative;
+  margin-inline: space(-6);
+  margin-block: space(-6);
+  height: calc(100svh - space(24));
+
+  @include from(sm) {
+    margin-inline: space(-8);
+  }
+}
+
+.bookingPanelLoading {
+  @include text(sm);
+  position: absolute;
+  inset: 0px;
+  display: grid;
+  place-items: center;
+  color: color(ink-soft);
+}
+
+.bookingPanelEmbed {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border-width: 0px;
+}
+
+.bookingPanelContact {
+  @include text(sm);
+  margin-block-start: space(8);
+  border-block-start-width: 1px;
+  border-color: color(line);
+  padding-block-start: space(6);
+  text-align: center;
+  color: color(ink-soft);
+}
+
+.bookingPanelContactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  font-weight: 500;
+  color: color(ink);
+  text-underline-offset: 4px;
+
+  @include on-hover {
+    text-decoration-line: underline;
+  }
+}

@@ -1,5 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import styles from './ArchFrame.module.scss';
 
 export type ArchVariant = 'round' | 'pointed' | 'horseshoe';
 
@@ -40,14 +41,9 @@ export function ArchFrame({
   const path = variant === 'round' ? null : archPaths[variant];
 
   return (
-    <div className={cn('relative', className)} style={{ aspectRatio: aspect, ...style }}>
+    <div className={cn(styles.archFrame, className)} style={{ aspectRatio: aspect, ...style }}>
       {outlined ? (
-        <svg
-          aria-hidden
-          className="pointer-events-none absolute -inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] text-brass/70 sm:-inset-4 sm:h-[calc(100%+2rem)] sm:w-[calc(100%+2rem)]"
-          viewBox="0 0 1 1"
-          preserveAspectRatio="none"
-        >
+        <svg aria-hidden className={styles.archFrameOutline} viewBox="0 0 1 1" preserveAspectRatio="none">
           {path ? (
             <path d={path} fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
           ) : (
@@ -66,7 +62,7 @@ export function ArchFrame({
       ) : null}
 
       {path ? (
-        <svg aria-hidden width="0" height="0" className="absolute">
+        <svg aria-hidden width="0" height="0" className={styles.archFrameDefs}>
           <defs>
             <clipPath id={clipId} clipPathUnits="objectBoundingBox">
               <path d={path} />
@@ -76,22 +72,13 @@ export function ArchFrame({
       ) : null}
 
       <div
-        className={cn(
-          'relative h-full w-full overflow-hidden bg-surface-alt',
-          variant === 'round' && 'rounded-t-[9999px]',
-          innerClassName,
-        )}
+        className={cn(styles.archFrameInner, variant === 'round' && styles.archFrameInnerIsRound, innerClassName)}
         style={path ? { clipPath: `url(#${clipId})` } : undefined}
       >
         {children}
       </div>
 
-      {outlined && variant === 'round' ? (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -inset-3 rounded-t-[9999px] border border-b-0 border-brass/70 sm:-inset-4"
-        />
-      ) : null}
+      {outlined && variant === 'round' ? <div aria-hidden className={styles.archFrameRoundOutline} /> : null}
     </div>
   );
 }
@@ -106,8 +93,8 @@ export interface ArchDividerProps {
 export function ArchDivider({ className, count = 7 }: ArchDividerProps) {
   const width = count * 28;
   return (
-    <div aria-hidden className={cn('flex items-center gap-4 text-brass', className)}>
-      <span className="h-px flex-1 bg-current opacity-40" />
+    <div aria-hidden className={cn(styles.archFrameDivider, className)}>
+      <span className={styles.archFrameDividerLine} />
       <svg width={width} height="22" viewBox={`0 0 ${width} 22`} fill="none" stroke="currentColor" strokeWidth="1">
         {Array.from({ length: count }, (_, i) => {
           const x = i * 28 + 4;
@@ -123,7 +110,7 @@ export function ArchDivider({ className, count = 7 }: ArchDividerProps) {
           );
         })}
       </svg>
-      <span className="h-px flex-1 bg-current opacity-40" />
+      <span className={styles.archFrameDividerLine} />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { Icon } from '@/components/ui/Icon';
 import { formatPrice } from '@/lib/currency';
 import { cn, format } from '@/lib/utils';
 import type { Locale } from '@/types';
+import styles from './PriceComparison.module.scss';
 
 export interface PriceComparisonLabels {
   directLabel: string;
@@ -50,37 +51,35 @@ export function PriceComparison({
   const saving = Math.max(0, otaPrice - directPrice);
 
   return (
-    <div className={cn('overflow-hidden rounded-xl border border-line bg-surface', className)} suppressHydrationWarning>
-      {caption ? <p className="border-b border-line px-6 py-3 text-sm text-ink-soft">{caption}</p> : null}
-      <div className="grid grid-cols-2">
-        <div className="border-e border-line p-6">
-          <p className="text-sm text-ink-soft">{labels.otaLabel}</p>
-          <p className="mt-2 font-heading text-3xl text-ink-soft line-through decoration-1">
-            {formatPrice(otaPrice, currency, locale)}
-          </p>
-          <p className="mt-1 text-xs text-ink-soft">{labels.perNight}</p>
+    <div className={cn(styles.priceComparison, className)} suppressHydrationWarning>
+      {caption ? <p className={styles.priceComparisonCaption}>{caption}</p> : null}
+      <div className={styles.priceComparisonColumns}>
+        <div className={styles.priceComparisonOta}>
+          <p className={styles.priceComparisonOtaLabel}>{labels.otaLabel}</p>
+          <p className={styles.priceComparisonOtaPrice}>{formatPrice(otaPrice, currency, locale)}</p>
+          <p className={styles.priceComparisonPerNight}>{labels.perNight}</p>
         </div>
-        <div className="relative bg-accent/[0.07] p-6">
-          <p className="flex items-center gap-2 text-sm font-medium text-accent-text">
+        <div className={styles.priceComparisonDirect}>
+          <p className={styles.priceComparisonDirectLabel}>
             <Icon name="sparkle" size={16} />
             {labels.directLabel}
           </p>
-          <p className="mt-2 font-heading text-4xl font-semibold">{formatPrice(directPrice, currency, locale)}</p>
-          <p className="mt-1 text-xs text-ink-soft">{labels.perNight}</p>
+          <p className={styles.priceComparisonDirectPrice}>{formatPrice(directPrice, currency, locale)}</p>
+          <p className={styles.priceComparisonPerNight}>{labels.perNight}</p>
         </div>
       </div>
       {saving > 0 ? (
-        <p className="bg-ink px-6 py-3 text-center text-sm font-medium text-canvas">
+        <p className={styles.priceComparisonSaving}>
           {format(labels.youSave, { amount: formatPrice(saving, currency, locale) })}
         </p>
       ) : null}
       {perks.length > 0 ? (
-        <div className="px-6 py-5">
-          <p className="text-xs uppercase tracking-[0.2em] text-ink-soft">{labels.includedDirect}</p>
-          <ul className="mt-3 space-y-2">
+        <div className={styles.priceComparisonPerks}>
+          <p className={styles.priceComparisonPerksTitle}>{labels.includedDirect}</p>
+          <ul className={styles.priceComparisonPerksList}>
             {perks.map((perk) => (
-              <li key={perk} className="flex items-center gap-3 text-sm">
-                <Icon name="check" size={16} className="text-olive" />
+              <li key={perk} className={styles.priceComparisonPerksItem}>
+                <Icon name="check" size={16} className={styles.priceComparisonPerksIcon} />
                 {perk}
               </li>
             ))}

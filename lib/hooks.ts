@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useSyncExternalStore, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 
 const never = () => () => undefined;
 
@@ -65,6 +65,42 @@ export function useScrolled(threshold = 24): boolean {
     () => window.scrollY > threshold,
     () => false,
   );
+}
+
+/**
+ * Keeps an element on the page while its closing animation plays.
+ * Use `mounted` to render it and `closing` to style it.
+ */
+export function usePresence(open: boolean, ms = 400): { mounted: boolean; closing: boolean } {
+  const [wasOpen, setWasOpen] = useState(open);
+  const [leaving, setLeaving] = useState(false);
+  if (wasOpen !== open) {
+    setWasOpen(open);
+    setLeaving(!open);
+  }
+  useEffect(() => {
+    if (!leaving) return;
+    const timer = window.setTimeout(() => setLeaving(false), ms);
+    return () => window.clearTimeout(timer);
+  }, [leaving, ms]);
+  return { mounted: open || leaving, closing: !open };
+}
+
+/** True while the guest scrolls down past `after` pixels; false on the way up. */
+export function useHiddenOnScroll(after = 480): boolean {
+  const [hidden, setHidden] = useState(false);
+  const last = useRef(0);
+  useEffect(
+    () =>
+      onScroll(() => {
+        const y = window.scrollY;
+        if (Math.abs(y - last.current) < 5) return;
+        setHidden(y > last.current && y > after);
+        last.current = y;
+      }),
+    [after],
+  );
+  return hidden;
 }
 
 /** Reads the document direction (set on <html dir>). */

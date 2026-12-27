@@ -1,0 +1,115 @@
+@use 'abstracts' as *;
+
+.currencySwitcherOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+}
+
+.currencySwitcherOption {
+  @include text(sm);
+  min-height: space(11);
+  border-radius: radius(full);
+  border-width: 1px;
+  padding-inline: space(4);
+  padding-block: space(2);
+  @include transition((color, background-color, border-color), 150ms);
+}
+
+.currencySwitcherOptionIsActive {
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+  border-color: currentColor;
+  font-weight: 500;
+}
+
+.currencySwitcherOptionIsIdle {
+  border-color: color-mix(in srgb, currentColor 25%, transparent);
+  opacity: 0.7;
+
+  @include on-hover {
+    opacity: 1;
+  }
+}
+
+.currencySwitcher {
+  position: relative;
+}
+
+.currencySwitcherTrigger {
+  @include text(sm);
+  display: flex;
+  height: space(11);
+  align-items: center;
+  gap: space(1);
+  border-radius: radius(full);
+  padding-inline: space(3);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+.currencySwitcherIcon {
+  @include transition(transform, 150ms);
+}
+
+.currencySwitcherIconIsOpen {
+  transform: rotate(180deg);
+}
+
+.currencySwitcherList {
+  position: absolute;
+  inset-inline-end: 0px;
+  z-index: z(header);
+  min-width: space(36);
+  overflow: hidden;
+  border-radius: radius(lg);
+  border-width: 1px;
+  border-color: color(line);
+  background-color: color(surface);
+  padding-block: space(2);
+  color: color(ink);
+  box-shadow: shadow(xl);
+  @include enter(drop-in, 300ms) {
+    opacity: 0;
+  }
+}
+
+.currencySwitcherListIsAbove {
+  inset-block-end: 100%;
+  margin-block-end: space(2);
+}
+
+.currencySwitcherListIsBelow {
+  inset-block-start: 100%;
+  margin-block-start: space(2);
+}
+
+.currencySwitcherItem {
+  @include text(sm);
+  display: flex;
+  min-height: space(11);
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+  padding-inline: space(4);
+  padding-block: space(2.5);
+  @include transition((color, background-color, border-color), 150ms);
+
+  @include on-hover {
+    background-color: color(ink, 0.05);
+  }
+}
+
+.currencySwitcherItemIsActive {
+  font-weight: 500;
+  color: color(accent-text);
+}
+
+.currencySwitcherSymbol {
+  color: color(ink-soft);
+}

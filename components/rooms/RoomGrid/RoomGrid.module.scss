@@ -1,0 +1,29 @@
+@use 'abstracts' as *;
+
+.roomGridList {
+  display: grid;
+  column-gap: space(8);
+  row-gap: space(16);
+
+  @include from(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.roomGridListIsWide {
+  @include from(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.roomGridItemIsLow {
+  @include from(lg) {
+    margin-block-start: space(20);
+  }
+}
+
+.roomGridItemIsLower {
+  @include from(sm) {
+    margin-block-start: space(24);
+  }
+}

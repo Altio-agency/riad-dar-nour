@@ -79,13 +79,6 @@ export const photos = {
     'Una piscina con palmeras y edificios blancos al anochecer',
     'مسبح مع نخيل ومبانٍ بيضاء عند الغسق',
   ),
-  salon: photo(
-    'salon',
-    'A sitting room with leather sofas, a wooden table and large windows',
-    'Un salon avec canapés en cuir, table en bois et grandes fenêtres',
-    'Una sala con sofás de cuero, mesa de madera y grandes ventanas',
-    'غرفة جلوس بأرائك جلدية وطاولة خشبية ونوافذ كبيرة',
-  ),
   hammam: photo(
     'hammam',
     'Hands pouring massage oil',

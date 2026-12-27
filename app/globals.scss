@@ -1,0 +1,81 @@
+@use 'abstracts' as *;
+@use 'base/reset';
+
+:root {
+  --font-heading: var(--font-heading-face);
+  --font-heading-italic: var(--font-heading-italic-face);
+  --font-heading-italic-fallback: var(--font-heading-fallback);
+  --font-body: var(--font-body-face);
+  --header-h: 5rem;
+  // Side panels and the menu open from the end of the line.
+  --from-end: 100%;
+  --menu-corner: 100% 0%;
+}
+
+html[lang='ar'] {
+  --font-heading: var(--font-arabic-face);
+  --font-heading-italic: var(--font-arabic-face);
+  --font-body: var(--font-arabic-face);
+  --from-end: -100%;
+  --menu-corner: 0% 0%;
+}
+
+html {
+  scroll-padding-block-start: var(--header-h);
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100vh;
+  font-family: font(body);
+  line-height: 1.5;
+  color: color(ink);
+  text-rendering: optimizelegibility;
+  background-color: color(canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: font(heading);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+// Arabic script needs more vertical room and no negative tracking.
+html[lang='ar'] {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+}
+
+::selection {
+  background: color(accent, 0.25);
+}
+
+:focus-visible {
+  outline: 2px solid color(accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}

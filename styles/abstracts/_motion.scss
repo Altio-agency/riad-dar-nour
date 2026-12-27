@@ -1,0 +1,89 @@
+@use 'sass:list';
+@use 'sass:map';
+
+// The reduced-motion switch: nothing below moves for guests who prefer less motion.
+
+$eases: (
+  calm: cubic-bezier(0.22, 1, 0.36, 1),
+  even: cubic-bezier(0.4, 0, 0.2, 1),
+);
+
+@mixin transition($properties, $time: 150ms, $ease: even) {
+  $all: ();
+
+  @each $property in $properties {
+    $all: list.append($all, $property $time map.get($eases, $ease), $separator: comma);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: $all;
+  }
+}
+
+/// Plays once, when the element appears.
+@mixin enter($name, $time: 600ms, $delay: 0ms) {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: #{$name} $time map.get($eases, calm) $delay backwards;
+  }
+
+  @keyframes #{$name} {
+    from {
+      @content;
+    }
+  }
+}
+
+/// Plays when the element appears, and backwards while it has data-closing.
+@mixin presence($name, $time: 400ms) {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: #{$name}-in $time map.get($eases, calm) backwards;
+
+    &[data-closing] {
+      animation: #{$name}-out $time map.get($eases, calm) forwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-closing] {
+      visibility: hidden;
+    }
+  }
+
+  @keyframes #{$name}-in {
+    from {
+      @content;
+    }
+  }
+
+  @keyframes #{$name}-out {
+    to {
+      @content;
+    }
+  }
+}
+
+/// Endless, slow movement.
+@mixin loop($name, $time, $ease: ease-in-out) {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: #{$name} $time $ease infinite;
+  }
+
+  @keyframes #{$name} {
+    @content;
+  }
+}
+
+/// Follows the scroll position. Skipped by browsers that cannot do it.
+@mixin on-scroll($name, $timeline, $range) {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: #{$name} linear both;
+      animation-timeline: $timeline;
+      animation-range: $range;
+    }
+  }
+
+  @keyframes #{$name} {
+    @content;
+  }
+}

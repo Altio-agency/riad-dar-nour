@@ -1,11 +1,11 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useId, useRef, useState } from 'react';
 import { useDismiss } from '@/lib/hooks';
 import { cn, format } from '@/lib/utils';
 import type { GuestCount } from '@/types';
 import { Icon } from '../Icon';
+import styles from './GuestSelector.module.scss';
 
 export interface GuestSelectorLabels {
   guests: string;
@@ -65,7 +65,6 @@ export function GuestSelector({
   const ref = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
   useDismiss(ref, close, open);
-  const reduce = useReducedMotion();
   const id = useId();
 
   const update = (next: GuestCount) => {
@@ -79,94 +78,87 @@ export function GuestSelector({
   ];
 
   return (
-    <div ref={ref} className={cn('relative', className)}>
+    <div ref={ref} className={cn(styles.guestSelector, className)}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={`${id}-panel`}
         className={cn(
-          'flex w-full items-center gap-3 text-start text-ink',
-          variant === 'bar'
-            ? 'rounded-lg px-4 py-3 transition-colors hover:bg-ink/5'
-            : 'rounded-md border border-field-line bg-surface px-4 py-2.5 transition-colors hover:border-ink/40',
+          styles.guestSelectorTrigger,
+          variant === 'bar' ? styles.guestSelectorTriggerIsBar : styles.guestSelectorTriggerIsField,
         )}
       >
-        {variant === 'bar' ? <Icon name="users" className="hidden text-accent-text sm:block" /> : null}
-        <span className="flex flex-1 flex-col items-start">
+        {variant === 'bar' ? <Icon name="users" className={styles.guestSelectorIcon} /> : null}
+        <span className={styles.guestSelectorText}>
           <span
             className={cn(
-              variant === 'bar' ? 'text-[0.7rem] font-medium uppercase tracking-[0.18em]' : 'text-xs',
-              'text-ink-soft',
+              variant === 'bar' ? styles.guestSelectorLabelIsBar : styles.guestSelectorLabelIsField,
+              styles.guestSelectorLabel,
             )}
           >
             {labels.guests}
           </span>
-          <span className={cn('text-base', variant === 'bar' && 'mt-1')}>{guestSummary(guests, labels)}</span>
+          <span className={cn(styles.guestSelectorSummary, variant === 'bar' && styles.guestSelectorSummaryIsBar)}>
+            {guestSummary(guests, labels)}
+          </span>
         </span>
-        <Icon name="chevronDown" size={16} className={cn('transition-transform', open && 'rotate-180')} />
+        <Icon
+          name="chevronDown"
+          size={16}
+          className={cn(styles.guestSelectorChevron, open && styles.guestSelectorChevronIsOpen)}
+        />
       </button>
-
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            id={`${id}-panel`}
-            initial={reduce ? false : { opacity: 0, y: placement === 'top' ? 8 : -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0, y: placement === 'top' ? 8 : -8 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className={cn(
-              'absolute end-0 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-5 text-ink shadow-2xl',
-              placement === 'top' ? 'bottom-full mb-3' : 'top-full mt-3',
-            )}
-          >
-            <ul className="space-y-5">
-              {rows.map((row) => (
-                <li key={row.key} className="flex items-center justify-between gap-4">
-                  <div>
-                    <p id={`${id}-${row.key}`} className="font-medium">
-                      {row.label}
-                    </p>
-                    <p className="text-sm text-ink-soft">{row.hint}</p>
-                  </div>
-                  <div className="flex items-center gap-3" role="group" aria-labelledby={`${id}-${row.key}`}>
-                    <button
-                      type="button"
-                      onClick={() => update({ ...guests, [row.key]: Math.max(row.min, guests[row.key] - 1) })}
-                      disabled={guests[row.key] <= row.min}
-                      className="grid h-11 w-11 place-items-center rounded-full border border-line transition-colors hover:border-ink disabled:opacity-30"
-                      aria-label={`${labels.decrease} — ${row.label}`}
-                    >
-                      <Icon name="minus" size={16} />
-                    </button>
-                    <span className="w-6 text-center tabular-nums" aria-live="polite">
-                      {guests[row.key]}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => update({ ...guests, [row.key]: Math.min(row.max, guests[row.key] + 1) })}
-                      disabled={guests[row.key] >= row.max}
-                      className="grid h-11 w-11 place-items-center rounded-full border border-line transition-colors hover:border-ink disabled:opacity-30"
-                      aria-label={`${labels.increase} — ${row.label}`}
-                    >
-                      <Icon name="plus" size={16} />
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-5 flex justify-end border-t border-line pt-4">
-              <button
-                type="button"
-                onClick={close}
-                className="rounded-full bg-ink min-h-11 px-5 py-2 text-sm font-medium text-canvas transition-colors hover:bg-ink/90"
-              >
-                {labels.done}
-              </button>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {open ? (
+        <div
+          id={`${id}-panel`}
+          className={cn(
+            styles.guestSelectorPopover,
+            placement === 'top' ? styles.guestSelectorPopoverIsAbove : styles.guestSelectorPopoverIsBelow,
+          )}
+        >
+          <ul className={styles.guestSelectorList}>
+            {rows.map((row) => (
+              <li key={row.key} className={styles.guestSelectorRow}>
+                <div>
+                  <p id={`${id}-${row.key}`} className={styles.guestSelectorRowTitle}>
+                    {row.label}
+                  </p>
+                  <p className={styles.guestSelectorHint}>{row.hint}</p>
+                </div>
+                <div className={styles.guestSelectorStepper} role="group" aria-labelledby={`${id}-${row.key}`}>
+                  <button
+                    type="button"
+                    onClick={() => update({ ...guests, [row.key]: Math.max(row.min, guests[row.key] - 1) })}
+                    disabled={guests[row.key] <= row.min}
+                    className={styles.guestSelectorStepperButton}
+                    aria-label={`${labels.decrease} — ${row.label}`}
+                  >
+                    <Icon name="minus" size={16} />
+                  </button>
+                  <span className={styles.guestSelectorStepperValue} aria-live="polite">
+                    {guests[row.key]}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => update({ ...guests, [row.key]: Math.min(row.max, guests[row.key] + 1) })}
+                    disabled={guests[row.key] >= row.max}
+                    className={styles.guestSelectorStepperButton}
+                    aria-label={`${labels.increase} — ${row.label}`}
+                  >
+                    <Icon name="plus" size={16} />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.guestSelectorFooter}>
+            <button type="button" onClick={close} className={styles.guestSelectorDoneButton}>
+              {labels.done}
+            </button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

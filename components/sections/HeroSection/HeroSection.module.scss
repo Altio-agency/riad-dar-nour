@@ -1,0 +1,237 @@
+@use 'abstracts' as *;
+
+.heroSectionVideo {
+  position: absolute;
+  inset: 0px;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.heroSectionPhoto {
+  object-fit: cover;
+}
+
+.heroSection {
+  position: relative;
+  height: 100svh;
+  background-color: color(indigo);
+
+  // Extra height gives the scroll effect room. Still photo everywhere else.
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      height: 175svh;
+    }
+  }
+}
+
+.heroSectionStage {
+  position: sticky;
+  inset-block-start: 0px;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.heroSectionStreet {
+  position: absolute;
+  inset: 0px;
+  color: color(brass);
+}
+
+.heroSectionStreetGlow {
+  position: absolute;
+  inset: 0px;
+  background-image: radial-gradient(70% 60% at 50% 100%, color(glow, 0.18), transparent 70%);
+}
+
+.heroSectionArch {
+  position: absolute;
+  inset: 0px;
+  --hero-side: 7%;
+  --hero-round: 43vw;
+
+  @include on-scroll(hero-arch, scroll(root), 0 56svh) {
+    from {
+      clip-path: inset(13% var(--hero-side) 0% var(--hero-side) round var(--hero-round) var(--hero-round) 0 0);
+    }
+
+    to {
+      clip-path: inset(0% 0% 0% 0% round 0 0 0 0);
+    }
+  }
+
+  @include from(md) {
+    --hero-side: 24%;
+    --hero-round: 26vw;
+  }
+}
+
+.heroSectionZoom {
+  position: absolute;
+  inset: 0px;
+
+  @include on-scroll(hero-zoom, scroll(root), 0 75svh) {
+    from {
+      transform: scale(1.18);
+    }
+  }
+}
+
+.heroSectionShade {
+  position: absolute;
+  inset: 0px;
+  background-image: linear-gradient(to top, color(overlay, 0.85), color(overlay, 0.25), color(overlay, 0.3));
+}
+
+.heroSectionText {
+  position: relative;
+  z-index: z(raised);
+  margin-inline: auto;
+  display: flex;
+  height: 100%;
+  max-width: 110rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-inline: space(5);
+  padding-block-end: space(28);
+  color: color(sand);
+  text-shadow: 0 2px 30px rgb(0 0 0/0.35);
+
+  @include on-scroll(hero-text, scroll(root), 0 45svh) {
+    to {
+      transform: translateY(-18%);
+    }
+  }
+
+  @include from(sm) {
+    padding-inline: space(8);
+  }
+
+  @include from(md) {
+    padding-block-end: space(44);
+  }
+
+  @include from(lg) {
+    padding-inline: space(12);
+  }
+}
+
+.heroSectionEyebrow {
+  @include eyebrow;
+  margin-block-end: space(5);
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  color: color(brass);
+  @include enter(hero-enter, 900ms, 100ms) {
+    transform: translateY(20px);
+  }
+}
+
+.heroSectionEyebrowLine {
+  height: 1px;
+  width: space(10);
+  background-color: currentColor;
+}
+
+.heroSectionTitle {
+  @include display(xl);
+  max-width: 64rem;
+  @include enter(hero-enter, 900ms, 100ms) {
+    transform: translateY(20px);
+  }
+}
+
+.heroSectionSubtitle {
+  @include text(lg);
+  margin-block-start: space(6);
+  max-width: 36rem;
+  line-height: 1.625;
+  color: color(sand, 0.85);
+  @include enter(hero-enter, 900ms, 100ms) {
+    transform: translateY(20px);
+  }
+
+  @include from(md) {
+    @include text(xl);
+  }
+}
+
+.heroSectionBooking {
+  position: absolute;
+  inset-inline: 0px;
+  inset-block-end: space(6);
+  z-index: z(floating);
+  margin-inline: auto;
+  max-width: 64rem;
+  padding-inline: space(5);
+
+  @include from(sm) {
+    padding-inline: space(8);
+  }
+
+  @include from(md) {
+    inset-block-end: space(10);
+  }
+}
+
+.heroSectionHint {
+  @include text(xs);
+  pointer-events: none;
+  position: absolute;
+  inset-inline-end: space(6);
+  inset-block-start: 50%;
+  z-index: z(raised);
+  display: none;
+  transform: translateY(-50%);
+  flex-direction: column;
+  align-items: center;
+  gap: space(4);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: color(sand, 0.7);
+
+  @include from(lg) {
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        display: flex;
+      }
+    }
+  }
+
+  @include on-scroll(hero-hint, scroll(root), 0 12svh) {
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+.heroSectionHintText {
+  writing-mode: vertical-rl;
+}
+
+.heroSectionHintTrack {
+  position: relative;
+  height: space(16);
+  width: 1px;
+  overflow: hidden;
+  background-color: color(sand, 0.2);
+}
+
+.heroSectionHintLine {
+  position: absolute;
+  inset-inline: 0px;
+  inset-block-start: 0px;
+  height: 50%;
+  background-color: color(brass);
+
+  @include loop(hero-line, 2400ms) {
+    from {
+      transform: translateY(-100%);
+    }
+
+    to {
+      transform: translateY(200%);
+    }
+  }
+}

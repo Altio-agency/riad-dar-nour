@@ -25,6 +25,7 @@ import { lightboxLabels, roomCardLabels } from '@/lib/labels';
 import { routes } from '@/lib/routes';
 import { pageMetadata } from '@/lib/seo';
 import { resolve } from '@/lib/utils';
+import styles from './page.module.scss';
 
 export const generateMetadata = pageMetadata('home', { absoluteTitle: true });
 
@@ -51,25 +52,20 @@ export default async function HomePage({ params }: LocaleParams) {
         scrollHint={heroCopy.scrollHint}
         booking={
           <>
-            <BookingBar
-              className="hidden md:flex"
-              locale={locale}
-              labels={ui.booking}
-              maxAdults={siteConfig.booking.maxAdults}
-              maxChildren={siteConfig.booking.maxChildren}
-              minNights={siteConfig.booking.minNights}
-            />
-            <BookButton
-              className="md:hidden"
-              variant="light"
-              shape="arch"
-              size="lg"
-              fullWidth
-              icon="calendar"
-              iconPosition="start"
-            >
-              {ui.booking.checkAvailability}
-            </BookButton>
+            <div className={styles.homePageBar}>
+              <BookingBar
+                locale={locale}
+                labels={ui.booking}
+                maxAdults={siteConfig.booking.maxAdults}
+                maxChildren={siteConfig.booking.maxChildren}
+                minNights={siteConfig.booking.minNights}
+              />
+            </div>
+            <div className={styles.homePageButton}>
+              <BookButton variant="light" shape="arch" size="lg" fullWidth icon="calendar" iconPosition="start">
+                {ui.booking.checkAvailability}
+              </BookButton>
+            </div>
           </>
         }
       />

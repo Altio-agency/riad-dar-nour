@@ -1,0 +1,10 @@
+@use 'abstracts' as *;
+
+.roomsPageSection {
+  @include plaster;
+  padding-block: space(20);
+
+  @include from(md) {
+    padding-block: space(28);
+  }
+}

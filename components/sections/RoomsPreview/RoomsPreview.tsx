@@ -5,6 +5,7 @@ import { SectionTitle } from '@/components/ui/SectionTitle';
 import { roomCardLabels, type RoomCardLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
 import type { Locale, RoomData } from '@/types';
+import styles from './RoomsPreview.module.scss';
 
 export interface RoomsPreviewProps {
   eyebrow?: string;
@@ -29,12 +30,12 @@ export function RoomsPreview({
   className,
 }: RoomsPreviewProps) {
   return (
-    <section className={cn('plaster plaster-alt py-24 md:py-36', className)}>
+    <section className={cn(styles.roomsPreview, className)}>
       <Container>
-        <div className="mb-16 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className={styles.roomsPreviewTop}>
           <SectionTitle eyebrow={eyebrow} title={title} intro={intro} />
           {cta ? (
-            <Button href={cta.href} variant="outline" icon="arrow" className="shrink-0 self-start md:self-auto">
+            <Button href={cta.href} variant="outline" icon="arrow" className={styles.roomsPreviewTopAction}>
               {cta.label}
             </Button>
           ) : null}

@@ -1,0 +1,173 @@
+@use 'abstracts' as *;
+
+.storySection {
+  @include plaster;
+  @include mashrabiya-light;
+  overflow: hidden;
+  padding-block: space(24);
+
+  @include from(md) {
+    padding-block: space(36);
+  }
+}
+
+.storySectionIsAlt {
+  background-color: color(surface-alt);
+}
+
+.storySectionPattern {
+  color: color(ink);
+}
+
+.storySectionInner {
+  position: relative;
+}
+
+.storySectionGrid {
+  display: grid;
+  align-items: center;
+  gap: space(16);
+
+  @include from(lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: space(12);
+  }
+}
+
+.storySectionPictures {
+  position: relative;
+
+  @include from(lg) {
+    grid-column: span 6 / span 6;
+  }
+}
+
+.storySectionPicturesIsLast {
+  @include from(lg) {
+    order: 9999;
+  }
+}
+
+.storySectionPictureMain {
+  position: relative;
+  margin-inline-start: 0px;
+  width: 82%;
+
+  @include from(lg) {
+    width: 78%;
+  }
+}
+
+.storySectionPictureSmall {
+  position: absolute;
+  inset-block-end: space(-10);
+  inset-inline-end: 0px;
+  width: 46%;
+  border-width: 6px;
+  border-color: color(canvas);
+  box-shadow: shadow(2xl);
+
+  @include from(lg) {
+    inset-block-end: space(-16);
+  }
+}
+
+.storySectionText {
+  @include from(lg) {
+    grid-column: span 6 / span 6;
+  }
+}
+
+.storySectionTextIsReversed {
+  @include from(lg) {
+    padding-inline-end: space(12);
+  }
+}
+
+.storySectionTextIsRegular {
+  @include from(lg) {
+    padding-inline-start: space(12);
+  }
+}
+
+.storySectionEyebrow {
+  @include eyebrow;
+  margin-block-end: space(5);
+  display: flex;
+  align-items: center;
+  gap: space(3);
+}
+
+.storySectionEyebrowLine {
+  height: 1px;
+  width: space(8);
+  background-color: currentColor;
+  opacity: 0.6;
+}
+
+.storySectionTitle {
+  @include display(md);
+}
+
+.storySectionParagraphs {
+  @include text(lg);
+  margin-block-start: space(8);
+  line-height: 1.625;
+  color: color(ink-soft);
+  @include stack(space(6));
+}
+
+.storySectionFirstParagraph {
+  &::first-letter {
+    @include text(7xl);
+    float: inline-start;
+    margin-inline-end: space(3);
+    font-family: font(heading);
+    line-height: 0.8;
+    color: color(accent-text);
+  }
+}
+
+.storySectionSignature {
+  @include text(2xl);
+  margin-block-start: space(8);
+  font-family: font(heading-italic);
+  font-style: italic;
+  color: color(ink);
+}
+
+.storySectionStats {
+  margin-block-start: space(12);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: space(6);
+  border-block-start-width: 1px;
+  border-color: color(line);
+  padding-block-start: space(8);
+}
+
+.storySectionStat {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.storySectionStatLabel {
+  @include text(sm);
+  margin-block-start: space(1);
+  line-height: 1.375;
+  color: color(ink-soft);
+}
+
+.storySectionStatValue {
+  @include text(4xl);
+  font-family: font(heading);
+  color: color(accent-text);
+
+  @include from(md) {
+    @include text(5xl);
+  }
+}
+
+.storySectionAction {
+  margin-block-start: space(10);
+}

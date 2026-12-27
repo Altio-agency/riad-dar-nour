@@ -1,18 +1,17 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
 import { useMemo, useState } from 'react';
 import { RoomCard } from '@/components/rooms/RoomCard';
 import { RoomFilters, type RoomFilterState, type RoomFiltersLabels } from '@/components/rooms/RoomFilters';
 import type { RoomCardLabels } from '@/lib/labels';
-import { roomCardLabels } from '@/lib/labels';
 import { cn } from '@/lib/utils';
 import type { BedType, Locale, RoomData, RoomView } from '@/types';
+import styles from './RoomsExplorer.module.scss';
 
 export interface RoomsExplorerProps {
   rooms?: RoomData[];
   locale?: Locale;
-  cardLabels?: RoomCardLabels;
+  cardLabels: RoomCardLabels;
   filterLabels?: RoomFiltersLabels;
   noResultsLabel?: string;
   className?: string;
@@ -24,7 +23,7 @@ const arches = ['round', 'pointed', 'horseshoe'] as const;
 export function RoomsExplorer({
   rooms = [],
   locale = 'en',
-  cardLabels = roomCardLabels(),
+  cardLabels,
   filterLabels,
   noResultsLabel = 'No room matches these filters.',
   className,
@@ -71,32 +70,16 @@ export function RoomsExplorer({
         labels={filterLabels}
       />
 
-      <motion.ul layout className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {results.map((room, i) => (
-            <motion.li
-              key={room.slug}
-              layout
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className={cn(i % 3 === 1 && 'lg:mt-20')}
-            >
-              <RoomCard
-                room={room}
-                locale={locale}
-                labels={cardLabels}
-                arch={arches[i % arches.length]}
-                priority={i < 3}
-              />
-            </motion.li>
-          ))}
-        </AnimatePresence>
-      </motion.ul>
+      <ul className={styles.roomsExplorerList}>
+        {results.map((room, i) => (
+          <li key={room.slug} className={cn(styles.roomsExplorerItem, i % 3 === 1 && styles.roomsExplorerItemIsLow)}>
+            <RoomCard room={room} locale={locale} labels={cardLabels} arch={arches[i % arches.length]} />
+          </li>
+        ))}
+      </ul>
 
       {results.length === 0 ? (
-        <p className="mx-auto mt-6 max-w-md text-center text-lg text-ink-soft" role="status">
+        <p className={styles.roomsExplorerEmpty} role="status">
           {noResultsLabel}
         </p>
       ) : null}

@@ -1,0 +1,173 @@
+@use 'abstracts' as *;
+
+.experiencesSectionCard {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.experiencesSectionCardPhoto {
+  object-fit: cover;
+  @include transition(transform, 1600ms, calm);
+
+  @include on-hover('.experiencesSectionCard') {
+    transform: scale(1.05);
+  }
+}
+
+.experiencesSectionCardShade {
+  position: absolute;
+  inset: 0px;
+  background-image: linear-gradient(to top, color(overlay, 0.6), transparent, transparent);
+}
+
+.experiencesSectionCardBadge {
+  position: absolute;
+  inset-inline-start: space(4);
+  inset-block-start: 33.333333%;
+}
+
+.experiencesSectionCardBody {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  padding-block-start: space(6);
+}
+
+.experiencesSectionCardTitle {
+  @include text(3xl);
+  font-family: font(heading);
+  line-height: 1.25;
+}
+
+.experiencesSectionCardSummary {
+  margin-block-start: space(3);
+  flex: 1 1 0%;
+  line-height: 1.625;
+  color: color(ink-soft);
+}
+
+.experiencesSectionCardMeta {
+  @include text(sm);
+  margin-block-start: space(5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+  border-block-start-width: 1px;
+  border-color: color(line);
+  padding-block-start: space(4);
+}
+
+.experiencesSectionCardDuration {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  color: color(ink-soft);
+}
+
+.experiencesSectionCardMuted {
+  color: color(ink-soft);
+}
+
+.experiencesSectionCardPrice {
+  font-weight: 500;
+}
+
+.experiencesSectionCardIncluded {
+  font-weight: 500;
+  color: color(olive);
+}
+
+.experiencesSectionCardAction {
+  margin-block-start: space(4);
+  align-self: flex-start;
+}
+
+.experiencesSection {
+  @include plaster;
+  overflow: hidden;
+  padding-block: space(24);
+
+  @include from(md) {
+    padding-block: space(36);
+  }
+}
+
+.experiencesSectionTop {
+  margin-block-end: space(14);
+  display: flex;
+  flex-direction: column;
+  gap: space(8);
+
+  @include from(md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.experiencesSectionTopAction {
+  flex-shrink: 0;
+  align-self: flex-start;
+
+  @include from(md) {
+    align-self: auto;
+  }
+}
+
+.experiencesSectionScroller {
+  @include hide-scrollbar;
+  display: flex;
+  scroll-snap-type: x mandatory;
+  gap: space(6);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-inline: space(5);
+  scroll-padding-inline: space(5);
+  padding-block-end: space(4);
+
+  @include from(sm) {
+    padding-inline: space(8);
+    scroll-padding-inline: space(8);
+  }
+
+  @include from(lg) {
+    padding-inline: max(space(12), calc((100vw - space(336)) / 2 + space(12)));
+    scroll-padding-inline: max(space(12), calc((100vw - space(336)) / 2 + space(12)));
+  }
+}
+
+.experiencesSectionScrollerItem {
+  width: 78vw;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+
+  @include from(sm) {
+    width: 44vw;
+  }
+
+  @include from(lg) {
+    width: space(96);
+  }
+}
+
+.experiencesSectionList {
+  display: grid;
+  column-gap: space(8);
+  row-gap: space(16);
+
+  @include from(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include from(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.experiencesSectionItemIsLow {
+  @include from(lg) {
+    margin-block-start: space(16);
+  }
+}
