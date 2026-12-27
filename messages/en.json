@@ -40,7 +40,8 @@
     "subscribeError": "Please enter a valid email address.",
     "openMap": "Open in Maps",
     "rights": "All rights reserved.",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "newsletterFailed": "We could not save your address. Please try again later."
   },
   "booking": {
     "checkIn": "Check-in",
@@ -75,10 +76,9 @@
     "message": "Anything we should know?",
     "messagePlaceholder": "Arrival time, celebrations, dietary wishes…",
     "submit": "Send enquiry",
-    "submitWhatsApp": "Send & continue on WhatsApp",
     "sending": "Sending…",
     "success": "Thank you. Your enquiry has reached us and we will be in touch very soon.",
-    "error": "We could not send your enquiry. Please message us on WhatsApp or write to us directly.",
+    "error": "We could not send your enquiry. Please write to us directly.",
     "required": "This field is required.",
     "invalidEmail": "Please enter a valid email address.",
     "invalidDates": "Please choose your check-in and check-out dates.",
@@ -97,7 +97,15 @@
     "directLabel": "Our website",
     "otaLabel": "Booking platforms",
     "youSave": "You save {amount} per night",
-    "includedDirect": "Only when you book direct"
+    "includedDirect": "Only when you book direct",
+    "readyTitle": "One more step",
+    "readyText": "Your message is ready but has not been sent yet. Choose how to send it.",
+    "sendWhatsApp": "Send on WhatsApp",
+    "sendEmail": "Send by email",
+    "offerLabel": "Offer",
+    "removeOffer": "Remove offer",
+    "demoText": "This is a demo website, so your enquiry was not sent or saved.",
+    "minNights": "Minimum {count} nights"
   },
   "rooms": {
     "filterTitle": "Find your room",
@@ -177,7 +185,8 @@
       "booking": "Booking.com"
     },
     "previous": "Previous review",
-    "next": "Next review"
+    "next": "Next review",
+    "sample": "Sample reviews written for this demo. They are not from real guests."
   },
   "offers": {
     "validUntil": "Valid until {date}",
@@ -215,7 +224,8 @@
     "step": "Step {index}",
     "openMap": "Open in Google Maps",
     "callUs": "Lost? Call us — we will come and find you",
-    "loadMap": "Show interactive map"
+    "loadMap": "Show interactive map",
+    "samplePhotos": "Sample photos: they do not show the real route."
   },
   "contact": {
     "address": "Address",
@@ -231,5 +241,8 @@
     "title": "This alley leads nowhere",
     "text": "Even locals get lost in the medina. Let us walk you back to the courtyard.",
     "cta": "Return home"
+  },
+  "demo": {
+    "notice": "Demo website: Riad Dar Nour is a fictional property. Contact details, prices and reviews are examples."
   }
 }

@@ -52,6 +52,7 @@ export default async function LocationPage({ params }: LocaleParams) {
         labels={ui.directions}
         mapUrl={siteConfig.map.directionsUrl}
         phone={siteConfig.contact.phone}
+        samplePhotos={siteConfig.demo}
       />
 
       <FaqSection

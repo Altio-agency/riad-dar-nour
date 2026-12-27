@@ -16,6 +16,8 @@ export interface WalkingDirectionsProps {
   labels?: DirectionLabels;
   mapUrl?: string;
   phone?: string;
+  /** The photos do not show the real route yet. */
+  samplePhotos?: boolean;
   id?: string;
   className?: string;
 }
@@ -32,6 +34,7 @@ export function WalkingDirections({
   labels = defaultLabels.directions,
   mapUrl,
   phone,
+  samplePhotos = false,
   id,
   className,
 }: WalkingDirectionsProps) {
@@ -39,6 +42,8 @@ export function WalkingDirections({
     <section id={id} className={cn('plaster plaster-alt scroll-mt-24 py-24 md:py-36', className)}>
       <Container>
         <SectionTitle eyebrow={eyebrow} title={title} intro={intro} align="center" className="mx-auto" />
+
+        {samplePhotos ? <p className="mt-6 text-center text-sm text-ink-soft">{labels.samplePhotos}</p> : null}
 
         <ol className="relative mt-20">
           <span aria-hidden className="absolute bottom-0 start-6 top-0 w-px border-s border-dashed border-brass/60 md:start-1/2" />

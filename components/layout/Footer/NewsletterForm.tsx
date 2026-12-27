@@ -10,18 +10,19 @@ export interface NewsletterFormLabels {
   subscribe: string;
   subscribed: string;
   subscribeError: string;
+  newsletterFailed: string;
 }
 
 export interface NewsletterFormProps {
   labels: NewsletterFormLabels;
-  /** POST endpoint receiving JSON { email }. Leave empty to only confirm locally. */
-  endpoint?: string;
+  /** POST endpoint receiving JSON { email }. */
+  endpoint: string;
   className?: string;
 }
 
 export function NewsletterForm({ labels, endpoint, className }: NewsletterFormProps) {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'done' | 'error' | 'failed'>('idle');
   const id = useId();
 
   const onSubmit = async (event: FormEvent) => {
@@ -32,18 +33,16 @@ export function NewsletterForm({ labels, endpoint, className }: NewsletterFormPr
     }
     setStatus('sending');
     try {
-      if (endpoint) {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ email }),
-        });
-        if (!res.ok) throw new Error('Request failed');
-      }
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok) throw new Error('Request failed');
       setStatus('done');
       setEmail('');
     } catch {
-      setStatus('error');
+      setStatus('failed');
     }
   };
 
@@ -60,7 +59,7 @@ export function NewsletterForm({ labels, endpoint, className }: NewsletterFormPr
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
-            if (status === 'error') setStatus('idle');
+            if (status !== 'idle') setStatus('idle');
           }}
           placeholder={labels.emailPlaceholder}
           aria-invalid={status === 'error'}
@@ -79,9 +78,9 @@ export function NewsletterForm({ labels, endpoint, className }: NewsletterFormPr
       <p
         id={`${id}-status`}
         role="status"
-        className={cn('mt-3 min-h-[1.25rem] text-sm', status === 'error' ? 'text-glow' : 'text-sand/75')}
+        className={cn('mt-3 min-h-[1.25rem] text-sm', status === 'error' || status === 'failed' ? 'text-glow' : 'text-sand/75')}
       >
-        {status === 'done' ? labels.subscribed : status === 'error' ? labels.subscribeError : ''}
+        {status === 'done' ? labels.subscribed : status === 'error' ? labels.subscribeError : status === 'failed' ? labels.newsletterFailed : ''}
       </p>
     </form>
   );

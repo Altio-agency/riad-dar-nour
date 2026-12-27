@@ -51,6 +51,7 @@ export default async function ContactPage({ params }: LocaleParams) {
             propertyName={siteConfig.name}
             email={contact.email}
             whatsappNumber={contact.whatsapp}
+            demo={siteConfig.demo}
             endpoint={booking.enquiryEndpoint}
             maxAdults={booking.maxAdults}
             maxChildren={booking.maxChildren}

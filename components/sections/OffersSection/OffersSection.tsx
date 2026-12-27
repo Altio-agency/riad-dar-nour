@@ -26,6 +26,10 @@ export interface OffersSectionProps {
   className?: string;
 }
 
+const claimRequest = (offer: OfferData) => ({
+  offer: { title: offer.title, code: offer.code, minNights: offer.minNights },
+});
+
 function OfferMeta({ offer, locale, labels }: { offer: OfferData; locale: Locale; labels: OfferLabels & { from: string } }) {
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
@@ -99,7 +103,7 @@ export function OffersSection({
                         {labels.from} <Price amount={offer.price} locale={locale} className="font-heading text-2xl text-ink" />
                       </p>
                     ) : null}
-                    <BookButton variant="link" icon="arrow" className="mt-5 self-start">
+                    <BookButton request={claimRequest(offer)} variant="link" icon="arrow" className="mt-5 self-start">
                       {labels.claim}
                     </BookButton>
                   </div>
@@ -132,7 +136,7 @@ export function OffersSection({
                       <OfferMeta offer={offer} locale={locale} labels={labels} />
                     </div>
                     <p className="mt-4 text-sm italic text-ink-soft">{offer.conditions}</p>
-                    <BookButton shape="arch" size="lg" icon="arrow" className="mt-8">
+                    <BookButton request={claimRequest(offer)} shape="arch" size="lg" icon="arrow" className="mt-8">
                       {labels.claim}
                     </BookButton>
                   </Reveal>

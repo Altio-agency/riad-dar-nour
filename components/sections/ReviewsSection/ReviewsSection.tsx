@@ -19,6 +19,8 @@ export interface ReviewsSectionProps {
   reviews?: Review[];
   locale?: Locale;
   labels?: ReviewLabels;
+  /** Marks the reviews as invented demo content. */
+  sample?: boolean;
   className?: string;
 }
 
@@ -30,6 +32,7 @@ export function ReviewsSection({
   reviews = [],
   locale = 'en',
   labels = defaultLabels.reviews,
+  sample = false,
   className,
 }: ReviewsSectionProps) {
   const [index, setIndex] = useState(0);
@@ -48,6 +51,7 @@ export function ReviewsSection({
       <ZelligePattern opacity={0.05} size={72} className="text-accent" fade />
       <Container className="relative">
         <SectionTitle eyebrow={eyebrow} title={title} align="center" className="mx-auto" />
+        {sample ? <p className="mt-6 text-center text-sm text-ink-soft">{labels.sample}</p> : null}
 
         {sources.length > 0 ? (
           <ul className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-3">
@@ -99,7 +103,8 @@ export function ReviewsSection({
                       {review.author} · {review.country}
                     </span>
                     <span className="text-ink-soft">
-                      {labels.sources[review.source]} · {formatDate(review.date, locale, { month: 'long', year: 'numeric' })}
+                      {review.source ? `${labels.sources[review.source]} · ` : ''}
+                      {formatDate(review.date, locale, { month: 'long', year: 'numeric' })}
                     </span>
                   </figcaption>
                 </motion.figure>

@@ -36,7 +36,7 @@ export function ContactSection({
   eyebrow = 'Enquire',
   title = 'Ask us anything',
   intro,
-  contact = { addressLines: ['12 Derb el Ma', 'Marrakech'], phone: '+212 524 00 00 00', email: 'stay@example.com', whatsapp: '212600000000' },
+  contact = { addressLines: ['12 Derb el Ma', 'Marrakech'], phone: '', email: '', whatsapp: '' },
   social = [],
   labels = defaultLabels.contact,
   form,
@@ -55,7 +55,9 @@ export function ContactSection({
       href: contact.mapUrl,
       external: true,
     },
-    { icon: 'whatsapp', label: labels.whatsapp, value: labels.chat, href: whatsappUrl(labels.whatsappHello, contact.whatsapp), external: true },
+    ...(contact.whatsapp
+      ? [{ icon: 'whatsapp' as const, label: labels.whatsapp, value: labels.chat, href: whatsappUrl(labels.whatsappHello, contact.whatsapp), external: true }]
+      : []),
     { icon: 'phone', label: labels.phone, value: <span dir="ltr">{contact.phone}</span>, href: `tel:${contact.phone.replace(/\s/g, '')}` },
     { icon: 'mail', label: labels.email, value: contact.email, href: `mailto:${contact.email}` },
     { icon: 'clock', label: labels.hours, value: labels.hoursValue },

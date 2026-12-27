@@ -6,7 +6,7 @@ import { cn, whatsappUrl } from '@/lib/utils';
 
 export interface WhatsAppButtonProps {
   /** International number, digits only. */
-  number?: string;
+  number: string;
   /** Pre-filled first message. */
   message?: string;
   /** Accessible label and tooltip text. */
@@ -16,7 +16,7 @@ export interface WhatsAppButtonProps {
 
 /** Floating WhatsApp shortcut. Sits above the StickyMobileBookingBar on small screens. */
 export function WhatsAppButton({
-  number = '212600000000',
+  number,
   message = 'Hello! I have a question about my stay.',
   label = 'Chat with us on WhatsApp',
   className,

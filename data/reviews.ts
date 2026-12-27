@@ -1,19 +1,20 @@
 import type { Review, ReviewSourceSummary } from '@/types';
 
-/** Aggregate ratings per platform, shown as badges in ReviewsSection. */
-export const reviewSources: ReviewSourceSummary[] = [
-  { source: 'google', rating: 4.9, scale: 5, count: 318, url: 'https://www.google.com/maps' },
-  { source: 'tripadvisor', rating: 5.0, scale: 5, count: 264, url: 'https://www.tripadvisor.com' },
-  { source: 'booking', rating: 9.6, scale: 10, count: 412, url: 'https://www.booking.com' },
-];
+/**
+ * Aggregate ratings per platform. Empty on purpose: add an entry only with the
+ * real score, the real count and a link to the public profile.
+ */
+export const reviewSources: ReviewSourceSummary[] = [];
 
-/** A curated selection of reviews, kept in the language they were written in. */
+/** True while the reviews below are invented; shows a visible "sample" label. */
+export const reviewsAreSamples = true;
+
+/** Sample reviews for the demo. Replace them with real ones, in their original language. */
 export const reviews: Review[] = [
   {
     id: 'r1',
     author: 'Charlotte W.',
     country: 'United Kingdom',
-    source: 'tripadvisor',
     rating: 5,
     date: '2026-09-14',
     title: 'Like stepping into a secret garden',
@@ -24,7 +25,6 @@ export const reviews: Review[] = [
     id: 'r2',
     author: 'Julien & Claire',
     country: 'France',
-    source: 'booking',
     rating: 5,
     date: '2026-08-02',
     title: 'Un havre de paix au cœur de la médina',
@@ -35,7 +35,6 @@ export const reviews: Review[] = [
     id: 'r3',
     author: 'Daniel K.',
     country: 'United States',
-    source: 'google',
     rating: 5,
     date: '2026-07-21',
     title: 'Faultless, personal, beautiful',
@@ -46,7 +45,6 @@ export const reviews: Review[] = [
     id: 'r4',
     author: 'Lucía M.',
     country: 'España',
-    source: 'tripadvisor',
     rating: 5,
     date: '2026-06-10',
     title: 'Volveremos sin dudarlo',
@@ -57,7 +55,6 @@ export const reviews: Review[] = [
     id: 'r5',
     author: 'Sofia & Marco',
     country: 'Italia',
-    source: 'booking',
     rating: 5,
     date: '2026-05-03',
     title: 'Perfect honeymoon',
@@ -68,7 +65,6 @@ export const reviews: Review[] = [
     id: 'r6',
     author: 'Amina B.',
     country: 'Maroc',
-    source: 'google',
     rating: 5,
     date: '2026-04-18',
     title: 'رياض أصيل وضيافة مغربية حقيقية',

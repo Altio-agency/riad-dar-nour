@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site.config';
 import { pages, type PageKey } from '@/data/content';
-import { reviewSources } from '@/data/reviews';
 import {
   locales,
   type AmenityKey,
@@ -9,7 +8,6 @@ import {
   type ImageView,
   type Locale,
   type OfferData,
-  type Review,
   type RoomData,
 } from '@/types';
 import { routes } from './routes';
@@ -98,15 +96,7 @@ function postalAddress(): JsonLdObject {
   };
 }
 
-/** Weighted average across platforms, normalised to five stars. */
-export function aggregateRating(): { ratingValue: number; reviewCount: number } {
-  const total = reviewSources.reduce((sum, s) => sum + s.count, 0);
-  const weighted = reviewSources.reduce((sum, s) => sum + (s.rating / s.scale) * 5 * s.count, 0);
-  return { ratingValue: Math.round((weighted / total) * 10) / 10, reviewCount: total };
-}
-
 export function hotelJsonLd(locale: Locale, images: string[] = []): JsonLdObject {
-  const { ratingValue, reviewCount } = aggregateRating();
   return {
     '@context': 'https://schema.org',
     '@type': 'Hotel',
@@ -132,7 +122,6 @@ export function hotelJsonLd(locale: Locale, images: string[] = []): JsonLdObject
     availableLanguage: siteConfig.hotel.languages,
     currenciesAccepted: siteConfig.currency.supported.join(', '),
     sameAs: siteConfig.social.map((s) => s.url),
-    aggregateRating: { '@type': 'AggregateRating', ratingValue, reviewCount, bestRating: 5 },
   };
 }
 
@@ -200,25 +189,6 @@ export function offersJsonLd(offers: OfferData[], locale: Locale): JsonLdObject 
           : {}),
         offeredBy: { '@id': HOTEL_ID },
       },
-    })),
-  };
-}
-
-export function reviewsJsonLd(reviews: Review[]): JsonLdObject {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Hotel',
-    '@id': HOTEL_ID,
-    name: siteConfig.name,
-    review: reviews.map((r) => ({
-      '@type': 'Review',
-      author: { '@type': 'Person', name: r.author },
-      datePublished: r.date,
-      name: r.title,
-      reviewBody: r.text,
-      inLanguage: r.language,
-      reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5 },
-      publisher: { '@type': 'Organization', name: r.source },
     })),
   };
 }

@@ -12,19 +12,18 @@ import { OffersSection } from '@/components/sections/OffersSection';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
 import { RoomsPreview } from '@/components/sections/RoomsPreview';
 import { StorySection } from '@/components/sections/StorySection';
-import { JsonLd } from '@/components/shared/JsonLd';
 import { siteConfig } from '@/config/site.config';
 import { hero, sections, story } from '@/data/content';
 import { experiences } from '@/data/experiences';
 import { faq } from '@/data/faq';
 import { gallery } from '@/data/gallery';
-import { offers } from '@/data/offers';
-import { reviews, reviewSources } from '@/data/reviews';
+import { activeOffers } from '@/data/offers';
+import { reviews, reviewsAreSamples, reviewSources } from '@/data/reviews';
 import { rooms } from '@/data/rooms';
 import { initPage, type LocaleParams } from '@/lib/i18n';
 import { lightboxLabels, roomCardLabels } from '@/lib/labels';
 import { routes } from '@/lib/routes';
-import { pageMetadata, reviewsJsonLd } from '@/lib/seo';
+import { pageMetadata } from '@/lib/seo';
 import { resolve } from '@/lib/utils';
 
 export const generateMetadata = pageMetadata('home', { absoluteTitle: true });
@@ -123,6 +122,7 @@ export default async function HomePage({ params }: LocaleParams) {
         reviews={reviews}
         locale={locale}
         labels={ui.reviews}
+        sample={reviewsAreSamples}
       />
 
       <GallerySection
@@ -147,7 +147,7 @@ export default async function HomePage({ params }: LocaleParams) {
         eyebrow={copy.offers.eyebrow}
         title={copy.offers.title}
         intro={copy.offers.intro}
-        offers={resolve(offers, locale)}
+        offers={resolve(activeOffers(), locale)}
         locale={locale}
         labels={{ ...ui.offers, from: ui.booking.from }}
         cta={{ label: ui.common.viewAll, href: routes.offers }}
@@ -169,8 +169,6 @@ export default async function HomePage({ params }: LocaleParams) {
         ctaLabel={ui.booking.checkAvailability}
         secondary={{ label: ui.nav.contact, href: routes.contact }}
       />
-
-      <JsonLd data={reviewsJsonLd(reviews)} />
     </>
   );
 }

@@ -134,7 +134,8 @@ export interface Review {
   id: string;
   author: string;
   country: string;
-  source: ReviewSource;
+  /** Platform the review was published on. Omit for sample content. */
+  source?: ReviewSource;
   /** Rating on a five-point scale. */
   rating: number;
   date: string; // ISO date
@@ -200,8 +201,16 @@ export interface GuestCount {
   children: number;
 }
 
+export interface BookingOffer {
+  title: string;
+  code?: string;
+  minNights?: number;
+}
+
 export interface BookingRequest extends DateRange, GuestCount {
   roomSlug?: string;
+  /** Offer the guest claimed; it is written into the enquiry. */
+  offer?: BookingOffer;
 }
 
 export type BookingWidgetProvider = 'beds24' | 'cloudbeds' | 'lodgify' | 'custom';

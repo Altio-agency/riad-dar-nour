@@ -84,6 +84,11 @@ export const offers: Offer[] = [
   },
 ];
 
+/** Offers whose end date has not passed. ISO dates compare correctly as text. */
+export function activeOffers(today = new Date().toISOString().slice(0, 10)): Offer[] {
+  return offers.filter((offer) => offer.validTo >= today);
+}
+
 export function getOffer(slug: string): Offer | undefined {
-  return offers.find((offer) => offer.slug === slug);
+  return activeOffers().find((offer) => offer.slug === slug);
 }

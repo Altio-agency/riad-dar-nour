@@ -26,6 +26,7 @@ export interface OfferPopupProps {
   title?: string;
   description?: string;
   code?: string;
+  minNights?: number;
   image?: ImageView;
   labels?: OfferPopupLabels;
   storageKey?: string;
@@ -49,9 +50,10 @@ export function OfferPopup({
   enabled = true,
   delayMs = 15000,
   snoozeDays = 7,
-  title = '10% off when you book direct',
-  description = 'Our best rate, plus breakfast on the roof and a welcome mint tea.',
-  code = 'DIRECT10',
+  title = '',
+  description = '',
+  code = '',
+  minNights,
   image,
   labels = defaultLabels,
   storageKey = 'courtyard-offer-dismissed',
@@ -146,7 +148,7 @@ export function OfferPopup({
                   type="button"
                   onClick={() => {
                     dismiss();
-                    open();
+                    open({ offer: { title, code, minNights } });
                   }}
                   className="rounded-t-[999px] rounded-b-md bg-accent px-4 pb-2 pt-2.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent/90"
                 >

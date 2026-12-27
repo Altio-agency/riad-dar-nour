@@ -3,7 +3,7 @@ import { PageHeader } from '@/components/sections/PageHeader';
 import { ReviewsSection } from '@/components/sections/ReviewsSection';
 import { StorySection } from '@/components/sections/StorySection';
 import { pages, restoration, sections, story } from '@/data/content';
-import { reviews, reviewSources } from '@/data/reviews';
+import { reviews, reviewsAreSamples, reviewSources } from '@/data/reviews';
 import { initPage, type LocaleParams } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
 import { pageMetadata } from '@/lib/seo';
@@ -56,6 +56,7 @@ export default async function AboutPage({ params }: LocaleParams) {
         reviews={reviews}
         locale={locale}
         labels={ui.reviews}
+        sample={reviewsAreSamples}
       />
 
       <CtaSection

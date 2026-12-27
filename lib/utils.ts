@@ -99,7 +99,7 @@ export function formatDate(
 }
 
 /** wa.me deep link with a pre-filled message. */
-export function whatsappUrl(message?: string, number: string = siteConfig.contact.whatsapp): string {
+export function whatsappUrl(message: string | undefined, number: string): string {
   const base = `https://wa.me/${number.replace(/\D/g, '')}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }

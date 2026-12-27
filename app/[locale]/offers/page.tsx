@@ -3,7 +3,7 @@ import { OffersSection } from '@/components/sections/OffersSection';
 import { PageHeader } from '@/components/sections/PageHeader';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { pages, sections } from '@/data/content';
-import { offers } from '@/data/offers';
+import { activeOffers } from '@/data/offers';
 import { rooms } from '@/data/rooms';
 import { initPage, type LocaleParams } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
@@ -16,7 +16,7 @@ export default async function OffersPage({ params }: LocaleParams) {
   const { locale, ui } = await initPage(params);
   const page = resolve(pages.offers, locale);
   const copy = resolve(sections, locale);
-  const allOffers = resolve(offers, locale);
+  const allOffers = resolve(activeOffers(), locale);
   const signature = resolve(rooms.find((r) => r.featured && r.otaPrice) ?? rooms[0], locale);
 
   return (

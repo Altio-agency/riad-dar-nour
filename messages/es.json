@@ -40,7 +40,8 @@
     "subscribeError": "Introduce un correo electrónico válido.",
     "openMap": "Abrir en Maps",
     "rights": "Todos los derechos reservados.",
-    "backToTop": "Volver arriba"
+    "backToTop": "Volver arriba",
+    "newsletterFailed": "No hemos podido guardar tu dirección. Inténtalo más tarde."
   },
   "booking": {
     "checkIn": "Llegada",
@@ -75,10 +76,9 @@
     "message": "¿Algo que debamos saber?",
     "messagePlaceholder": "Hora de llegada, celebraciones, preferencias alimentarias…",
     "submit": "Enviar solicitud",
-    "submitWhatsApp": "Enviar y seguir por WhatsApp",
     "sending": "Enviando…",
     "success": "Gracias. Hemos recibido tu solicitud y te contestaremos muy pronto.",
-    "error": "No hemos podido enviar tu solicitud. Escríbenos por WhatsApp o por correo.",
+    "error": "No hemos podido enviar tu solicitud. Escríbenos por correo.",
     "required": "Este campo es obligatorio.",
     "invalidEmail": "Introduce un correo electrónico válido.",
     "invalidDates": "Elige tus fechas de llegada y salida.",
@@ -97,7 +97,15 @@
     "directLabel": "Nuestra web",
     "otaLabel": "Plataformas de reserva",
     "youSave": "Ahorras {amount} por noche",
-    "includedDirect": "Solo reservando directamente"
+    "includedDirect": "Solo reservando directamente",
+    "readyTitle": "Un paso más",
+    "readyText": "Tu mensaje está listo, pero todavía no se ha enviado. Elige cómo enviarlo.",
+    "sendWhatsApp": "Enviar por WhatsApp",
+    "sendEmail": "Enviar por correo",
+    "offerLabel": "Oferta",
+    "removeOffer": "Quitar la oferta",
+    "demoText": "Este es un sitio de demostración: tu solicitud no se ha enviado ni guardado.",
+    "minNights": "Mínimo {count} noches"
   },
   "rooms": {
     "filterTitle": "Encuentra tu habitación",
@@ -177,7 +185,8 @@
       "booking": "Booking.com"
     },
     "previous": "Opinión anterior",
-    "next": "Opinión siguiente"
+    "next": "Opinión siguiente",
+    "sample": "Opiniones de ejemplo escritas para esta demostración. No son de huéspedes reales."
   },
   "offers": {
     "validUntil": "Válida hasta el {date}",
@@ -215,7 +224,8 @@
     "step": "Paso {index}",
     "openMap": "Abrir en Google Maps",
     "callUs": "¿Perdido? Llámanos y vamos a buscarte",
-    "loadMap": "Mostrar el mapa interactivo"
+    "loadMap": "Mostrar el mapa interactivo",
+    "samplePhotos": "Fotos de ejemplo: no muestran el recorrido real."
   },
   "contact": {
     "address": "Dirección",
@@ -231,5 +241,8 @@
     "title": "Este callejón no lleva a ninguna parte",
     "text": "Hasta los vecinos se pierden en la medina. Déjanos acompañarte de vuelta al patio.",
     "cta": "Volver al inicio"
+  },
+  "demo": {
+    "notice": "Sitio de demostración: Riad Dar Nour es un alojamiento ficticio. Los datos de contacto, los precios y las opiniones son ejemplos."
   }
 }

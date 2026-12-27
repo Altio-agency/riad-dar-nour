@@ -14,6 +14,7 @@ export interface BookingPanelProps {
   locale?: Locale;
   labels?: BookingLabels;
   /** 'enquiry' shows the AvailabilityForm; 'widget' embeds an external booking engine. */
+  demo?: boolean;
   mode?: 'enquiry' | 'widget';
   /** Booking engine URL with {checkIn} {checkOut} {adults} {children} placeholders. */
   widgetUrl?: string;
@@ -39,12 +40,13 @@ export function buildWidgetUrl(template: string, request: BookingRequest): strin
 export function BookingPanel({
   locale = 'en',
   labels = defaultLabels.booking,
+  demo = false,
   mode = 'enquiry',
   widgetUrl = '',
   rooms = [],
   propertyName = 'Riad Dar Nour',
   email,
-  whatsappNumber = '212600000000',
+  whatsappNumber = '',
   enquiryEndpoint,
   maxAdults,
   maxChildren,
@@ -88,12 +90,13 @@ export function BookingPanel({
             propertyName={propertyName}
             email={email}
             whatsappNumber={whatsappNumber}
+            demo={demo}
             endpoint={enquiryEndpoint}
             maxAdults={maxAdults}
             maxChildren={maxChildren}
             minNights={minNights}
           />
-          <p className="mt-8 border-t border-line pt-6 text-center text-sm text-ink-soft">
+          {whatsappNumber ? <p className="mt-8 border-t border-line pt-6 text-center text-sm text-ink-soft">
             <a
               href={whatsappUrl(undefined, whatsappNumber)}
               target="_blank"
@@ -103,7 +106,7 @@ export function BookingPanel({
               <Icon name="whatsapp" size={18} />
               {labels.orWhatsApp}
             </a>
-          </p>
+          </p> : null}
         </>
       )}
     </Modal>

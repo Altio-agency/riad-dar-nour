@@ -157,10 +157,10 @@ export const pages = {
   contact: {
     metaTitle: t('Contact & availability', 'Contact & disponibilités', 'Contacto y disponibilidad', 'اتصل بنا والتوفر'),
     metaDescription: t(
-      'Check availability, ask a question or message us on WhatsApp. We reply personally within a few hours.',
-      'Vérifiez les disponibilités, posez une question ou écrivez-nous sur WhatsApp. Réponse personnelle en quelques heures.',
-      'Consulta disponibilidad, haz una pregunta o escríbenos por WhatsApp. Respondemos personalmente en pocas horas.',
-      'تحقق من التوفر أو اطرح سؤالاً أو راسلنا عبر واتساب. نرد شخصياً خلال ساعات.',
+      'Check availability or ask a question. We reply personally within a few hours.',
+      'Vérifiez les disponibilités ou posez une question. Réponse personnelle en quelques heures.',
+      'Consulta disponibilidad o haz una pregunta. Respondemos personalmente en pocas horas.',
+      'تحقق من التوفر أو اطرح سؤالاً. نرد شخصياً خلال ساعات.',
     ),
     eyebrow: t('Contact', 'Contact', 'Contacto', 'اتصل بنا'),
     title: t('The door is always open', 'La porte est toujours ouverte', 'La puerta siempre está abierta', 'الباب مفتوح دائماً'),
@@ -396,10 +396,10 @@ export const sections = {
     eyebrow: t('Enquire', 'Demande', 'Consulta', 'استفسار'),
     title: t('Ask us anything', 'Posez-nous vos questions', 'Pregúntanos lo que quieras', 'اسألنا ما تشاء'),
     intro: t(
-      'Send your dates and we will reply by email; the form also opens WhatsApp so you can reach us instantly.',
-      'Envoyez vos dates, nous répondrons par e-mail ; le formulaire ouvre aussi WhatsApp pour nous joindre instantanément.',
-      'Envíanos tus fechas y te responderemos por correo; el formulario también abre WhatsApp para contactarnos al instante.',
-      'أرسل تواريخك وسنرد عبر البريد الإلكتروني، كما يفتح النموذج واتساب للتواصل الفوري.',
+      'Send your dates and we will reply by email.',
+      'Envoyez vos dates, nous répondrons par e-mail.',
+      'Envíanos tus fechas y te responderemos por correo.',
+      'أرسل تواريخك وسنرد عبر البريد الإلكتروني.',
     ),
   },
   directions: {

@@ -1,13 +1,24 @@
 import type { BookingWidgetProvider, CurrencyCode, LocalizedText, SocialPlatform } from '@/types';
 
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl: string =
+  process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000');
+
 /**
  * Everything that identifies the property. Change this file, theme.config.ts
  * and the files in /data to rebrand the template.
  */
 export const siteConfig = {
+  /**
+   * True while the property is fictional or the contact details are examples.
+   * Shows a notice and stops forms from sending guest data to placeholder contacts.
+   */
+  demo: true as boolean,
+
   name: 'Riad Dar Nour',
   shortName: 'Dar Nour',
-  url: 'https://www.riad-darnour.com',
+  /** Public address. Set NEXT_PUBLIC_SITE_URL to use your own domain. */
+  url: siteUrl,
   tagline: {
     en: 'A house of light in the Marrakech medina',
     fr: 'Une maison de lumière au cœur de la médina de Marrakech',
@@ -29,10 +40,11 @@ export const siteConfig = {
   },
 
   contact: {
-    email: 'stay@riad-darnour.com',
+    /** .example is a reserved ending: mail to it can never reach a real person. */
+    email: 'stay@riad-dar-nour.example',
     phone: '+212 524 00 00 00',
-    /** International format, digits only — used for wa.me links. */
-    whatsapp: '212600000000',
+    /** International format, digits only. Empty hides every WhatsApp button and link. */
+    whatsapp: '' as string,
     address: {
       street: '12 Derb el Ma, Mouassine',
       city: 'Marrakech',
@@ -44,12 +56,8 @@ export const siteConfig = {
     geo: { lat: 31.6311, lng: -7.9897 },
   },
 
-  social: [
-    { platform: 'instagram', url: 'https://instagram.com/riaddarnour', label: 'Instagram' },
-    { platform: 'facebook', url: 'https://facebook.com/riaddarnour', label: 'Facebook' },
-    { platform: 'pinterest', url: 'https://pinterest.com/riaddarnour', label: 'Pinterest' },
-    { platform: 'tripadvisor', url: 'https://www.tripadvisor.com', label: 'Tripadvisor' },
-  ] satisfies { platform: SocialPlatform; url: string; label: string }[],
+  /** Add only accounts the property owns, e.g. { platform: 'instagram', url: 'https://…', label: 'Instagram' }. */
+  social: [] as { platform: SocialPlatform; url: string; label: string }[],
 
   map: {
     /** Google Maps embed URL (Share → Embed a map). */
@@ -69,7 +77,7 @@ export const siteConfig = {
 
   booking: {
     /**
-     * 'enquiry' — AvailabilityForm emails you and opens WhatsApp.
+     * 'enquiry' — AvailabilityForm sends the enquiry, or prepares it for WhatsApp or email.
      * 'widget'  — BookingPanel embeds your channel-manager booking engine.
      */
     mode: 'enquiry' as 'enquiry' | 'widget',
@@ -86,8 +94,8 @@ export const siteConfig = {
     },
     /**
      * Form endpoint that forwards the enquiry by email (Formspree, Basin,
-     * Getform or your own API route). When empty, the form falls back to
-     * opening the guest's mail client.
+     * Getform or your own API route). When empty, the guest is offered
+     * WhatsApp and email buttons with the message already written.
      */
     enquiryEndpoint: '',
     maxAdults: 8,
@@ -112,7 +120,7 @@ export const siteConfig = {
   },
 
   newsletter: {
-    /** POST endpoint receiving { email }. Leave empty to only show a thank-you message. */
+    /** POST endpoint receiving { email }. Empty hides the newsletter form. */
     endpoint: '',
   },
 

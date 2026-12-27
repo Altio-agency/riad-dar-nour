@@ -14,13 +14,16 @@ export function useDismiss(
       if (ref.current && !ref.current.contains(event.target as Node)) onDismiss();
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onDismiss();
+      if (event.key !== 'Escape') return;
+      // Only the top layer closes: a dialog behind this popover must stay open.
+      event.stopPropagation();
+      onDismiss();
     };
     document.addEventListener('pointerdown', onPointer);
-    document.addEventListener('keydown', onKey);
+    document.addEventListener('keydown', onKey, true);
     return () => {
       document.removeEventListener('pointerdown', onPointer);
-      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('keydown', onKey, true);
     };
   }, [ref, onDismiss, active]);
 }

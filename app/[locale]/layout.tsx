@@ -10,6 +10,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { BookingProvider } from '@/components/providers/BookingProvider';
 import { CurrencyProvider } from '@/components/providers/CurrencyProvider';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
+import { DemoNotice } from '@/components/shared/DemoNotice';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { OfferPopup } from '@/components/shared/OfferPopup';
 import { WhatsAppButton } from '@/components/shared/WhatsAppButton';
@@ -42,6 +43,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     formatDetection: { telephone: false },
   };
 }
+
+/** Rebuild pages once a day so expired offers disappear. */
+export const revalidate = 86400;
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -97,6 +101,7 @@ export default async function LocaleLayout({
                   {children}
                 </main>
 
+                {siteConfig.demo ? <DemoNotice text={ui.demo.notice} /> : null}
                 <Footer
                   locale={locale}
                   propertyName={siteConfig.name}
@@ -115,11 +120,14 @@ export default async function LocaleLayout({
                   labels={{ ...ui.footer, language: ui.switchers.language, whatsapp: ui.contact.whatsapp }}
                 />
 
-                <WhatsAppButton number={contact.whatsapp} message={ui.contact.whatsappHello} label={ui.contact.chat} />
+                {contact.whatsapp ? (
+                  <WhatsAppButton number={contact.whatsapp} message={ui.contact.whatsappHello} label={ui.contact.chat} />
+                ) : null}
                 <StickyMobileBookingBar fromPrice={fromPrice} locale={locale} labels={ui.booking} />
                 <BookingPanel
                   locale={locale}
                   labels={ui.booking}
+                  demo={siteConfig.demo}
                   mode={siteConfig.booking.mode}
                   widgetUrl={siteConfig.booking.widget.url}
                   rooms={roomOptions}
@@ -138,6 +146,7 @@ export default async function LocaleLayout({
                     title={offer.title}
                     description={offer.description}
                     code={offer.code}
+                    minNights={offer.minNights}
                     image={offer.image}
                     labels={{ ...ui.offers, close: ui.common.close }}
                   />

@@ -26,30 +26,30 @@ export interface AvailabilityFormProps {
   whatsappNumber?: string;
   /** Form endpoint (Formspree, Basin, your API…) that emails the enquiry as JSON. */
   endpoint?: string;
-  /** Open WhatsApp with a pre-filled message after submitting. */
-  openWhatsApp?: boolean;
+  /** Demo site: nothing is sent and the guest is told so. */
+  demo?: boolean;
   maxAdults?: number;
   maxChildren?: number;
   minNights?: number;
   className?: string;
 }
 
-type Status = 'idle' | 'sending' | 'success' | 'error';
+type Status = 'idle' | 'sending' | 'success' | 'ready' | 'demo' | 'error';
 type Errors = Partial<Record<'dates' | 'name' | 'email', string>>;
 
 /**
- * Enquiry form: emails the request (via `endpoint` or the guest's mail app)
- * and opens WhatsApp with the dates and party already written out.
+ * Enquiry form. With an `endpoint` the request is sent for the guest. Without
+ * one the message is only prepared, and the guest sends it by WhatsApp or email.
  */
 export function AvailabilityForm({
   locale = 'en',
   labels = defaultLabels.booking,
   rooms = [],
   propertyName = 'Riad Dar Nour',
-  email = 'stay@example.com',
-  whatsappNumber = '212600000000',
+  email = '',
+  whatsappNumber = '',
   endpoint,
-  openWhatsApp = true,
+  demo = false,
   maxAdults = 8,
   maxChildren = 6,
   minNights = 1,
@@ -59,10 +59,12 @@ export function AvailabilityForm({
   const [fields, setFields] = useState({ name: '', email: '', phone: '', message: '' });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>('idle');
-  const [mailto, setMailto] = useState<string | null>(null);
+  const [prepared, setPrepared] = useState({ mailto: '', whatsapp: '' });
   const id = useId();
 
   const roomLabel = rooms.find((r) => r.value === request.roomSlug)?.label;
+
+  const requiredNights = Math.max(minNights, request.offer?.minNights ?? 1);
 
   const buildMessage = () => {
     const nights = nightsBetween(request.checkIn, request.checkOut);
@@ -76,6 +78,7 @@ export function AvailabilityForm({
         guests: guestSummary(request, labels),
       }),
       roomLabel ? format(labels.whatsappRoom, { room: roomLabel }) : '',
+      request.offer ? `${labels.offerLabel}: ${request.offer.title}${request.offer.code ? ` (${request.offer.code})` : ''}` : '',
       fields.message.trim(),
       format(labels.whatsappSign, { name: fields.name.trim() }),
     ];
@@ -85,6 +88,9 @@ export function AvailabilityForm({
   const validate = (): boolean => {
     const next: Errors = {};
     if (!request.checkIn || !request.checkOut) next.dates = labels.invalidDates;
+    else if (nightsBetween(request.checkIn, request.checkOut) < requiredNights) {
+      next.dates = format(labels.minNights, { count: requiredNights });
+    }
     if (!fields.name.trim()) next.name = labels.required;
     if (!/^\S+@\S+\.\S+$/.test(fields.email)) next.email = labels.invalidEmail;
     setErrors(next);
@@ -101,12 +107,12 @@ export function AvailabilityForm({
       checkOut: request.checkOut ? formatDate(request.checkOut, locale) : '',
     });
 
-    // Open WhatsApp synchronously so the browser treats it as a user action.
-    if (openWhatsApp) window.open(whatsappUrl(message, whatsappNumber), '_blank', 'noopener,noreferrer');
-
     if (!endpoint) {
-      setMailto(`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`);
-      setStatus('success');
+      setPrepared({
+        mailto: `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`,
+        whatsapp: whatsappNumber ? whatsappUrl(message, whatsappNumber) : '',
+      });
+      setStatus(demo ? 'demo' : 'ready');
       return;
     }
 
@@ -125,6 +131,7 @@ export function AvailabilityForm({
           adults: request.adults,
           children: request.children,
           room: roomLabel ?? '',
+          offer: request.offer?.code ?? request.offer?.title ?? '',
           message,
           locale,
         }),
@@ -141,12 +148,33 @@ export function AvailabilityForm({
       <div className={cn('rounded-xl border border-olive/40 bg-olive/10 p-6', className)} role="status">
         <Icon name="check" size={28} className="text-olive" />
         <p className="mt-3 text-lg leading-relaxed">{labels.success}</p>
-        {mailto ? (
-          <a href={mailto} className="mt-4 inline-flex items-center gap-2 font-medium text-accent-text underline-offset-4 hover:underline">
-            <Icon name="mail" size={18} />
-            {labels.email}
-          </a>
-        ) : null}
+      </div>
+    );
+  }
+
+  if (status === 'demo') {
+    return (
+      <div className={cn('rounded-xl border border-line bg-surface p-6', className)} role="status">
+        <p className="text-lg leading-relaxed">{labels.demoText}</p>
+      </div>
+    );
+  }
+
+  if (status === 'ready') {
+    return (
+      <div className={cn('rounded-xl border border-line bg-surface p-6', className)} role="status">
+        <p className="font-heading text-2xl">{labels.readyTitle}</p>
+        <p className="mt-3 leading-relaxed">{labels.readyText}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {prepared.whatsapp ? (
+            <Button href={prepared.whatsapp} external icon="whatsapp" iconPosition="start">
+              {labels.sendWhatsApp}
+            </Button>
+          ) : null}
+          <Button href={prepared.mailto} variant="outline" icon="mail" iconPosition="start">
+            {labels.sendEmail}
+          </Button>
+        </div>
       </div>
     );
   }
@@ -160,6 +188,16 @@ export function AvailabilityForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className={cn('space-y-5', className)}>
+      {request.offer ? (
+        <div className="flex items-center justify-between gap-4 rounded-md border border-line bg-surface px-4 py-3 text-sm">
+          <span>
+            {labels.offerLabel}: <strong className="font-medium">{request.offer.title}</strong>
+          </span>
+          <button type="button" onClick={() => setRequest({ offer: undefined })} className="min-h-[2.75rem] text-accent-text underline-offset-4 hover:underline">
+            {labels.removeOffer}
+          </button>
+        </div>
+      ) : null}
       <div>
         <DatePicker
           variant="field"
@@ -167,7 +205,7 @@ export function AvailabilityForm({
           onChange={(range) => setRequest(range)}
           locale={locale}
           labels={labels}
-          minNights={minNights}
+          minNights={requiredNights}
         />
         {fieldError('dates')}
       </div>
@@ -274,8 +312,8 @@ export function AvailabilityForm({
         </p>
       ) : null}
 
-      <Button type="submit" size="lg" shape="arch" fullWidth icon={openWhatsApp ? 'whatsapp' : 'arrow'} disabled={status === 'sending'}>
-        {status === 'sending' ? labels.sending : openWhatsApp ? labels.submitWhatsApp : labels.submit}
+      <Button type="submit" size="lg" shape="arch" fullWidth icon="arrow" disabled={status === 'sending'}>
+        {status === 'sending' ? labels.sending : labels.submit}
       </Button>
     </form>
   );
